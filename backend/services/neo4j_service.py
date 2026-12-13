@@ -18,13 +18,13 @@ except ImportError:
 
 class Neo4jService:
     def __init__(self):
-        self.uri: str = os.getenv("NEO4J_URI", "neo4j+ssc://4550f285.databases.neo4j.io")
-        self.user: str = os.getenv("NEO4J_USERNAME", "4550f285")
-        self.password: str = os.getenv("NEO4J_PASSWORD", "dKuSYDVTZEyxEs7zVJjYBrpJy5-IzYSYqUwgOtxuFH8")
-        self.database: str = os.getenv("NEO4J_DATABASE", "4550f285")
+        self.uri: str = os.getenv("NEO4J_URI", "")
+        self.user: str = os.getenv("NEO4J_USERNAME", "")
+        self.password: str = os.getenv("NEO4J_PASSWORD", "")
+        self.database: str = os.getenv("NEO4J_DATABASE", "neo4j")
         self.driver: Optional[Driver] = None
         self.last_error: Optional[str] = None
-        self.is_configured: bool = True
+        self.is_configured: bool = bool(self.uri and self.user and self.password)
 
     def configure(self, uri: str, user: str, password: str, database: str = "neo4j") -> Dict[str, Any]:
         """Configure and connect to Neo4j instance."""

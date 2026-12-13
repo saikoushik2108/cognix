@@ -1,0 +1,12 @@
+SYNTHETIC SAMPLE — FICTIONAL EMAIL THREAD
+Thread: CASE-SYN-001 / PO-SYN-4501 / AGR-SYN-2026-041
+Participants: Ava Chen (Maple Research Lab); Ravi Shah (Northstar Office Systems Ltd)
+
+03 December 2026 — Ravi Shah: We shipped the first two laptops and four monitors under PO-SYN-4501. Invoice 78100001 is attached.
+04 December 2026 — Ava Chen: The first shipment was received. Please confirm the remaining delivery schedule.
+05 December 2026 — Ravi Shah: The balance will arrive by 10 December 2026 in two shipments.
+08 December 2026 — Ava Chen: Invoice 78100002 bills two Dell Latitude laptops at USD 1,250 each. Agreement AGR-SYN-2026-041 sets the approved price at USD 1,200 each. Please review the USD 100 pre-tax difference.
+09 December 2026 — Ravi Shah: Confirmed, the two laptops were billed USD 50 each above the agreement. We will issue credit note CN-SYN-3001 for USD 108 including tax. No price change was approved.
+10 December 2026 — Ava Chen: Final shipment received. Please link the credit note to invoice 78100002 and close the PO after it is applied.
+
+THREAD SUMMARY: All 6 laptops and 10 monitors were delivered by 10 December. Invoice 78100002 has a USD 100 pre-tax laptop overcharge. Supplier acknowledged the error and promised credit note CN-SYN-3001 for USD 108 including tax. The buyer asked that the PO remain open until the credit is applied.

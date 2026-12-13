@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { 
   Sparkles, Send, ShieldCheck, FileText, ChevronDown, 
   ChevronUp, ExternalLink, Network, Table, AlignLeft, CheckCircle2,
@@ -9,7 +9,7 @@ import ConfidenceBadge from '../components/common/ConfidenceBadge';
 import EntityBadge from '../components/common/EntityBadge';
 import { aiService } from '../services/aiService';
 
-// --- INTERACTIVE NEO4J-STYLE SUBGRAPH COMPONENT ---
+// --- INTERACTIVE EVIDENCE SUBGRAPH COMPONENT ---
 function InteractiveSubgraph({ graphData }) {
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
@@ -18,8 +18,19 @@ function InteractiveSubgraph({ graphData }) {
   const [zoomLevel, setZoomLevel] = useState(1);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
-  const rawNodes = graphData?.nodes || [];
-  const rawEdges = graphData?.edges || [];
+  const [searchTerm, setSearchTerm] = useState('');
+  const allNodes = graphData?.nodes || [];
+  const rawNodes = useMemo(() => {
+    const needle = searchTerm.trim().toLowerCase();
+    if (!needle) return allNodes;
+    return allNodes.filter(node => {
+      const chunks = Array.isArray(node.properties?.chunks) ? node.properties.chunks.join(' ') : '';
+      const searchable = `${node.label || ''} ${node.type || ''} ${node.properties?.source || ''} ${chunks}`;
+      return searchable.toLowerCase().includes(needle);
+    });
+  }, [allNodes, searchTerm]);
+  const visibleNodeIds = useMemo(() => new Set(rawNodes.map(node => node.id)), [rawNodes]);
+  const rawEdges = useMemo(() => (graphData?.edges || []).filter(edge => visibleNodeIds.has(edge.source) && visibleNodeIds.has(edge.target)), [graphData?.edges, visibleNodeIds]);
 
   // Internal simulation and camera refs
   const nodesRef = useRef([]);
@@ -77,7 +88,10 @@ function InteractiveSubgraph({ graphData }) {
     const hubs = simNodes.filter(n => n.isHub);
     const nonHubs = simNodes.filter(n => !n.isHub);
 
-    if (hubs.length === 1 && nonHubs.length > 0) {
+    if (simNodes.length === 1) {
+      simNodes[0].x = cx;
+      simNodes[0].y = cy;
+    } else if (hubs.length === 1 && nonHubs.length > 0) {
       // Star topology around 1 central hub node
       hubs[0].x = cx - 140;
       hubs[0].y = cy;
@@ -133,7 +147,7 @@ function InteractiveSubgraph({ graphData }) {
     setSelectedNode(null);
 
     render();
-  }, [graphData]);
+  }, [rawNodes, rawEdges]);
 
   // Canvas drawing routine
   const render = useCallback(() => {
@@ -443,7 +457,7 @@ function InteractiveSubgraph({ graphData }) {
   if (!rawNodes || rawNodes.length === 0) {
     return (
       <div style={{ textAlign: 'center', padding: '40px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
-        No graph relationship nodes found for this query.
+        No source documents matched this query.
       </div>
     );
   }
@@ -475,30 +489,26 @@ function InteractiveSubgraph({ graphData }) {
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <Network size={16} color="#2563eb" />
           <span style={{ fontSize: '0.85rem', fontWeight: 800, color: '#0f172a' }}>
-            Interactive Neo4j Knowledge Subgraph
+            Evidence-linked Document Subgraph
           </span>
           <span className="badge badge-blue" style={{ fontSize: '0.7rem' }}>
-            {rawNodes.length} Nodes • {rawEdges.length} Relations
+            {rawNodes.length} of {allNodes.length} documents
           </span>
+          <input
+            aria-label="Filter documents and evidence chunks"
+            type="search"
+            value={searchTerm}
+            onChange={event => setSearchTerm(event.target.value)}
+            placeholder="Filter documents or chunks"
+            style={{ width: '190px', padding: '6px 9px', border: '1px solid #cbd5e1', borderRadius: '6px', fontSize: '0.75rem' }}
+          />
         </div>
 
         {/* Legend & Controls */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          {/* Node Legend */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginRight: '8px', fontSize: '0.725rem', fontWeight: 600 }}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#2563eb' }} /> Organization
-            </span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#10b981' }} /> Product
-            </span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#06b6d4' }} /> Invoice
-            </span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#ef4444' }} /> Issue
-            </span>
-          </div>
+          <span style={{ fontSize: '0.7rem', color: '#64748b', marginRight: '8px' }}>
+            One node per source • click to inspect evidence chunks
+          </span>
 
           <button 
             className="btn btn-outline btn-sm"
@@ -552,7 +562,9 @@ function InteractiveSubgraph({ graphData }) {
             padding: '14px 18px',
             boxShadow: '0 10px 25px rgba(0,0,0,0.12)',
             border: '2px solid #2563eb',
-            maxWidth: '320px',
+            maxWidth: '360px',
+            maxHeight: '250px',
+            overflowY: 'auto',
             zIndex: 20,
             display: 'flex',
             flexDirection: 'column',
@@ -574,16 +586,26 @@ function InteractiveSubgraph({ graphData }) {
             </div>
             {selectedNode.properties && Object.keys(selectedNode.properties).length > 0 && (
               <div style={{ fontSize: '0.75rem', color: '#475569', display: 'flex', flexDirection: 'column', gap: '2px', marginTop: '4px', borderTop: '1px solid #f1f5f9', paddingTop: '4px' }}>
-                {Object.entries(selectedNode.properties).map(([k, v]) => (
-                  <div key={k} style={{ display: 'flex', justifyContent: 'space-between' }}>
-                    <span style={{ fontWeight: 600, color: '#64748b' }}>{k}:</span>
-                    <span style={{ fontWeight: 700, color: '#1e3a8a' }}>{String(v)}</span>
+                {Object.entries(selectedNode.properties).filter(([key]) => key !== 'chunks').map(([key, value]) => (
+                  <div key={key} style={{ display: 'flex', justifyContent: 'space-between', gap: '8px' }}>
+                    <span style={{ fontWeight: 600, color: '#64748b' }}>{key}:</span>
+                    <span style={{ fontWeight: 700, color: '#1e3a8a', textAlign: 'right' }}>{Array.isArray(value) ? value.join(', ') : String(value)}</span>
                   </div>
                 ))}
+                {Array.isArray(selectedNode.properties.chunks) && selectedNode.properties.chunks.length > 0 && (
+                  <div style={{ marginTop: '6px' }}>
+                    <div style={{ fontWeight: 700, color: '#334155', marginBottom: '4px' }}>Relevant evidence chunks</div>
+                    {selectedNode.properties.chunks.map((chunk, index) => (
+                      <p key={`${selectedNode.id}-chunk-${index}`} style={{ margin: '0 0 6px', padding: '6px 8px', borderRadius: '5px', background: '#f1f5f9', color: '#334155', lineHeight: 1.4, whiteSpace: 'normal' }}>
+                        {chunk}
+                      </p>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
             <div style={{ fontSize: '0.675rem', color: '#059669', fontWeight: 600, marginTop: '2px' }}>
-              ✓ Verified in Neo4j Knowledge Graph
+              ✓ Linked to source evidence
             </div>
           </div>
         )}
@@ -622,7 +644,9 @@ export default function AskKnowledgePage() {
     "What did Castro PLC buy?",
     "Who are the sellers and buyers?",
     "Which company issued invoice 97159829?",
-    "What products and line items are in our invoices?"
+    "What products and line items are in our invoices?",
+    "Does invoice 78100002 match the agreement price?",
+    "What did the email say about the credit note?"
   ];
 
   const handleSearch = async (overrideQuery) => {
@@ -669,7 +693,7 @@ export default function AskKnowledgePage() {
           Ask Knowledge Agent
         </h1>
         <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', marginTop: '4px' }}>
-          Query structured facts, entities, and multi-hop relationships extracted directly from your business invoices.
+          Ask questions across invoices, agreements, purchase orders, and email threads. Answers link findings to their source evidence.
         </p>
       </div>
 
@@ -678,7 +702,7 @@ export default function AskKnowledgePage() {
         <Sparkles size={20} color="#2563eb" style={{ flexShrink: 0 }} />
         <input 
           type="text"
-          placeholder="Ask about sellers, buyers, invoice numbers, products, or values..."
+          placeholder="Ask about invoices, agreements, purchase orders, email threads, products, or values..."
           value={query}
           onChange={e => setQuery(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && handleSearch()}
@@ -851,7 +875,7 @@ export default function AskKnowledgePage() {
               </div>
             )}
 
-            {/* FORM 2: KNOWLEDGE GRAPH VIEW (NEO4J STYLE CANVAS) */}
+            {/* FORM 2: EVIDENCE SUBGRAPH VIEW */}
             {answerView === 'graph' && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
                 <InteractiveSubgraph graphData={result.graph} />

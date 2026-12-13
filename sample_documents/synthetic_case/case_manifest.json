@@ -1,0 +1,79 @@
+{
+  "synthetic": true,
+  "case_id": "CASE-SYN-001",
+  "agreement": "AGR-SYN-2026-041",
+  "purchase_order": "PO-SYN-4501",
+  "buyer": "Maple Research Lab",
+  "supplier": "Northstar Office Systems Ltd",
+  "invoices": [
+    {
+      "filename": "Invoice_78100001.pdf",
+      "invoice_number": "78100001",
+      "subtotal_usd": 3360,
+      "tax_usd": 268.8,
+      "total_usd": 3628.8,
+      "items": [
+        {
+          "description": "Dell Latitude laptop",
+          "quantity": 2,
+          "unit_price_usd": 1200,
+          "line_total_usd": 2400
+        },
+        {
+          "description": "24-inch monitor",
+          "quantity": 4,
+          "unit_price_usd": 240,
+          "line_total_usd": 960
+        }
+      ]
+    },
+    {
+      "filename": "Invoice_78100002.pdf",
+      "invoice_number": "78100002",
+      "subtotal_usd": 3220,
+      "tax_usd": 257.6,
+      "total_usd": 3477.6,
+      "items": [
+        {
+          "description": "Dell Latitude laptop",
+          "quantity": 2,
+          "unit_price_usd": 1250,
+          "line_total_usd": 2500
+        },
+        {
+          "description": "24-inch monitor",
+          "quantity": 3,
+          "unit_price_usd": 240,
+          "line_total_usd": 720
+        }
+      ]
+    },
+    {
+      "filename": "Invoice_78100003.pdf",
+      "invoice_number": "78100003",
+      "subtotal_usd": 3120,
+      "tax_usd": 249.6,
+      "total_usd": 3369.6,
+      "items": [
+        {
+          "description": "Dell Latitude laptop",
+          "quantity": 2,
+          "unit_price_usd": 1200,
+          "line_total_usd": 2400
+        },
+        {
+          "description": "24-inch monitor",
+          "quantity": 3,
+          "unit_price_usd": 240,
+          "line_total_usd": 720
+        }
+      ]
+    }
+  ],
+  "expected_findings": [
+    "Laptop price is USD 1,200.00 each.",
+    "Invoice 78100002 overbills two laptops by USD 100 before tax.",
+    "Supplier promised credit note CN-SYN-3001 for USD 108 including tax.",
+    "All 6 laptops and 10 monitors were delivered by 10 December 2026."
+  ]
+}

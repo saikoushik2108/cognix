@@ -186,3 +186,14 @@ npm run dev -- --host 127.0.0.1 --port 5173
 The repository contains real sample files in `sample_documents/`:
 - `Contract_001.pdf` & `Contract_001.txt`: Master Hardware Supply Agreement between ABC Technologies Pvt. Ltd. and XYZ Corporation covering 500 Dell PowerEdge servers worth INR 2.5 Crore.
 - `Invoice_034.pdf` & `Invoice_034.txt`: Tax Invoice for partial delivery batch 1 (200 Dell PowerEdge servers) totaling INR 1.0 Crore.
+## Run with Docker
+
+Install and start Docker Desktop, then run this one command from the repository root:
+
+```powershell
+docker compose up --build
+```
+
+This builds and runs Cognix in a **single container**: the FastAPI backend serves both the React app and its API. Open the app at [http://localhost:5173](http://localhost:5173); API documentation is at [http://localhost:5173/docs](http://localhost:5173/docs). The knowledge cache persists in a named Docker volume. The query graph shows one node per cited document and keeps relevant text chunks on that node; use the graph filter to find a document or chunk. Stop with `Ctrl+C`; run `docker compose down` to remove the container while retaining saved data. Use `docker compose down -v` only when you also want to delete that data.
+
+Optional provider keys can be set in a root `.env` file or in the shell before starting Compose. The app runs without them using its local parsers and knowledge cache. To use a Nemotron server running on the Windows host, set `NEMOTRON_API_URL=http://host.docker.internal:8001/v1/chat/completions`. The Nemotron model server itself must be running separately.

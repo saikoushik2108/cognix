@@ -1,0 +1,11 @@
+.git
+**/.git
+**/.env
+**/.venv
+**/venv
+**/node_modules
+**/dist
+**/__pycache__
+**/*.py[cod]
+backend/data/invoices_dataset
+*.log

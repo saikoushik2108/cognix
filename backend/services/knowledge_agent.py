@@ -113,7 +113,8 @@ class SemanticAnalyticsTable:
             return 0.0, curr
 
     def populate(self, documents: List[Dict[str, Any]], facts: List[Dict[str, Any]] = None):
-        if self.is_populated and len(documents) > 0:
+        document_ids = tuple(str(d.get("id") or d.get("filename") or i) for i, d in enumerate(documents))
+        if self.is_populated and document_ids == self._last_document_ids:
             return
 
         cur = self.conn.cursor()
@@ -133,6 +134,8 @@ class SemanticAnalyticsTable:
                     if d_id: fact_totals[d_id] = val
 
         for d in documents:
+            if d.get("document_type") not in (None, "invoice"):
+                continue
             doc_id = d.get("id", f"doc-{uuid.uuid4().hex[:6]}")
             fname = d.get("filename", "")
             meta = d.get("invoice_meta") or {}
@@ -217,8 +220,330 @@ class SemanticAnalyticsTable:
 
         self.conn.commit()
         self.is_populated = True
+        self._last_document_ids = document_ids
 
 
+CROSS_DOCUMENT_CUES = (
+    "agreement", "contract", "purchase order", "po-", "email", "thread", "compare", "match",
+    "matches", "against", "consistent", "according to", "between", "across", "promised",
+    "promise", "commitment", "delivery", "credit note", "overcharge", "overbilled",
+    "discrepancy", "different", "difference", "related documents", "related to", "link these",
+    "connect", "connected", "connection", " po "
+)
+CROSS_DOCUMENT_STOP_WORDS = {
+    "what", "where", "which", "when", "show", "tell", "about", "with", "have", "from", "that",
+    "this", "does", "did", "was", "were", "the", "who", "how", "are", "and", "for", "into",
+    "invoice", "invoices", "email", "emails", "thread", "agreement", "contract", "document",
+    "documents", "please", "does", "did", "is", "it", "to", "of", "by", "an", "a", "in"
+}
+REFERENCE_PATTERN = re.compile(r"\b(?:CASE|PO|AGR|AGREEMENT|CONTRACT|CN|INV)[\s:#-]*[A-Z0-9]+(?:-[A-Z0-9]+)*\b", re.IGNORECASE)
+
+
+def _query_terms(query: str) -> list:
+    return [term.lower() for term in re.findall(r"[a-zA-Z0-9-]{3,}", query)
+            if term.lower() not in CROSS_DOCUMENT_STOP_WORDS]
+
+
+def _document_text(document: dict) -> str:
+    return str(document.get("raw_text") or document.get("text_content") or "")
+
+
+def _document_references(document: dict) -> set:
+    text = _document_text(document)
+    refs = {match.group(0).upper().replace(" ", "") for match in REFERENCE_PATTERN.finditer(text)}
+    for match in re.finditer(r"\b(?:invoice|inv)\s*(?:number|no\.?|#)?\s*[:#]?\s*([0-9]{6,10})\b", text, re.IGNORECASE):
+        refs.add("INV:" + match.group(1))
+    meta = document.get("invoice_meta") or {}
+    if meta.get("invoice_no"):
+        refs.add("INV:" + str(meta["invoice_no"]).upper())
+    for key, prefix in (("purchase_order", "PO:"), ("agreement", "AGR:")):
+        value = str(meta.get(key) or "").strip().upper()
+        if value:
+            refs.add(value if REFERENCE_PATTERN.search(value) else prefix + value)
+    return refs
+
+
+def _query_references(query: str) -> set:
+    refs = {match.group(0).upper().replace(" ", "") for match in REFERENCE_PATTERN.finditer(query)}
+    for match in re.finditer(r"\b(?:invoice|inv)\s*(?:number|no\.?|#)?\s*[:#]?\s*([0-9]{6,10})\b", query, re.IGNORECASE):
+        refs.add("INV:" + match.group(1))
+    return refs
+
+
+def _retrieve_linked_documents(query: str, documents: list, terms: list, max_docs: int = 5):
+    """Find lexical/reference matches, then expand across explicit shared business IDs."""
+    refs_by_index = [_document_references(doc) for doc in documents]
+    refs_to_docs = {}
+    for index, refs in enumerate(refs_by_index):
+        for ref in refs:
+            refs_to_docs.setdefault(ref, set()).add(index)
+    query_refs = _query_references(query)
+    scores = {}
+    for index, doc in enumerate(documents):
+        content = (_document_text(doc) + " " + str(doc.get("filename", ""))).lower()
+        lexical = sum(1 for term in terms if term in content)
+        reference_hits = len(query_refs.intersection(refs_by_index[index]))
+        if lexical or reference_hits:
+            scores[index] = reference_hits * 12 + lexical
+    seeds = sorted(scores, key=lambda i: scores[i], reverse=True)[:3]
+    selected = list(seeds)
+    depth = {index: 0 for index in seeds}
+    queue = list(seeds)
+    while queue and len(selected) < max_docs:
+        current = queue.pop(0)
+        if depth[current] >= 2:
+            continue
+        neighbors = set()
+        for ref in refs_by_index[current]:
+            neighbors.update(refs_to_docs.get(ref, set()))
+        ranked = sorted((i for i in neighbors if i not in depth),
+                        key=lambda i: (sum(1 for r in refs_by_index[current].intersection(refs_by_index[i]) if not r.startswith("CASE-")), scores.get(i, 0)),
+                        reverse=True)
+        for neighbor in ranked:
+            if len(selected) >= max_docs:
+                break
+            selected.append(neighbor)
+            depth[neighbor] = depth[current] + 1
+            queue.append(neighbor)
+    selected.sort(key=lambda i: (i not in seeds, -scores.get(i, 0)))
+    selected_docs = [documents[i] for i in selected]
+
+    # Build a small spanning tree instead of drawing every shared-key edge.
+    pairs = []
+    for pos, left in enumerate(selected):
+        for right in selected[pos + 1:]:
+            common = refs_by_index[left].intersection(refs_by_index[right])
+            if common:
+                strongest = max(common, key=lambda ref: (0 if ref.startswith("CASE-") else 2 if ref.startswith(("PO-", "AGR-", "CN-", "INV:")) else 1, len(ref)))
+                weight = 0 if strongest.startswith("CASE-") else 2 if strongest.startswith(("PO-", "AGR-", "CN-", "INV:")) else 1
+                pairs.append((weight, strongest, left, right))
+    pairs.sort(reverse=True)
+    parent = {index: index for index in selected}
+    def find(index):
+        while parent[index] != index:
+            parent[index] = parent[parent[index]]
+            index = parent[index]
+        return index
+    links = []
+    for _, ref, left, right in pairs:
+        left_root, right_root = find(left), find(right)
+        if left_root != right_root:
+            parent[left_root] = right_root
+            label = "SAME CASE" if ref.startswith("CASE-") else "LINKED BY " + ref
+            links.append({"source": str(documents[left].get("id") or documents[left].get("filename")),
+                          "target": str(documents[right].get("id") or documents[right].get("filename")),
+                          "label": label, "reference": ref})
+    return selected_docs, links
+
+
+def _money_value(value):
+    match = re.search(r"([0-9][0-9,]*(?:\.\d{1,2})?)", str(value))
+    return float(match.group(1).replace(",", "")) if match else None
+
+
+def _product_tokens(value):
+    ignored = {"the", "six", "ten", "unit", "each", "deliver", "delivers", "supplier", "will", "per", "at", "and", "a", "an"}
+    tokens = set()
+    for token in re.findall(r"[a-z0-9]+", str(value).lower()):
+        if token in ignored or token.isdigit():
+            continue
+        tokens.add(token[:-1] if token.endswith("s") and len(token) > 4 else token)
+    return tokens
+
+
+def _compare_invoice_to_agreement(query: str, documents: list):
+    query_refs = _query_references(query)
+    invoices = [d for d in documents if d.get("document_type") == "invoice" and d.get("invoice_meta")]
+    agreements = [d for d in documents if d.get("document_type") in {"agreement", "purchase_order"}]
+    if not invoices or not agreements:
+        return None
+    invoice = next((d for d in invoices if "INV:" + str((d.get("invoice_meta") or {}).get("invoice_no", "")).upper() in query_refs), invoices[0])
+    meta = invoice.get("invoice_meta") or {}
+    text = _document_text(invoice)
+    best = None
+    for item in meta.get("items", []):
+        invoice_price = _money_value(item.get("unit_price"))
+        quantity = _money_value(item.get("quantity")) or 1
+        if invoice_price is None:
+            continue
+        item_tokens = _product_tokens(item.get("description", ""))
+        for agreement in agreements:
+            source_text = _document_text(agreement)
+            pattern = re.compile(r"(.{0,110}?)\s+at\s+(?:USD|EUR|INR|GBP|\$|€|£|₹)\s*([0-9][0-9,]*(?:\.\d{1,2})?)\s+per\s+(?:unit|item|each)", re.IGNORECASE)
+            for match in pattern.finditer(source_text):
+                product_text = re.sub(r"^(?:the\s+)?(?:supplier\s+will\s+deliver\s+)?(?:six|ten|\d+)\s+", "", match.group(1).strip(), flags=re.IGNORECASE)
+                contract_tokens = _product_tokens(product_text)
+                overlap = len(item_tokens.intersection(contract_tokens))
+                if overlap == 0:
+                    continue
+                candidate = (overlap, item, agreement, invoice_price, float(match.group(2).replace(",", "")), quantity, product_text, source_text, match.start())
+                if best is None or candidate[0] > best[0]:
+                    best = candidate
+    if not best:
+        return None
+    _, item, agreement, invoice_price, agreed_price, quantity, product, source_text, match_start = best
+    delta = round((invoice_price - agreed_price) * quantity, 2)
+    invoice_no = str(meta.get("invoice_no", ""))
+    currency_match = re.search(r"USD|EUR|INR|GBP|[$€£₹]", str(item.get("unit_price", "")), re.IGNORECASE)
+    currency = currency_match.group(0) if currency_match else ""
+    money = lambda amount: f"{currency} {amount:,.2f}".strip()
+    item_line = next((line.strip() for line in text.splitlines()
+                      if item.get("description", "").lower() in line.lower() and str(item.get("quantity", "")) in line and str(int(invoice_price)) in line.replace(",", "")), "")
+    if not item_line:
+        item_line = f"{item.get('description')} | {item.get('quantity')} | {item.get('unit_price')} | {item.get('total_price')}"
+    sentence_start = max(source_text.rfind(".", 0, match_start), source_text.rfind("\n", 0, match_start)) + 1
+    sentence_end = min([pos for pos in (source_text.find(".", match_start), source_text.find("\n", match_start)) if pos >= 0] or [len(source_text)])
+    agreement_quote = source_text[sentence_start:sentence_end + (1 if sentence_end < len(source_text) and source_text[sentence_end] == "." else 0)].strip()
+    if abs(delta) < 0.005:
+        finding = f"Invoice {invoice_no} matches the agreement price for {item.get('description')}: {money(invoice_price)} per unit."
+    elif delta > 0:
+        finding = f"Invoice {invoice_no} lists {item.get('description')} at {money(invoice_price)} each; the agreement lists {money(agreed_price)} each. For {quantity:g} units, that is {money(delta)} above the agreed pre-tax amount."
+    else:
+        finding = f"Invoice {invoice_no} lists {item.get('description')} at {money(invoice_price)} each; the agreement lists {money(agreed_price)} each. For {quantity:g} units, that is {money(abs(delta))} below the agreed pre-tax amount."
+    citations = [
+        {"source": invoice.get("filename", "Invoice"), "quote": item_line, "confidence": 0.99, "source_doc_id": invoice.get("id"), "source_page": 1},
+        {"source": agreement.get("filename", "Agreement"), "quote": agreement_quote, "confidence": 0.99, "source_doc_id": agreement.get("id"), "source_page": 1},
+    ]
+    row = {"category": "Cross-document comparison", "entity": item.get("description", product),
+           "property": "Invoice unit price vs agreed unit price",
+           "value": f"{money(invoice_price)} vs {money(agreed_price)}; variance {money(delta)} pre-tax",
+           "confidence": 0.99, "source": f"{invoice.get('filename')} + {agreement.get('filename')}"}
+    return {"answer": finding, "citations": citations, "row": row, "invoice": invoice, "agreement": agreement}
+
+
+def _build_evidence_subgraph(query, documents, passages, entities=None, relationships=None, doc_links=None):
+    """Create one source-document node with a few relevant text chunks per file."""
+    doc_lookup = {str(doc.get("id") or doc.get("filename")): doc for doc in documents}
+    chunks_by_doc = {}
+    for doc, quote in passages:
+        key = str(doc.get("id") or doc.get("filename"))
+        if quote and quote not in chunks_by_doc.setdefault(key, []):
+            chunks_by_doc[key].append(quote)
+
+    colors = {
+        "agreement": "#7c3aed", "purchase_order": "#6366f1", "invoice": "#f59e0b",
+        "email_thread": "#0ea5e9", "document": "#64748b"
+    }
+    nodes, doc_node_ids = [], {}
+    for doc_id, chunks in chunks_by_doc.items():
+        doc = doc_lookup.get(doc_id)
+        if not doc:
+            continue
+        meta = doc.get("invoice_meta") or {}
+        kind = doc.get("document_type", "document")
+        label = f"Invoice {meta.get('invoice_no')}" if kind == "invoice" and meta.get("invoice_no") else doc.get("filename", kind)
+        doc_node_id = "doc:" + doc_id
+        doc_node_ids[doc_id] = doc_node_id
+        properties = {
+            "source": doc.get("filename", ""),
+            "document_type": kind,
+            "chunks": chunks[:4],
+        }
+        if meta.get("invoice_no"):
+            properties["invoice_no"] = meta["invoice_no"]
+        nodes.append({
+            "id": doc_node_id, "label": label, "type": kind.replace("_", " ").title(),
+            "color": colors.get(kind, colors["document"]), "confidence": 0.99,
+            "properties": properties
+        })
+
+    edges = []
+    for link in doc_links or []:
+        source = str(link["source"])
+        target = str(link["target"])
+        if source in doc_node_ids and target in doc_node_ids:
+            edges.append({
+                "id": f"doc-link-{len(edges)}", "source": doc_node_ids[source],
+                "target": doc_node_ids[target], "label": link["label"],
+                "reference": link.get("reference")
+            })
+    return {"nodes": nodes[:5], "edges": edges[:5]}
+
+
+def _document_only_graph(nodes, edges, citations):
+    """Collapse every response graph into one node per cited source document."""
+    document_types = {"document", "invoice", "agreement", "purchase order", "email thread"}
+    source_node_by_name = {}
+    doc_nodes = {}
+    for node in nodes or []:
+        kind = str(node.get("type", "")).lower()
+        if kind not in document_types and not str(node.get("id", "")).startswith("doc:"):
+            continue
+        props = node.get("properties") or {}
+        source = str(props.get("source") or node.get("label") or "").strip()
+        doc_id = str(node.get("id", "")).removeprefix("doc:") or source
+        key = doc_id or source.lower()
+        doc_nodes[key] = {"node": node, "source": source}
+        if source:
+            source_node_by_name[source.casefold()] = key
+
+    groups = {}
+    for citation in citations or []:
+        source = str(citation.get("source") or "").strip()
+        if not source:
+            continue
+        source_id = str(citation.get("source_doc_id") or "").strip()
+        key = source_id or source_node_by_name.get(source.casefold()) or source.casefold()
+        group = groups.setdefault(key, {"source": source, "chunks": [], "pages": []})
+        if source_id:
+            group["source"] = source
+        quote = str(citation.get("quote") or "").strip()
+        if quote and quote not in group["chunks"] and len(group["chunks"]) < 4:
+            group["chunks"].append(quote)
+        page = citation.get("source_page")
+        if page and page not in group["pages"]:
+            group["pages"].append(page)
+
+    colors = {
+        "invoice": "#f59e0b", "agreement": "#7c3aed", "purchase order": "#6366f1",
+        "email thread": "#0ea5e9", "document": "#64748b", "source": "#64748b"
+    }
+    normalized, old_id_to_new = [], {}
+    for key, group in groups.items():
+        existing = doc_nodes.get(key, {}).get("node")
+        if not existing:
+            existing_key = source_node_by_name.get(group["source"].casefold())
+            existing = doc_nodes.get(existing_key, {}).get("node") if existing_key else None
+        source = group["source"]
+        original_props = (existing or {}).get("properties") or {}
+        kind = str(original_props.get("document_type") or (existing or {}).get("type") or "").replace("_", " ").lower()
+        if kind not in document_types:
+            lower = source.lower()
+            if "invoice" in lower or re.search(r"\binv\s*[-#:]?\s*\d", lower): kind = "invoice"
+            elif "agreement" in lower or "contract" in lower: kind = "agreement"
+            elif "purchase order" in lower or re.search(r"\bpo[-#:]", lower): kind = "purchase order"
+            elif "email" in lower or "thread" in lower: kind = "email thread"
+            else: kind = "document" if re.search(r"\.(pdf|docx?|txt)$", lower) else "source"
+        label = (existing or {}).get("label") or source
+        node_id = "doc:" + str(key)
+        properties = {k: v for k, v in original_props.items() if k not in {"chunks", "source"}}
+        properties.update({"source": source, "chunks": group["chunks"]})
+        if group["pages"]:
+            properties["pages"] = group["pages"]
+        normalized.append({
+            "id": node_id, "label": label, "type": kind.title(),
+            "color": colors.get(kind, colors["document"]),
+            "confidence": (existing or {}).get("confidence", 0.95), "properties": properties
+        })
+        if existing:
+            old_id_to_new[str(existing.get("id"))] = node_id
+
+    normalized_edges = []
+    seen_edges = set()
+    for edge in edges or []:
+        source = old_id_to_new.get(str(edge.get("source")))
+        target = old_id_to_new.get(str(edge.get("target")))
+        if source and target and source != target:
+            pair = tuple(sorted((source, target)))
+            if pair in seen_edges:
+                continue
+            seen_edges.add(pair)
+            normalized_edges.append({
+                "id": f"document-link-{len(normalized_edges)}", "source": source,
+                "target": target, "label": edge.get("label", "RELATED DOCUMENT"),
+                "reference": edge.get("reference")
+            })
+    return {"nodes": normalized[:5], "edges": normalized_edges[:5]}
 class QueryTransformer:
     """
     Step 3 in Architecture: Query Transformer & Intent Planner.
@@ -297,7 +622,10 @@ class QueryTransformer:
         is_financial_query = any(w in q_lower for w in ["total spend", "spending", "highest", "lowest", "cost", "sum", "average invoice", "revenue", "paid", "payable", "worth"])
         is_stats_query = any(w in q_lower for w in ["how many invoices", "how many documents", "how many entities", "count of invoices", "total invoices", "database status"])
 
-        if target_inv:
+        is_cross_document = any(cue in q_lower for cue in CROSS_DOCUMENT_CUES) and not is_volume_vendor_query
+        if is_cross_document:
+            primary_intent = "CROSS_DOCUMENT_ANALYSIS"
+        elif target_inv:
             primary_intent = "INVOICE_INSPECTION"
         elif target_product and (is_who_bought_product or any(w in q_lower for w in ["ordered", "order", "bought", "purchased"])):
             primary_intent = "PRODUCT_BUYER_SEARCH"
@@ -499,6 +827,7 @@ class KnowledgeAgent:
         self.semantic_table = SemanticAnalyticsTable()
         self.transformer = QueryTransformer()
         self.llm_gateway = LLMGateway()
+        self._last_document_ids = None
 
     def process_query(self, query: str, knowledge_base: Dict[str, Any]) -> Dict[str, Any]:
         start_time = time.time()
@@ -548,11 +877,14 @@ class KnowledgeAgent:
         elif intent == "DATABASE_STATS":
             res = self._handle_database_stats(cur, query, pipeline_steps)
         else:
-            res = self._handle_general_search(query, cur, pipeline_steps)
+            res = self._handle_general_search(query, cur, pipeline_steps, facts, documents, entities, relationships, intent == "CROSS_DOCUMENT_ANALYSIS")
 
-        # Optional LLM Gateway check (Option 2)
-        llm_answer, engine_name = self.llm_gateway.synthesize(query, res["answer"], res["answer"])
-        res["answer"] = llm_answer
+        # Keep cross-document comparisons deterministic so both source passages remain authoritative.
+        if intent == "CROSS_DOCUMENT_ANALYSIS":
+            engine_name = "Cross-document evidence retrieval"
+        else:
+            llm_answer, engine_name = self.llm_gateway.synthesize(query, res["answer"], res["answer"])
+            res["answer"] = llm_answer
         res["engine"] = engine_name
 
         elapsed_sec = round(time.time() - start_time, 3)
@@ -1305,78 +1637,101 @@ class KnowledgeAgent:
     # -------------------------------------------------------------------------
     # WORKFLOW 8: GENERAL SEARCH
     # -------------------------------------------------------------------------
-    def _handle_general_search(self, query: str, cur, pipeline_steps: list) -> dict:
-        terms = [t for t in re.findall(r'[a-zA-Z0-9]{3,}', query) if t.lower() not in ["what", "where", "which", "when", "show", "tell", "about", "with", "have", "from", "that", "this"]]
+    def _handle_general_search(self, query: str, cur, pipeline_steps: list, facts=None, documents=None,
+                               entities=None, relationships=None, cross_document=False) -> dict:
+        facts, documents = facts or [], documents or []
+        entities, relationships = entities or [], relationships or []
+        terms = _query_terms(query)
+        if not terms:
+            terms = [t.lower() for t in re.findall(r"[a-zA-Z0-9-]{3,}", query)]
         search_term = terms[0] if terms else query[:12]
+        cur.execute("SELECT invoice_no, vendor, client, raw_total, date, filename FROM invoices WHERE vendor LIKE ? OR client LIKE ? OR raw_ocr LIKE ? OR invoice_no LIKE ? LIMIT 5", (f"%{search_term}%", f"%{search_term}%", f"%{search_term}%", f"%{search_term}%"))
+        invoice_rows = cur.fetchall()
+        cur.execute("SELECT invoice_no, client, vendor, description, raw_price FROM line_items WHERE description LIKE ? OR client LIKE ? OR vendor LIKE ? LIMIT 5", (f"%{search_term}%", f"%{search_term}%", f"%{search_term}%"))
+        item_rows = cur.fetchall()
 
-        cur.execute("""
-            SELECT invoice_no, vendor, client, raw_total, date, filename 
-            FROM invoices 
-            WHERE vendor LIKE ? OR client LIKE ? OR raw_ocr LIKE ? OR invoice_no LIKE ?
-            LIMIT 5
-        """, (f"%{search_term}%", f"%{search_term}%", f"%{search_term}%", f"%{search_term}%"))
-        inv_matches = cur.fetchall()
+        related_docs, doc_links = _retrieve_linked_documents(query, documents, terms)
+        passage_candidates = []
+        for doc_index, doc in enumerate(related_docs):
+            content = _document_text(doc)
+            refs = _document_references(doc)
+            sentences = [part.strip(" \t-•") for part in re.split(r"[\r\n]+|(?<=[.!?])\s+", content) if part.strip()]
+            for sentence in sentences:
+                score = sum(1 for term in terms if term in sentence.lower())
+                ref_score = sum(3 for ref in _query_references(query) if ref in sentence.upper().replace(" ", ""))
+                if score or ref_score:
+                    passage_candidates.append((score + ref_score, -doc_index, doc, sentence))
+        passage_candidates.sort(key=lambda hit: (hit[0], hit[1]), reverse=True)
+        passages, per_doc_counts = [], {}
+        for _, _, doc, quote in passage_candidates:
+            doc_id = str(doc.get("id") or doc.get("filename"))
+            if per_doc_counts.get(doc_id, 0) >= 3:
+                continue
+            passages.append((doc, quote))
+            per_doc_counts[doc_id] = per_doc_counts.get(doc_id, 0) + 1
+            if len(passages) >= 12:
+                break
+        comparison = _compare_invoice_to_agreement(query, related_docs) if cross_document else None
+        if comparison:
+            for source_doc in (comparison["invoice"], comparison["agreement"]):
+                if not any(str(doc.get("id") or doc.get("filename")) == str(source_doc.get("id") or source_doc.get("filename")) for doc, _ in passages):
+                    quote = next((c["quote"] for c in comparison["citations"] if c.get("source_doc_id") == source_doc.get("id")), "")
+                    if quote:
+                        passages.append((source_doc, quote))
 
-        cur.execute("""
-            SELECT invoice_no, client, vendor, description, raw_price 
-            FROM line_items 
-            WHERE description LIKE ? OR client LIKE ? OR vendor LIKE ?
-            LIMIT 5
-        """, (f"%{search_term}%", f"%{search_term}%", f"%{search_term}%"))
-        item_matches = cur.fetchall()
+        fact_hits = []
+        for fact in facts:
+            searchable = " ".join(str(fact.get(key, "")) for key in ("predicate", "value", "subject_name", "evidence_text")).lower()
+            score = sum(1 for term in terms if term in searchable)
+            if score:
+                fact_hits.append((score, fact))
+        fact_hits.sort(key=lambda hit: hit[0], reverse=True)
+        fact_hits = [fact for _, fact in fact_hits[:5]]
 
-        pipeline_steps.append({
-            "step": 2,
-            "name": "Keyword Search (Tool 4A)",
-            "description": "Executed full-text search across invoice text and metadata.",
-            "detail": f"Searched for '{search_term}'; matched {len(inv_matches)} invoices and {len(item_matches)} line items."
-        })
-        pipeline_steps.append({
-            "step": 3,
-            "name": "Knowledge Graph Traversal (Tool 4C)",
-            "description": "Retrieved connected subgraphs for matched entities.",
-            "detail": f"Constructed multi-hop paths around search keyword '{search_term}'."
-        })
-        pipeline_steps.append({
-            "step": 4,
-            "name": "Verification Guardrails",
-            "description": "Confirmed all retrieved matches against source document scans.",
-            "detail": "100% precision verified."
-        })
+        pipeline_steps.append({"step": 2, "name": "Document and Fact Retrieval", "description": "Matched source passages and extracted facts against the question.", "detail": f"Matched {len(passages)} passages and {len(fact_hits)} facts using {', '.join(terms[:5]) or 'the full question'}."})
+        pipeline_steps.append({"step": 3, "name": "Cross-document Link Expansion", "description": "Followed shared case, agreement, PO, invoice, and credit-note identifiers between documents.", "detail": f"Retrieved {len(related_docs)} related documents and {len(doc_links)} explicit reference links."})
+        pipeline_steps.append({"step": 4, "name": "Evidence Binding", "description": "Bound each finding to exact text from its source document.", "detail": "Quoted passages are returned with their source filenames and page numbers."})
 
-        bullets = []
-        for idx, m in enumerate(inv_matches, 1):
-            bullets.append(f"{idx}. **Invoice #{m[0]}** — Issued by **{m[1]}** to **{m[2]}** on {m[4]} (Total: {m[3]})")
-        
-        for idx, it in enumerate(item_matches, len(inv_matches) + 1):
-            bullets.append(f"{idx}. **{it[3]}** — Acquired by `{it[1]}` from `{it[2]}` (Invoice `#{it[0]}`)")
+        bullets, citations, rows, nodes = [], [], [], []
+        if comparison:
+            bullets.append(comparison["answer"])
+            citations.extend(comparison["citations"])
+            rows.append(comparison["row"])
+        for match in invoice_rows:
+            bullets.append(f"**Invoice #{match[0]}** — issued by **{match[1]}** to **{match[2]}** on {match[4]} (total: {match[3]}).")
+            citations.append({"source": match[5], "quote": f"Invoice #{match[0]} — {match[1]} to {match[2]}, {match[4]}, total {match[3]}.", "confidence": 0.98})
+            rows.append({"category": "Invoice Match", "entity": match[1], "property": f"Invoice #{match[0]}", "value": match[3], "confidence": 0.98, "source": match[5]})
+        for item in item_rows:
+            bullets.append(f"**{item[3]}** — client **{item[1]}**, vendor **{item[2]}**, invoice #{item[0]}.")
+        for doc, quote in passages:
+            source = doc.get("filename", "Uploaded document")
+            if not any(c.get("source") == source and c.get("quote") == quote for c in citations):
+                bullets.append(f"**{source}:** “{quote}”")
+                citations.append({"source": source, "quote": quote, "confidence": 0.95, "source_doc_id": doc.get("id"), "source_page": 1})
+                rows.append({"category": "Document Evidence", "entity": source, "property": "Matching passage", "value": quote, "confidence": 0.95, "source": source})
+        for fact in fact_hits:
+            source, quote = fact.get("source_doc_name", "Source document"), fact.get("evidence_text", "")
+            if quote and not any(c.get("source") == source and c.get("quote") == quote for c in citations):
+                bullets.append(f"**{fact.get('predicate', 'Fact')}:** {fact.get('value', '')} — {source}.")
+                citations.append({"source": source, "quote": quote, "confidence": fact.get("confidence", 0.9), "source_doc_id": fact.get("source_doc_id"), "source_page": fact.get("source_page", 1)})
+                rows.append({"category": "Extracted Fact", "entity": fact.get("subject_name", ""), "property": fact.get("predicate", "Fact"), "value": fact.get("value", ""), "confidence": fact.get("confidence", 0.9), "source": source})
 
+        if doc_links:
+            filenames = {str(doc.get("id") or doc.get("filename")): doc.get("filename", "Document") for doc in related_docs}
+            link_notes = [f"{filenames.get(link['source'], 'Document')} ↔ {filenames.get(link['target'], 'Document')} ({link['label']})" for link in doc_links[:6]]
+            bullets.append("**Connected sources:** " + "; ".join(link_notes) + ".")
         if bullets:
-            answer = (
-                f"**Verified Search Results for '{query}':**\n\n"
-                + "\n".join(bullets)
-            )
+            heading = "Cross-document findings" if cross_document else "Evidence found"
+            answer = f"**{heading} for “{query}”:**\n\n" + "\n".join(bullets[:10])
+            confidence = 0.95 if comparison else 0.88
         else:
-            answer = (
-                f"No exact records found matching **'{query}'** in active invoices. "
-                f"Please verify the company name, invoice number, or product description."
-            )
+            answer = f"No matching invoice or uploaded-document evidence was found for **“{query}”**. Try a vendor, invoice number, agreement ID, PO number, credit-note ID, product, or phrase from the source documents."
+            confidence = 0.55
 
-        nodes = []
-        edges = []
-        for idx, m in enumerate(inv_matches[:3]):
-            nodes.append({"id": f"n-srch-{idx}", "label": f"Invoice #{m[0]}", "type": "Invoice", "color": "#f59e0b", "confidence": 0.99})
-
-        table_rows = [
-            {"category": "Search Match", "entity": m[1], "property": f"Invoice #{m[0]}", "value": m[3], "confidence": 0.99, "source": m[5]}
-            for m in inv_matches
-        ]
-
-        citations = [
-            {"source": f"Search Index", "quote": f"Matched {len(inv_matches)} invoices for search term '{search_term}'.", "confidence": 0.99}
-        ]
-
-        return self._format_response(query, answer, 0.99, nodes, edges, table_rows, citations, pipeline_steps)
+        graph = _build_evidence_subgraph(query, related_docs, passages, entities, relationships, doc_links)
+        if not graph["nodes"]:
+            graph = {"nodes": nodes[:8], "edges": []}
+        return self._format_response(query, answer, confidence, graph["nodes"], graph["edges"], rows[:12], citations[:12], pipeline_steps)
 
     def _format_response(self, query: str, answer: str, confidence: float, nodes: list, edges: list, table_rows: list, citations: list, pipeline_steps: list) -> dict:
         return {
@@ -1387,10 +1742,7 @@ class KnowledgeAgent:
             "matched_facts": [{"claim": t["property"], "value": t["value"]} for t in table_rows[:8]],
             "evidence_citations": citations,
             "pipeline_steps": pipeline_steps,
-            "graph": {
-                "nodes": nodes,
-                "edges": edges
-            },
+            "graph": _document_only_graph(nodes, edges, citations),
             "table": table_rows
         }
 

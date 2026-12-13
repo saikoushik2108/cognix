@@ -21,7 +21,8 @@ from services.knowledge_agent import knowledge_agent
 from services.neo4j_service import neo4j_service
 from services.invoice_dataset_loader import invoice_dataset_loader
 from services.document_parser import (
-    extract_text_from_pdf, extract_text_from_docx, extract_text_from_txt
+    extract_text_from_pdf, extract_text_from_docx, extract_text_from_txt,
+    extract_invoice_metadata_from_text, infer_document_type
 )
 
 app = FastAPI(
@@ -104,8 +105,13 @@ db_contradictions: List[dict] = list(DEMO_CONTRADICTIONS)
 db_semantic_model: List[dict] = list(SEMANTIC_MODEL_ENTITIES)
 db_settings = SettingsModel()
 
+FRONTEND_BUILD_DIR = os.path.abspath(os.path.join(os.path.dirname(os.path.dirname(__file__)), "frontend", "dist"))
+
 @app.get("/")
 def read_root():
+    frontend_index = os.path.join(FRONTEND_BUILD_DIR, "index.html")
+    if os.path.isfile(frontend_index):
+        return FileResponse(frontend_index)
     return {
         "app": "KnowFlow AI",
         "tagline": "Document Intelligence -> Structured Knowledge",
@@ -116,6 +122,10 @@ def read_root():
         "facts_count": len(db_facts),
         "review_items_pending": len([r for r in db_review_items if r["status"] == "Pending"])
     }
+
+@app.get("/healthz", include_in_schema=False)
+def health_check():
+    return {"status": "ok"}
 
 # --- DOCUMENT ENDPOINTS ---
 
@@ -206,7 +216,7 @@ async def upload_document(
 
     # Dynamic document parsing using PyMuPDF / python-docx
     if ext == "pdf":
-        extracted = extract_text_from_pdf(file_bytes)
+        extracted = extract_text_from_pdf(file_bytes, filename)
     elif ext in ["docx", "doc"]:
         extracted = extract_text_from_docx(file_bytes)
     else:
@@ -216,6 +226,8 @@ async def upload_document(
     text_content = extracted.get("text", "") or "No readable text could be extracted."
     pages_count = extracted.get("pages_count", 1)
     pages = extracted.get("pages", [{"page_number": 1, "title": "Page 1", "text": text_content}])
+    document_type = infer_document_type(filename, text_content)
+    invoice_meta = extract_invoice_metadata_from_text(text_content) if document_type == "invoice" else None
 
     # Dynamic AI Extraction of entities, relationships, facts, and evidence
     extracted_entities = ai_service.extract_entities(text_content, doc_id=doc_id, doc_name=filename)
@@ -264,6 +276,9 @@ async def upload_document(
         "id": doc_id,
         "filename": filename,
         "file_type": file_type,
+        "document_type": document_type,
+        "invoice_meta": invoice_meta,
+        "raw_text": text_content,
         "file_size": f"{size_kb} KB",
         "uploaded_at": "Today",
         "status": "Completed",
@@ -765,3 +780,18 @@ def ingest_all_invoices():
         db_facts = kg["facts"]
         db_evidence = kg["evidence"]
     return res
+
+
+@app.get("/{frontend_path:path}", include_in_schema=False)
+def serve_frontend(frontend_path: str):
+    frontend_index = os.path.join(FRONTEND_BUILD_DIR, "index.html")
+    if not os.path.isfile(frontend_index):
+        raise HTTPException(status_code=404, detail="Frontend build is unavailable")
+    candidate = os.path.abspath(os.path.join(FRONTEND_BUILD_DIR, frontend_path))
+    try:
+        is_inside_frontend = os.path.commonpath([FRONTEND_BUILD_DIR, candidate]) == FRONTEND_BUILD_DIR
+    except ValueError:
+        is_inside_frontend = False
+    if is_inside_frontend and os.path.isfile(candidate):
+        return FileResponse(candidate)
+    return FileResponse(frontend_index)

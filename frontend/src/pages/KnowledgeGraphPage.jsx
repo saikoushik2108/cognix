@@ -109,21 +109,29 @@ export default function KnowledgeGraphPage() {
 
     if (rawNodes.length === 0) return;
 
-    // 1. Filter nodes based on category and search query
-    let filteredNodes = rawNodes.filter(n => {
+    // 1. Filter by document ontology class. A search then adds one-hop related documents.
+    const categoryNodes = rawNodes.filter(n => {
       const type = (n.type && n.type !== 'customKnowledgeNode')
         ? n.type
         : (n.data?.type && n.data.type !== 'customKnowledgeNode' ? n.data.type : 'Entity');
-
-      if (filterType !== 'All' && type !== filterType) return false;
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase();
-        const lbl = (n.label || n.data?.label || '').toLowerCase();
-        const id = (n.id || '').toLowerCase();
-        return lbl.includes(q) || id.includes(q);
-      }
-      return true;
+      return filterType === 'All' || type === filterType;
     });
+    let filteredNodes = categoryNodes;
+    if (searchQuery.trim()) {
+      const q = searchQuery.trim().toLowerCase();
+      const matches = rawNodes.filter(n => {
+        const searchable = [n.label, n.id, n.data?.source, ...(n.data?.ontology?.identifiers || [])]
+          .filter(Boolean).join(' ').toLowerCase();
+        return searchable.includes(q);
+      });
+      const matchedIds = new Set(matches.map(n => n.id));
+      const focusIds = new Set(matchedIds);
+      rawEdges.forEach(edge => {
+        if (matchedIds.has(edge.source)) focusIds.add(edge.target);
+        if (matchedIds.has(edge.target)) focusIds.add(edge.source);
+      });
+      filteredNodes = rawNodes.filter(n => focusIds.has(n.id));
+    }
 
     // 2. Apply view density limit if selected (to allow smooth exploration of 150, 300, 800, or all 2700+)
     if (viewLimit > 0 && filteredNodes.length > viewLimit) {
@@ -154,13 +162,10 @@ export default function KnowledgeGraphPage() {
       const color = COLOR_MAP[type] || '#2563eb';
       const deg = degMap[n.id] || 1;
 
-      // Refined sizes: Hubs (Invoices/Orgs) are prominent, Items are sleek to prevent overlapping clumps
-      let size = 4.5;
-      if (type === 'Invoice') size = 7.0;
-      else if (type === 'Company' || type === 'Organization') size = 8.0;
-      else if (type === 'Product') size = 3.8;
-      else if (type === 'Money') size = 4.2;
-      else if (type === 'Location') size = 4.5;
+      // Document nodes stay large enough to read after the graph spreads out.
+      let size = 6.0;
+      if (type === 'Invoice' || type === 'Contract') size = 8.0;
+      else if (type === 'EmailThread') size = 7.5;
 
       // Galaxy spiral distribution prevents 2,700 nodes from starting on the same point
       const angle = idx * 0.45;
@@ -212,8 +217,8 @@ export default function KnowledgeGraphPage() {
       forceAtlas2.assign(graph, {
         iterations: Math.min(160, Math.max(70, Math.floor(35000 / graph.order))),
         settings: {
-          gravity: 0.18,          // Low gravity expands clusters gracefully
-          scalingRatio: 35,       // Strong inter-cluster separation prevents clumps
+          gravity: 0.08,
+          scalingRatio: 90,
           adjustSizes: true,      // PREVENTS NODE OVERLAPPING
           barnesHutOptimize: true,
           barnesHutTheta: 0.8,
@@ -370,8 +375,8 @@ export default function KnowledgeGraphPage() {
       forceAtlas2.assign(graph, {
         iterations: 120,
         settings: {
-          gravity: 0.18,
-          scalingRatio: 35,
+          gravity: 0.08,
+          scalingRatio: 90,
           adjustSizes: true,
           barnesHutOptimize: true,
           slowDown: 3.0

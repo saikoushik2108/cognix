@@ -95,6 +95,68 @@ def _link_label(reference: str) -> str:
     return "SHARED REFERENCE"
 
 
+def _reference_kind(reference: str) -> str:
+    value = reference.upper()
+    if value.startswith("CASE"):
+        return "case"
+    if value.startswith("PO"):
+        return "purchase_order"
+    if value.startswith(("AGR", "AGREEMENT", "CONTRACT")):
+        return "agreement"
+    if value.startswith("INV"):
+        return "invoice"
+    if value.startswith("CN"):
+        return "credit_note"
+    return "other"
+
+
+def _document_edge(document: Dict[str, Any], other: Dict[str, Any], shared: set) -> Dict[str, Any] | None:
+    left_type = (document.get("ontology") or {}).get("document_type", "document")
+    right_type = (other.get("ontology") or {}).get("document_type", "document")
+    kinds = {_reference_kind(ref) for ref in shared}
+
+    # Multiple invoices under one PO belong to the same case, but should not form a clique.
+    if left_type == right_type == "invoice" and not (kinds & {"invoice", "credit_note"}):
+        return None
+
+    preferred = []
+    label = "RELATED DOCUMENTS"
+    if left_type == "invoice" and right_type == "purchase_order":
+        preferred, label = ["purchase_order"], "BILLED UNDER PURCHASE ORDER"
+    elif right_type == "invoice" and left_type == "purchase_order":
+        preferred, label = ["purchase_order"], "BILLED UNDER PURCHASE ORDER"
+    elif left_type == "invoice" and right_type == "agreement":
+        preferred, label = ["agreement"], "REFERENCES AGREEMENT"
+    elif right_type == "invoice" and left_type == "agreement":
+        preferred, label = ["agreement"], "REFERENCES AGREEMENT"
+    elif left_type == "purchase_order" and right_type == "agreement":
+        preferred, label = ["agreement"], "GOVERNED BY AGREEMENT"
+    elif right_type == "purchase_order" and left_type == "agreement":
+        preferred, label = ["agreement"], "GOVERNED BY AGREEMENT"
+    elif "email_thread" in {left_type, right_type} and "invoice" in {left_type, right_type}:
+        preferred, label = ["invoice", "purchase_order", "agreement"], "DISCUSSED IN EMAIL THREAD"
+    elif "email_thread" in {left_type, right_type}:
+        preferred, label = ["purchase_order", "agreement", "credit_note", "invoice", "case"], "REFERENCED IN EMAIL THREAD"
+    else:
+        preferred = ["invoice", "credit_note", "agreement", "purchase_order", "case", "other"]
+
+    ref = next((item for kind in preferred for item in shared if _reference_kind(item) == kind), None)
+    if ref is None:
+        return None
+    # Orient links from the record that references another record.
+    if left_type == "email_thread" or (left_type == "invoice" and right_type in {"agreement", "purchase_order"}) or (left_type == "purchase_order" and right_type == "agreement"):
+        source, target = document, other
+    elif right_type == "email_thread" or (right_type == "invoice" and left_type in {"agreement", "purchase_order"}) or (right_type == "purchase_order" and left_type == "agreement"):
+        source, target = other, document
+    else:
+        source, target = document, other
+        label = _link_label(ref)
+    return {
+        "source": source.get("id"), "target": target.get("id"),
+        "label": label, "reference": ref,
+    }
+
+
 def link_document_to_existing(document: Dict[str, Any], existing_documents: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """Create one persisted document edge per prior document with a shared business ID."""
     ontology = document.get("ontology") or {}
@@ -107,17 +169,15 @@ def link_document_to_existing(document: Dict[str, Any], existing_documents: List
         shared = refs & other_refs
         if not shared:
             continue
-        # Prefer a specific commercial identifier over a general case identifier.
-        reference = max(shared, key=lambda x: (0 if x.startswith("CASE") else 2 if x.startswith(("PO", "AGR", "AGREEMENT", "CONTRACT", "INV", "CN")) else 1, len(x)))
-        links.append({
+        edge = _document_edge(document, other, shared)
+        if edge is None:
+            continue
+        edge.update({
             "id": "doclink-" + "-".join(sorted([str(document.get("id")), str(other.get("id"))])),
-            "source": document.get("id"),
-            "target": other.get("id"),
-            "label": _link_label(reference),
-            "reference": reference,
             "match_type": "shared_business_identifier",
             "confidence": 1.0,
         })
+        links.append(edge)
     return links
 
 
@@ -128,10 +188,10 @@ def prepare_document(document: Dict[str, Any], existing_documents: List[Dict[str
     document["ontology"] = build_document_ontology(doc_type, document.get("filename", ""), text, document.get("invoice_meta"))
     document["document_links"] = link_document_to_existing(document, existing_documents)
     for link in document["document_links"]:
-        target = next((item for item in existing_documents if item.get("id") == link["target"]), None)
+        peer_id = link["target"] if link["source"] == document.get("id") else link["source"]
+        target = next((item for item in existing_documents if item.get("id") == peer_id), None)
         if target is not None:
-            reverse = {**link, "source": link["target"], "target": link["source"]}
-            target.setdefault("document_links", []).append(reverse)
+            target.setdefault("document_links", []).append(dict(link))
 
 
 def annotate_extractions(ontology: Dict[str, Any], entities: List[Dict[str, Any]], relationships: List[Dict[str, Any]]) -> None:
@@ -163,6 +223,7 @@ def rebuild_document_links(documents: List[Dict[str, Any]]) -> None:
     for index, doc in enumerate(documents):
         for link in link_document_to_existing(doc, documents[:index]):
             doc["document_links"].append(link)
-            target = next((d for d in documents[:index] if d.get("id") == link["target"]), None)
+            peer_id = link["target"] if link["source"] == doc.get("id") else link["source"]
+            target = next((d for d in documents[:index] if d.get("id") == peer_id), None)
             if target is not None:
-                target.setdefault("document_links", []).append({**link, "source": link["target"], "target": link["source"]})
+                target.setdefault("document_links", []).append(dict(link))

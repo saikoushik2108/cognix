@@ -13,6 +13,9 @@ import { aiService } from '../services/aiService';
 // Vibrant Neo4j Bloom Color Palette on Light Theme
 const COLOR_MAP = {
   Invoice: '#f59e0b',      // Warm Amber/Gold
+  Contract: '#f59e0b',
+  EmailThread: '#8b5cf6',
+  BusinessDocument: '#6366f1',
   Organization: '#2563eb', // Royal Blue
   Company: '#2563eb',      // Royal Blue
   Product: '#10b981',      // Emerald Green
@@ -32,7 +35,7 @@ export default function KnowledgeGraphPage() {
   const [hoveredNode, setHoveredNode] = useState(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [filterType, setFilterType] = useState('All');
-  const [viewLimit, setViewLimit] = useState(300); // 150 | 300 | 800 | 0 (all)
+  const [viewLimit, setViewLimit] = useState(0); // one graph node per document
   const [copied, setCopied] = useState(false);
 
   const containerRef = useRef(null);
@@ -65,7 +68,7 @@ export default function KnowledgeGraphPage() {
     return () => document.removeEventListener('fullscreenchange', handleFsChange);
   }, []);
 
-  // Fetch Graph Data from Backend (returns all 2,700+ entities)
+  // Fetch the compact document-level graph from the backend
   const fetchGraph = useCallback(async () => {
     setIsLoading(true);
     try {
@@ -180,7 +183,10 @@ export default function KnowledgeGraphPage() {
           color: color,
           degree: deg,
           properties: n.properties || n.data?.properties || {},
-          sourceDoc: n.data?.source || 'KatanaML Invoice'
+          sourceDoc: n.data?.source || 'Business document',
+          summary: n.data?.summary || '',
+          ontology: n.data?.ontology || {},
+          chunks: n.data?.chunks || []
         }
       });
     });
@@ -531,7 +537,7 @@ LIMIT 300;`;
             <Search size={14} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
             <input
               type="text"
-              placeholder="Search graph entities..."
+              placeholder="Search documents..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               style={{
@@ -563,10 +569,10 @@ LIMIT 300;`;
               cursor: 'pointer'
             }}
           >
-            <option value="150">Density: Top 150</option>
-            <option value="300">Density: Top 300 (Recommended)</option>
-            <option value="800">Density: Top 800</option>
-            <option value="0">All {graphData.nodes?.length || 2716} Entities</option>
+            <option value="150">First 150 documents</option>
+            <option value="300">First 300 documents</option>
+            <option value="800">First 800 documents</option>
+            <option value="0">All {graphData.nodes?.length || 0} Documents</option>
           </select>
 
           {/* Category Filter Dropdown */}
@@ -586,9 +592,9 @@ LIMIT 300;`;
           >
             <option value="All">All Categories ({totalVisibleNodes})</option>
             <option value="Invoice">Invoices ({nodeStats.Invoice || 0})</option>
-            <option value="Organization">Organizations ({nodeStats.Organization || 0})</option>
-            <option value="Product">Products ({nodeStats.Product || 0})</option>
-            <option value="Money">Money ({nodeStats.Money || 0})</option>
+            <option value="Contract">Agreements &amp; purchase orders ({nodeStats.Contract || 0})</option>
+            <option value="EmailThread">Email threads ({nodeStats.EmailThread || 0})</option>
+            <option value="BusinessDocument">Other documents ({nodeStats.BusinessDocument || 0})</option>
           </select>
 
           {/* Re-simulate / Align Button */}
@@ -778,16 +784,16 @@ LIMIT 300;`;
               <span>Invoice ({nodeStats.Invoice || 0})</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.75rem', color: 'var(--text-primary)', fontWeight: 700 }}>
-              <span style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: COLOR_MAP.Organization }} />
-              <span>Organization ({nodeStats.Organization || 0})</span>
+              <span style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: COLOR_MAP.Contract }} />
+              <span>Contracts ({nodeStats.Contract || 0})</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.75rem', color: 'var(--text-primary)', fontWeight: 700 }}>
-              <span style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: COLOR_MAP.Product }} />
-              <span>Product ({nodeStats.Product || 0})</span>
+              <span style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: COLOR_MAP.EmailThread }} />
+              <span>Emails ({nodeStats.EmailThread || 0})</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.75rem', color: 'var(--text-primary)', fontWeight: 700 }}>
-              <span style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: COLOR_MAP.Money }} />
-              <span>Money ({nodeStats.Money || 0})</span>
+              <span style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: COLOR_MAP.BusinessDocument }} />
+              <span>Other ({nodeStats.BusinessDocument || 0})</span>
             </div>
           </div>
 
@@ -830,26 +836,34 @@ LIMIT 300;`;
                   {selectedNode.label}
                 </h3>
                 <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
-                  Entity ID: {selectedNode.id}
+                  Document ID: {selectedNode.id}
                 </span>
               </div>
 
               {/* Node Properties Card */}
               <div style={{ backgroundColor: 'var(--bg-app)', border: '1px solid var(--border-light)', borderRadius: 'var(--radius-md)', padding: '12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <span style={{ fontSize: '0.7rem', fontWeight: 800, color: 'var(--primary-600)', textTransform: 'uppercase' }}>
-                  Entity Properties
+                  Document Ontology
                 </span>
                 <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', display: 'flex', justifyContent: 'space-between' }}>
                   <span>Source Document:</span>
                   <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{selectedNode.sourceDoc || 'Invoice'}</span>
                 </div>
+                <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+                  {selectedNode.summary || selectedNode.ontology?.description || `Ontology class: ${selectedNode.type || 'BusinessDocument'}`}
+                </div>
+                {(selectedNode.ontology?.identifiers || []).length > 0 && (
+                  <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
+                    References: {selectedNode.ontology.identifiers.join(', ')}
+                  </div>
+                )}
                 <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', display: 'flex', justifyContent: 'space-between' }}>
                   <span>Graph Degree:</span>
                   <span style={{ color: 'var(--primary-600)', fontWeight: 700 }}>{selectedNode.degree || 1} connections</span>
                 </div>
                 <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', display: 'flex', justifyContent: 'space-between' }}>
-                  <span>Verification Status:</span>
-                  <span style={{ color: 'var(--success-600)', fontWeight: 700 }}>✓ Grounded in OCR</span>
+                  <span>Ontology Class:</span>
+                  <span style={{ color: 'var(--success-600)', fontWeight: 700 }}>{selectedNode.ontology?.class || selectedNode.type}</span>
                 </div>
               </div>
 
@@ -876,7 +890,7 @@ LIMIT 300;`;
                           {isOutgoing ? 'OUT →' : '← IN'} {rel.label}
                         </span>
                         <span style={{ color: 'var(--text-secondary)', fontSize: '0.7rem', fontWeight: 600 }}>
-                          {isOutgoing ? rel.target.substring(0, 10) : rel.source.substring(0, 10)}
+                          {isOutgoing ? (rel.data?.target_label || rel.target) : (rel.data?.source_label || rel.source)}
                         </span>
                       </div>
                     );
@@ -908,7 +922,7 @@ LIMIT 300;`;
                   <th style={{ padding: '12px 16px', color: 'var(--text-secondary)', fontWeight: 700 }}>Node ID</th>
                   <th style={{ padding: '12px 16px', color: 'var(--text-secondary)', fontWeight: 700 }}>Type</th>
                   <th style={{ padding: '12px 16px', color: 'var(--text-secondary)', fontWeight: 700 }}>Label</th>
-                  <th style={{ padding: '12px 16px', color: 'var(--text-secondary)', fontWeight: 700 }}>Confidence</th>
+                  <th style={{ padding: '12px 16px', color: 'var(--text-secondary)', fontWeight: 700 }}>Connections</th>
                   <th style={{ padding: '12px 16px', color: 'var(--text-secondary)', fontWeight: 700 }}>Source Document</th>
                 </tr>
               </thead>
@@ -916,7 +930,7 @@ LIMIT 300;`;
                 {(graphData.nodes || []).map((n, idx) => (
                   <tr 
                     key={n.id} 
-                    onClick={() => { setSelectedNode(n); setActiveTab('graph'); }}
+                    onClick={() => { setSelectedNode({ id: n.id, label: n.label, type: n.type, sourceDoc: n.data?.source, summary: n.data?.summary, ontology: n.data?.ontology }); setActiveTab('graph'); }}
                     style={{ 
                       borderBottom: '1px solid var(--border-light)', 
                       backgroundColor: idx % 2 === 0 ? '#ffffff' : '#fafafa',
@@ -938,7 +952,7 @@ LIMIT 300;`;
                       </span>
                     </td>
                     <td style={{ padding: '10px 16px', fontWeight: 700, color: 'var(--text-primary)' }}>{n.label}</td>
-                    <td style={{ padding: '10px 16px', color: 'var(--success-600)', fontWeight: 700 }}>99.0%</td>
+                    <td style={{ padding: '10px 16px', color: 'var(--primary-600)', fontWeight: 700 }}>{(graphData.edges || []).filter(e => e.source === n.id || e.target === n.id).length}</td>
                     <td style={{ padding: '10px 16px', color: 'var(--text-muted)', fontSize: '0.8rem' }}>{n.data?.source || 'Invoice Document'}</td>
                   </tr>
                 ))}

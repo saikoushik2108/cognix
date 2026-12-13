@@ -24,6 +24,9 @@ from services.document_parser import (
     extract_text_from_pdf, extract_text_from_docx, extract_text_from_txt,
     extract_invoice_metadata_from_text, infer_document_type
 )
+from services.document_ontology import (
+    annotate_extractions, build_document_ontology, prepare_document, rebuild_document_links,
+)
 
 app = FastAPI(
     title="KnowFlow AI API",
@@ -104,6 +107,9 @@ db_review_items: List[dict] = list(DEMO_REVIEW_ITEMS)
 db_contradictions: List[dict] = list(DEMO_CONTRADICTIONS)
 db_semantic_model: List[dict] = list(SEMANTIC_MODEL_ENTITIES)
 db_settings = SettingsModel()
+
+# Add ontology metadata and explicit cross-document links to older cached records.
+rebuild_document_links(db_documents)
 
 FRONTEND_BUILD_DIR = os.path.abspath(os.path.join(os.path.dirname(os.path.dirname(__file__)), "frontend", "dist"))
 
@@ -228,12 +234,14 @@ async def upload_document(
     pages = extracted.get("pages", [{"page_number": 1, "title": "Page 1", "text": text_content}])
     document_type = infer_document_type(filename, text_content)
     invoice_meta = extract_invoice_metadata_from_text(text_content) if document_type == "invoice" else None
+    ontology = build_document_ontology(document_type, filename, text_content, invoice_meta)
 
     # Dynamic AI Extraction of entities, relationships, facts, and evidence
-    extracted_entities = ai_service.extract_entities(text_content, doc_id=doc_id, doc_name=filename)
-    extracted_relations = ai_service.extract_relationships(text_content, extracted_entities, doc_id=doc_id, doc_name=filename)
+    extracted_entities = ai_service.extract_entities(text_content, doc_id=doc_id, doc_name=filename, ontology_context=ontology)
+    extracted_relations = ai_service.extract_relationships(text_content, extracted_entities, doc_id=doc_id, doc_name=filename, ontology_context=ontology)
     extracted_facts = ai_service.extract_facts(text_content, doc_id=doc_id, doc_name=filename)
     extracted_evidence = ai_service.extract_evidence(text_content, extracted_entities, extracted_relations, extracted_facts, doc_id=doc_id, doc_name=filename)
+    annotate_extractions(ontology, extracted_entities, extracted_relations)
 
     # Attach to working database
     db_entities.extend(extracted_entities)
@@ -278,6 +286,7 @@ async def upload_document(
         "file_type": file_type,
         "document_type": document_type,
         "invoice_meta": invoice_meta,
+        "ontology": ontology,
         "raw_text": text_content,
         "file_size": f"{size_kb} KB",
         "uploaded_at": "Today",
@@ -293,7 +302,9 @@ async def upload_document(
         "text_content": text_content,
         "pages": pages
     }
+    prepare_document(new_doc, db_documents)
     db_documents.insert(0, new_doc)
+    save_cached_knowledge_graph(db_documents, db_entities, db_relationships, db_facts, db_evidence)
     return {"success": True, "document": new_doc, "message": "Document uploaded and parsed successfully"}
 
 @app.post("/documents/{document_id}/process")
@@ -394,6 +405,9 @@ def get_knowledge_graph(limit: Optional[int] = Query(None, description="Max enti
 
     type_colors = {
         "Invoice": "#f59e0b",
+        "Contract": "#f59e0b",
+        "EmailThread": "#8b5cf6",
+        "BusinessDocument": "#6366f1",
         "Organization": "#2563eb",
         "Company": "#2563eb",
         "Product": "#10b981",
@@ -403,41 +417,46 @@ def get_knowledge_graph(limit: Optional[int] = Query(None, description="Max enti
         "Issue": "#ef4444"
     }
 
-    selected_entities = db_entities if not limit or limit <= 0 else db_entities[:limit]
-
+    selected_documents = db_documents if not limit or limit <= 0 else db_documents[:limit]
     nodes = []
-    node_ids = set()
-    for ent in selected_entities:
-        e_name = ent.get("name", "").strip()
-        # Filter bare OCR header artifacts like 'Client:' or 'Vendor:' to prevent artificial hub clumping
-        if e_name.lower() in ["client:", "vendor:", "seller:", "buyer:"]:
-            continue
-        e_type = ent.get("type", "Entity")
-        node_ids.add(ent["id"])
+    selected_ids = {str(doc.get("id")) for doc in selected_documents}
+    document_labels = {str(doc.get("id")): doc.get("filename", "Business document") for doc in selected_documents}
+    for doc in selected_documents:
+        ontology = doc.get("ontology") or {}
+        doc_type = ontology.get("class") or "BusinessDocument"
+        chunks = [page.get("text", "")[:600] for page in (doc.get("pages") or []) if page.get("text")]
         nodes.append({
-            "id": ent["id"],
-            "label": e_name,
-            "type": e_type,
-            "color": type_colors.get(e_type, "#8b5cf6"),
+            "id": str(doc.get("id")),
+            "label": doc.get("filename", "Business document"),
+            "type": doc_type,
+            "color": type_colors.get(doc_type, "#6366f1"),
             "data": {
-                "id": ent["id"],
-                "label": e_name,
-                "type": e_type,
-                "confidence": ent.get("confidence", 0.98),
-                "status": ent.get("status", "Verified"),
-                "source": ent.get("source_doc_name", "Invoice")
+                "id": doc.get("id"), "label": doc.get("filename", "Business document"),
+                "type": doc_type, "source": doc.get("filename"),
+                "summary": doc.get("summary", ""), "ontology": ontology,
+                "document_type": doc.get("document_type", "document"),
+                "chunks": chunks, "properties": {"identifiers": ontology.get("identifiers", [])},
             }
         })
 
     edges = []
-    for rel in db_relationships:
-        if rel["source_entity_id"] in node_ids and rel["target_entity_id"] in node_ids:
+    seen_links = set()
+    for doc in selected_documents:
+        for link in doc.get("document_links", []):
+            source, target = str(link.get("source")), str(link.get("target"))
+            pair = tuple(sorted((source, target)))
+            if source not in selected_ids or target not in selected_ids or pair in seen_links:
+                continue
+            seen_links.add(pair)
             edges.append({
-                "id": rel["id"],
-                "source": rel["source_entity_id"],
-                "target": rel["target_entity_id"],
-                "label": rel["relation_type"],
-                "data": {"relation_type": rel["relation_type"], "confidence": rel.get("confidence", 0.98)}
+                "id": link.get("id") or f"doclink-{source}-{target}",
+                "source": source, "target": target,
+                "label": link.get("label", "RELATED DOCUMENTS"),
+                "data": {
+                    "reference": link.get("reference"), "confidence": link.get("confidence", 1.0),
+                    "match_type": link.get("match_type"),
+                    "source_label": document_labels.get(source, source), "target_label": document_labels.get(target, target),
+                }
             })
 
     return {
@@ -446,8 +465,8 @@ def get_knowledge_graph(limit: Optional[int] = Query(None, description="Max enti
         "meta": {
             "total_nodes": len(nodes),
             "total_edges": len(edges),
-            "total_db_entities": len(db_entities),
-            "total_db_relationships": len(db_relationships)
+            "total_documents": len(db_documents),
+            "linked_documents": len({edge["source"] for edge in edges} | {edge["target"] for edge in edges})
         }
     }
 
@@ -742,11 +761,16 @@ def ingest_invoice_dataset(payload: InvoiceIngestPayload):
         raise HTTPException(status_code=500, detail=res.get("error", "Ingestion failed"))
     
     # Merge into active backend database
+    for doc in res["documents"]:
+        doc["document_type"] = "invoice"
+        doc["ontology"] = build_document_ontology("invoice", doc.get("filename", ""), doc.get("text_content", ""), doc.get("invoice_meta"))
+        prepare_document(doc, db_documents)
     db_documents.extend(res["documents"])
     db_entities.extend(res["entities"])
     db_relationships.extend(res["relationships"])
     db_facts.extend(res["facts"])
     db_evidence.extend(res["evidence"])
+    save_cached_knowledge_graph(db_documents, db_entities, db_relationships, db_facts, db_evidence)
 
     # Update semantic model instances count
     for sem in db_semantic_model:
@@ -779,6 +803,8 @@ def ingest_all_invoices():
         db_relationships = kg["relationships"]
         db_facts = kg["facts"]
         db_evidence = kg["evidence"]
+        rebuild_document_links(db_documents)
+        save_cached_knowledge_graph(db_documents, db_entities, db_relationships, db_facts, db_evidence)
     return res
 
 

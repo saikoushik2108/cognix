@@ -13,7 +13,7 @@ class AIService:
     def __init__(self, model_name: str = "KnowFlow-Hybrid-Extraction-Engine-v2"):
         self.model_name = model_name
 
-    def extract_entities(self, document_text: str, doc_id: str = "doc-custom", doc_name: str = "Uploaded_Document") -> List[Dict[str, Any]]:
+    def extract_entities(self, document_text: str, doc_id: str = "doc-custom", doc_name: str = "Uploaded_Document", ontology_context: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
         """
         Extract meaningful business entities dynamically from document text.
         Identifies Organizations, People, Products, Contracts, Invoices, Locations, Dates, and Money.
@@ -249,9 +249,18 @@ class AIService:
                         "properties": {"Location": l_val}
                     })
 
+        if ontology_context:
+            allowed_types = set(ontology_context.get("entity_types") or [])
+            for entity in entities:
+                entity["ontology_class"] = entity.get("type", "Entity")
+                entity["ontology_document_class"] = ontology_context.get("class")
+                entity["ontology_validated"] = entity["ontology_class"] in allowed_types
+                if not entity["ontology_validated"]:
+                    entity["status"] = "Needs Review"
+                    entity["confidence"] = min(entity.get("confidence", 0.8), 0.89)
         return entities
 
-    def extract_relationships(self, document_text: str, entities: List[Dict[str, Any]], doc_id: str = "doc-custom", doc_name: str = "Uploaded_Document") -> List[Dict[str, Any]]:
+    def extract_relationships(self, document_text: str, entities: List[Dict[str, Any]], doc_id: str = "doc-custom", doc_name: str = "Uploaded_Document", ontology_context: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
         """
         Dynamically extracts directional relationships connecting identified entities based on
         sentence co-occurrence and action predicate matching.
@@ -359,6 +368,14 @@ class AIService:
                                     "warning": warning
                                 })
 
+        if ontology_context:
+            allowed = set(ontology_context.get("allowed_relations") or [])
+            aliases = {"SIGNED": "BINDS", "PURCHASED": "PROCURES", "SUPPLIES": "PROCURES", "EFFECTIVE_DATE": "EFFECTIVE_ON", "EXPIRES_ON": "EFFECTIVE_ON", "CONTAINS": "CONTAINS_ITEM"}
+            for relation in relationships:
+                mapped = aliases.get(str(relation.get("relation_type", "")).upper(), str(relation.get("relation_type", "")).upper())
+                relation["ontology_document_class"] = ontology_context.get("class")
+                relation["ontology_relation"] = mapped if mapped in allowed else None
+                relation["ontology_validated"] = mapped in allowed
         return relationships
 
     def extract_facts(self, document_text: str, doc_id: str = "doc-custom", doc_name: str = "Uploaded_Document") -> List[Dict[str, Any]]:

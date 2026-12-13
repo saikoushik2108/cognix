@@ -1,6 +1,7 @@
 """Ontology-guided document typing and cross-document reference linking."""
 
 import re
+import hashlib
 from typing import Any, Dict, List
 
 
@@ -44,7 +45,7 @@ DOCUMENT_ONTOLOGY = {
 
 # Require a separator after the identifier prefix so the word "Invoice" is not
 # misread as the reference "INV" + "OICE" and used to connect every invoice.
-REFERENCE_RE = re.compile(r"\b(?:CASE|PO|AGR|AGREEMENT|CONTRACT|CN|INV)[\s:#-]+[A-Z0-9]+(?:-[A-Z0-9]+)*\b", re.I)
+REFERENCE_RE = re.compile(r"\b(?:CASE|PO|AGR|AGREEMENT|CONTRACT|CN|INV)[\t :#-]+[A-Z0-9]+(?:-[A-Z0-9]+)*\b", re.I)
 LONG_INVOICE_RE = re.compile(r"\b(?:invoice|inv)\s*(?:number|no\.?|#)?\s*[:#-]?\s*([0-9]{6,10})\b", re.I)
 
 
@@ -110,6 +111,49 @@ def _reference_kind(reference: str) -> str:
     if value.startswith("CN"):
         return "credit_note"
     return "other"
+
+
+def _document_identity(document: Dict[str, Any]) -> str:
+    ontology = document.get("ontology") or {}
+    doc_type = ontology.get("document_type") or infer_ontology_type(document.get("filename", ""), document.get("raw_text") or document.get("text_content") or "")
+    refs = ontology.get("identifiers") or []
+    wanted_kind = {"invoice": "invoice", "agreement": "agreement", "purchase_order": "purchase_order"}.get(doc_type)
+    primary = next((ref for ref in refs if _reference_kind(ref) == wanted_kind), None) if wanted_kind else None
+    if primary and doc_type == "invoice":
+        # Invoice numbers are the stable key in this corpus; OCR vendor names vary
+        # across duplicate imports, so they must not create extra graph nodes.
+        return f"{doc_type}:{primary}"
+    if primary:
+        return f"{doc_type}:{primary}"
+    text = re.sub(r"\s+", " ", str(document.get("raw_text") or document.get("text_content") or "").lower()).strip()
+    identity = hashlib.sha256(text.encode("utf-8")).hexdigest() if text else str(document.get("filename", "")).strip().lower()
+    return f"{doc_type}:{identity}"
+
+
+def collapse_duplicate_documents(documents: List[Dict[str, Any]]):
+    """Return unique graph documents and a map from every source ID to its visible node ID."""
+    groups = {}
+    order = []
+    for document in documents:
+        key = _document_identity(document)
+        if key not in groups:
+            groups[key] = []
+            order.append(key)
+        groups[key].append(document)
+
+    unique_documents = []
+    id_map = {}
+    for key in order:
+        group = groups[key]
+        representative = max(group, key=lambda doc: len(doc.get("raw_text") or doc.get("text_content") or ""))
+        node_document = dict(representative)
+        node_document["duplicate_count"] = len(group)
+        node_document["duplicate_source_files"] = sorted({doc.get("filename", "") for doc in group if doc.get("filename")})
+        representative_id = str(representative.get("id"))
+        for source_document in group:
+            id_map[str(source_document.get("id"))] = representative_id
+        unique_documents.append(node_document)
+    return unique_documents, id_map
 
 
 def _document_edge(document: Dict[str, Any], other: Dict[str, Any], shared: set) -> Dict[str, Any] | None:

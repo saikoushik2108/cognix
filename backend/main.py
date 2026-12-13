@@ -20,12 +20,13 @@ from services.ai_service import ai_service
 from services.knowledge_agent import knowledge_agent
 from services.neo4j_service import neo4j_service
 from services.invoice_dataset_loader import invoice_dataset_loader
+from services.paper_trail_graph import get_document_graph as get_paper_trail_document_graph
 from services.document_parser import (
     extract_text_from_pdf, extract_text_from_docx, extract_text_from_txt,
     extract_invoice_metadata_from_text, infer_document_type
 )
 from services.document_ontology import (
-    annotate_extractions, build_document_ontology, prepare_document, rebuild_document_links,
+    annotate_extractions, build_document_ontology, collapse_duplicate_documents, prepare_document, rebuild_document_links,
 )
 
 app = FastAPI(
@@ -397,6 +398,10 @@ def get_knowledge_graph(limit: Optional[int] = Query(None, description="Max enti
     Format dynamic nodes and edges for knowledge graph visualization.
     Returns all entities and relationships synchronized with the active knowledge base.
     """
+    paper_trail_graph = get_paper_trail_document_graph(limit)
+    if paper_trail_graph is not None:
+        return paper_trail_graph
+
     global db_entities, db_relationships
     if len(db_entities) == 0:
         docs, ents, rels, facts, evid = load_cached_knowledge_graph()
@@ -417,7 +422,8 @@ def get_knowledge_graph(limit: Optional[int] = Query(None, description="Max enti
         "Issue": "#ef4444"
     }
 
-    selected_documents = db_documents if not limit or limit <= 0 else db_documents[:limit]
+    unique_documents, document_id_map = collapse_duplicate_documents(db_documents)
+    selected_documents = unique_documents if not limit or limit <= 0 else unique_documents[:limit]
     nodes = []
     selected_ids = {str(doc.get("id")) for doc in selected_documents}
     document_labels = {str(doc.get("id")): doc.get("filename", "Business document") for doc in selected_documents}
@@ -436,20 +442,25 @@ def get_knowledge_graph(limit: Optional[int] = Query(None, description="Max enti
                 "summary": doc.get("summary", ""), "ontology": ontology,
                 "document_type": doc.get("document_type", "document"),
                 "chunks": chunks, "properties": {"identifiers": ontology.get("identifiers", [])},
+                "duplicate_count": doc.get("duplicate_count", 1),
+                "duplicate_source_files": doc.get("duplicate_source_files", []),
             }
         })
 
     edges = []
     seen_links = set()
-    for doc in selected_documents:
+    for doc in db_documents:
         for link in doc.get("document_links", []):
-            source, target = str(link.get("source")), str(link.get("target"))
+            source = document_id_map.get(str(link.get("source")))
+            target = document_id_map.get(str(link.get("target")))
+            if not source or not target or source == target:
+                continue
             pair = tuple(sorted((source, target)))
             if source not in selected_ids or target not in selected_ids or pair in seen_links:
                 continue
             seen_links.add(pair)
             edges.append({
-                "id": link.get("id") or f"doclink-{source}-{target}",
+                "id": f"doclink-{pair[0]}-{pair[1]}",
                 "source": source, "target": target,
                 "label": link.get("label", "RELATED DOCUMENTS"),
                 "data": {
@@ -465,7 +476,9 @@ def get_knowledge_graph(limit: Optional[int] = Query(None, description="Max enti
         "meta": {
             "total_nodes": len(nodes),
             "total_edges": len(edges),
-            "total_documents": len(db_documents),
+            "total_documents": len(unique_documents),
+            "source_document_records": len(db_documents),
+            "duplicate_document_records": len(db_documents) - len(unique_documents),
             "linked_documents": len({edge["source"] for edge in edges} | {edge["target"] for edge in edges})
         }
     }

@@ -20,6 +20,8 @@ WORKDIR /app
 COPY backend/requirements.txt /app/backend/requirements.txt
 RUN pip install --no-cache-dir -r /app/backend/requirements.txt
 COPY backend /app/backend
+COPY backend/data/paper_trail_graph.sqlite3 /app/seed_data/paper_trail_graph.sqlite3
+COPY backend/data/paper_trail.sqlite3 /app/seed_data/paper_trail.sqlite3
 COPY main.py /app/main.py
 COPY sample_documents /app/sample_documents
 COPY --from=frontend-build /frontend/dist /app/frontend/dist

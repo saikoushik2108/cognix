@@ -186,6 +186,11 @@ npm run dev -- --host 127.0.0.1 --port 5173
 The repository contains real sample files in `sample_documents/`:
 - `Contract_001.pdf` & `Contract_001.txt`: Master Hardware Supply Agreement between ABC Technologies Pvt. Ltd. and XYZ Corporation covering 500 Dell PowerEdge servers worth INR 2.5 Crore.
 - `Invoice_034.pdf` & `Invoice_034.txt`: Tax Invoice for partial delivery batch 1 (200 Dell PowerEdge servers) totaling INR 1.0 Crore.
+
+## Paper Trail Graph Data
+
+`backend/data/paper_trail_graph.sqlite3` supplies the compact invoice graph, and `backend/data/paper_trail.sqlite3` supplies ingestion status. The graph presents one node per source document, embeds its invoice, vendor, customer, and line-item details on that node, and links documents only when they share a party or line item. The source graph contains 501 invoice documents; extracted claims are marked for review in the supplied data.
+
 ## Run with Docker
 
 Install and start Docker Desktop, then run this one command from the repository root:

@@ -191,7 +191,12 @@ export default function KnowledgeGraphPage() {
           sourceDoc: n.data?.source || 'Business document',
           summary: n.data?.summary || '',
           ontology: n.data?.ontology || {},
-          chunks: n.data?.chunks || []
+          chunks: n.data?.chunks || [],
+          invoiceMeta: n.data?.invoice_meta || null,
+          ingestionStatus: n.data?.ingestion_status || '',
+          reviewStatus: n.data?.review_status || '',
+          duplicateCount: n.data?.duplicate_count || 1,
+          duplicateSourceFiles: n.data?.duplicate_source_files || []
         }
       });
     });
@@ -862,6 +867,24 @@ LIMIT 300;`;
                     References: {selectedNode.ontology.identifiers.join(', ')}
                   </div>
                 )}
+                {selectedNode.duplicateCount > 1 && (
+                  <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
+                    Grouped {selectedNode.duplicateCount} records for this document
+                    {selectedNode.duplicateSourceFiles.length > 1 ? ` (${selectedNode.duplicateSourceFiles.join(', ')})` : ''}
+                  </div>
+                )}
+                {selectedNode.invoiceMeta && (
+                  <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                    <span>Invoice: {selectedNode.invoiceMeta.invoice_no || 'N/A'} · {selectedNode.invoiceMeta.date || 'Date N/A'}</span>
+                    <span>Vendor: {selectedNode.invoiceMeta.seller || 'N/A'}</span>
+                    <span>Customer: {selectedNode.invoiceMeta.client || 'N/A'}</span>
+                    <span>Total: {selectedNode.invoiceMeta.total_amount ?? 'N/A'} {selectedNode.invoiceMeta.currency || ''}</span>
+                    {selectedNode.invoiceMeta.items?.length > 0 && (
+                      <span>Line items: {selectedNode.invoiceMeta.items.slice(0, 4).map(item => item.description).join('; ')}{selectedNode.invoiceMeta.items.length > 4 ? '…' : ''}</span>
+                    )}
+                    {selectedNode.reviewStatus && <span>Extraction review: {selectedNode.reviewStatus.replaceAll('_', ' ')}</span>}
+                  </div>
+                )}
                 <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', display: 'flex', justifyContent: 'space-between' }}>
                   <span>Graph Degree:</span>
                   <span style={{ color: 'var(--primary-600)', fontWeight: 700 }}>{selectedNode.degree || 1} connections</span>
@@ -935,7 +958,7 @@ LIMIT 300;`;
                 {(graphData.nodes || []).map((n, idx) => (
                   <tr 
                     key={n.id} 
-                    onClick={() => { setSelectedNode({ id: n.id, label: n.label, type: n.type, sourceDoc: n.data?.source, summary: n.data?.summary, ontology: n.data?.ontology }); setActiveTab('graph'); }}
+                    onClick={() => { setSelectedNode({ id: n.id, label: n.label, type: n.type, sourceDoc: n.data?.source, summary: n.data?.summary, ontology: n.data?.ontology, invoiceMeta: n.data?.invoice_meta || null, ingestionStatus: n.data?.ingestion_status || '', reviewStatus: n.data?.review_status || '', duplicateCount: n.data?.duplicate_count || 1, duplicateSourceFiles: n.data?.duplicate_source_files || [] }); setActiveTab('graph'); }}
                     style={{ 
                       borderBottom: '1px solid var(--border-light)', 
                       backgroundColor: idx % 2 === 0 ? '#ffffff' : '#fafafa',

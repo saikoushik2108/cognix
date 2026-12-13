@@ -42,7 +42,9 @@ DOCUMENT_ONTOLOGY = {
     },
 }
 
-REFERENCE_RE = re.compile(r"\b(?:CASE|PO|AGR|AGREEMENT|CONTRACT|CN|INV)[\s:#-]*[A-Z0-9]+(?:-[A-Z0-9]+)*\b", re.I)
+# Require a separator after the identifier prefix so the word "Invoice" is not
+# misread as the reference "INV" + "OICE" and used to connect every invoice.
+REFERENCE_RE = re.compile(r"\b(?:CASE|PO|AGR|AGREEMENT|CONTRACT|CN|INV)[\s:#-]+[A-Z0-9]+(?:-[A-Z0-9]+)*\b", re.I)
 LONG_INVOICE_RE = re.compile(r"\b(?:invoice|inv)\s*(?:number|no\.?|#)?\s*[:#-]?\s*([0-9]{6,10})\b", re.I)
 
 

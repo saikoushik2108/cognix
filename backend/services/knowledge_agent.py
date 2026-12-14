@@ -5,6 +5,7 @@ import uuid
 import time
 import sqlite3
 import requests
+from urllib.parse import urlparse
 from typing import Dict, Any, List, Optional, Tuple
 
 def _load_env_file():
@@ -228,15 +229,30 @@ CROSS_DOCUMENT_CUES = (
     "matches", "against", "consistent", "according to", "between", "across", "promised",
     "promise", "commitment", "delivery", "credit note", "overcharge", "overbilled",
     "discrepancy", "different", "difference", "related documents", "related to", "link these",
-    "connect", "connected", "connection", " po "
+    "connect", "connected", "connection", " po ", "similar order", "similar invoice",
+    "comparable order", "other orders", "same supplier", "same vendor", "same items", "same item"
 )
+SIMILAR_ORDER_CUES = (
+    "similar order", "similar orders", "similar invoice", "comparable order", "other orders",
+    "same supplier", "same vendor", "same items", "same item", "similar items", "similar products",
+)
+PRICE_COMPARISON_CUES = (
+    "price", "pricing", "unit cost", "cost difference", "overbill", "overcharge",
+    "price variance", "price difference", "amount difference", "pricing discrepancy",
+)
+SUMMARY_CUES = ("summarize", "summarise", "summary", "overview", "recap")
 CROSS_DOCUMENT_STOP_WORDS = {
     "what", "where", "which", "when", "show", "tell", "about", "with", "have", "from", "that",
     "this", "does", "did", "was", "were", "the", "who", "how", "are", "and", "for", "into",
     "invoice", "invoices", "email", "emails", "thread", "agreement", "contract", "document",
     "documents", "please", "does", "did", "is", "it", "to", "of", "by", "an", "a", "in"
 }
-REFERENCE_PATTERN = re.compile(r"\b(?:CASE|PO|AGR|AGREEMENT|CONTRACT|CN|INV)[\s:#-]*[A-Z0-9]+(?:-[A-Z0-9]+)*\b", re.IGNORECASE)
+REFERENCE_PATTERN = re.compile(
+    r"\b(?:CASE|PO|AGR|CN)[-:#][A-Z0-9]+(?:-[A-Z0-9]+)*\b"
+    r"|\b(?:AGREEMENT|CONTRACT)[-:#][A-Z0-9]+(?:-[A-Z0-9]+)*\b"
+    r"|\bINV(?=[:#\s-]|[0-9])[\s:#-]*[0-9]{6,10}\b",
+    re.IGNORECASE,
+)
 
 
 def _query_terms(query: str) -> list:
@@ -272,7 +288,19 @@ def _query_references(query: str) -> set:
 
 def _retrieve_linked_documents(query: str, documents: list, terms: list, max_docs: int = 5):
     """Find lexical/reference matches, then expand across explicit shared business IDs."""
-    refs_by_index = [_document_references(doc) for doc in documents]
+    similar_order_query = any(cue in query.casefold() for cue in SIMILAR_ORDER_CUES)
+    if similar_order_query:
+        max_docs = max(max_docs, 8)
+    refs_by_index = []
+    for doc in documents:
+        refs = _document_references(doc)
+        if similar_order_query:
+            metadata = doc.get("graph_metadata") or {}
+            supplier = metadata.get("supplier_key")
+            if supplier:
+                refs.add("SUPPLIER:" + str(supplier))
+            refs.update("ITEM:" + str(value) for value in metadata.get("item_keys", []) if value)
+        refs_by_index.append(refs)
     refs_to_docs = {}
     for index, refs in enumerate(refs_by_index):
         for ref in refs:
@@ -285,7 +313,33 @@ def _retrieve_linked_documents(query: str, documents: list, terms: list, max_doc
         reference_hits = len(query_refs.intersection(refs_by_index[index]))
         if lexical or reference_hits:
             scores[index] = reference_hits * 12 + lexical
-    seeds = sorted(scores, key=lambda i: scores[i], reverse=True)[:3]
+    reference_seeds = [i for i in scores if query_refs.intersection(refs_by_index[i])]
+    seeds = sorted(reference_seeds or scores, key=lambda i: scores[i], reverse=True)[:3]
+    graph_neighbor_indices = set()
+    if similar_order_query and seeds:
+        try:
+            from services.graph_rag import retrieve_graph_neighbors
+            graph_results = retrieve_graph_neighbors(
+                query, documents,
+                [documents[index].get("id") or documents[index].get("filename") for index in seeds],
+                max_results=max_docs,
+            )
+            index_by_id = {
+                str(doc.get("id") or doc.get("filename")): index
+                for index, doc in enumerate(documents)
+            }
+            for result in graph_results:
+                doc_id = str((result.metadata or {}).get("source_doc_id") or result.id or "")
+                if doc_id in index_by_id:
+                    index = index_by_id[doc_id]
+                    shared_similarity_edges = {
+                        ref for seed in seeds for ref in refs_by_index[seed].intersection(refs_by_index[index])
+                        if ref.startswith(("ITEM:", "SUPPLIER:"))
+                    }
+                    if documents[index].get("document_type") == "invoice" and shared_similarity_edges:
+                        graph_neighbor_indices.add(index)
+        except Exception as exc:
+            print(f"Graph RAG traversal unavailable; using metadata links: {exc}")
     selected = list(seeds)
     depth = {index: 0 for index in seeds}
     queue = list(seeds)
@@ -296,6 +350,7 @@ def _retrieve_linked_documents(query: str, documents: list, terms: list, max_doc
         neighbors = set()
         for ref in refs_by_index[current]:
             neighbors.update(refs_to_docs.get(ref, set()))
+        neighbors.update(graph_neighbor_indices)
         ranked = sorted((i for i in neighbors if i not in depth),
                         key=lambda i: (sum(1 for r in refs_by_index[current].intersection(refs_by_index[i]) if not r.startswith("CASE-")), scores.get(i, 0)),
                         reverse=True)
@@ -305,6 +360,26 @@ def _retrieve_linked_documents(query: str, documents: list, terms: list, max_doc
             selected.append(neighbor)
             depth[neighbor] = depth[current] + 1
             queue.append(neighbor)
+
+    if similar_order_query:
+        explicit_roots = set().union(*(refs_by_index[index] for index in seeds)) if seeds else set()
+        anchor_invoice_refs = {ref for ref in explicit_roots if ref.startswith("INV:")}
+        anchor_invoice_indices = [
+            index for index in selected
+            if documents[index].get("document_type") == "invoice"
+            and anchor_invoice_refs.intersection(refs_by_index[index])
+        ]
+        if anchor_invoice_indices:
+            anchor_similarity_refs = set().union(*(
+                {ref for ref in refs_by_index[index] if ref.startswith(("ITEM:", "SUPPLIER:"))}
+                for index in anchor_invoice_indices
+            ))
+            selected = [
+                index for index in selected
+                if documents[index].get("document_type") != "invoice"
+                or index in anchor_invoice_indices
+                or bool(anchor_similarity_refs.intersection(refs_by_index[index]))
+            ]
     selected.sort(key=lambda i: (i not in seeds, -scores.get(i, 0)))
     selected_docs = [documents[i] for i in selected]
 
@@ -329,7 +404,12 @@ def _retrieve_linked_documents(query: str, documents: list, terms: list, max_doc
         left_root, right_root = find(left), find(right)
         if left_root != right_root:
             parent[left_root] = right_root
-            label = "SAME CASE" if ref.startswith("CASE-") else "LINKED BY " + ref
+            if ref.startswith("ITEM:"):
+                label = "SIMILAR ITEMS"
+            elif ref.startswith("SUPPLIER:"):
+                label = "SAME SUPPLIER"
+            else:
+                label = "SAME CASE" if ref.startswith("CASE-") else "LINKED BY " + ref
             links.append({"source": str(documents[left].get("id") or documents[left].get("filename")),
                           "target": str(documents[right].get("id") or documents[right].get("filename")),
                           "label": label, "reference": ref})
@@ -700,15 +780,15 @@ class LLMGateway:
             return baseline_answer, "Autonomous ReAct Agent"
 
         system_prompt = (
-            "You are Cognix, an autonomous Enterprise Knowledge Agent.\n"
-            "Answer the user's specific question directly, concisely, and factually using ONLY the verified invoice evidence provided.\n"
-            "CRITICAL RULES:\n"
-            "1. Answer ONLY what the user asked directly.\n"
-            "2. Never hallucinate, invent companies, or fabricate invoice numbers.\n"
-            "3. Do NOT append canned suggestions, follow-up ideas, or promotional footer notes.\n"
-            "4. Format the answer in crisp GitHub markdown."
+            "You are Cognix, a document and business-data knowledge agent.\n"
+            "Answer the user's actual question using only the retrieved evidence below. The evidence may include "
+            "invoices, contracts, email conversations, extracted facts, database metrics, and linked records.\n"
+            "Use the evidence format that fits the question: explain, summarize, compare, calculate, list, or trace relationships.\n"
+            "Do not treat shared IDs, filenames, or graph links as proof of a business fact. If evidence does not directly "
+            "support the requested answer, say what could not be verified. Preserve conflicts and uncertainty. Do not invent facts.\n"
+            "Answer directly in concise Markdown. Mention source filenames when useful; the application separately displays exact citations."
         )
-        user_content = f"VERIFIED INVOICE EVIDENCE:\n{context}\n\nUSER QUESTION: {query}"
+        user_content = f"RETRIEVED EVIDENCE AND BASELINE FINDINGS:\n{context}\n\nUSER QUESTION: {query}"
 
         try:
             if provider == "groq":
@@ -816,6 +896,40 @@ class LLMGateway:
 
         return baseline_answer, "Autonomous ReAct Agent"
 
+    def synthesize_local(self, query: str, context: str, baseline_answer: str) -> Tuple[str, str]:
+        """Use a loopback Ollama model for grounded synthesis; otherwise keep the evidence answer."""
+        parsed_url = urlparse(self.ollama_url)
+        if parsed_url.hostname not in {"localhost", "127.0.0.1", "::1"}:
+            return baseline_answer, "Evidence-grounded fallback"
+        system_prompt = (
+            "You are Cognix, a business knowledge assistant. Answer the user's actual question using only the supplied "
+            "retrieved evidence and structured results. Explain, summarize, compare, calculate, list, or trace relationships "
+            "as requested. Do not treat shared IDs or graph links as proof of a business fact. If the evidence does not answer "
+            "the question, say what could not be verified. Preserve conflicts and uncertainty; never invent details. "
+            "Data explicitly marked synthetic is fictional demo material. Respond concisely in Markdown."
+        )
+        try:
+            tags = requests.get(f"{self.ollama_url}/api/tags", timeout=0.8)
+            tags.raise_for_status()
+            models = tags.json().get("models", [])
+            if not models:
+                return baseline_answer, "Evidence-grounded fallback"
+            model = models[0].get("name", "qwen2.5")
+            response = requests.post(
+                f"{self.ollama_url}/api/chat",
+                json={"model": model, "stream": False, "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": f"VERIFIED EVIDENCE:\n{context}\n\nQUESTION: {query}"},
+                ], "options": {"temperature": 0.1}},
+                timeout=30,
+            )
+            response.raise_for_status()
+            answer = (response.json().get("message", {}).get("content") or "").strip()
+            return (answer, f"Local Ollama ({model})") if answer else (baseline_answer, "Evidence-grounded fallback")
+        except Exception as exc:
+            print(f"Local Ollama synthesis unavailable: {exc}")
+            return baseline_answer, "Evidence-grounded fallback"
+
 
 class KnowledgeAgent:
     """
@@ -851,9 +965,9 @@ class KnowledgeAgent:
         pipeline_steps = [
             {
                 "step": 1,
-                "name": "Query Deconstruction & Intent Planning",
-                "description": "Deconstructed user prompt, linked entities, and formulated multi-tool retrieval strategy.",
-                "detail": f"Thought: User prompt '{query}' requires '{intent}'. Identified target: {target_org or target_inv or 'All Records'}."
+                "name": "Understand the question",
+                "description": "Identified the request type and selected the relevant data and analysis workflow.",
+                "detail": f"Selected workflow: {intent}. Target: {target_org or target_inv or 'inferred from the question'}.",
             }
         ]
 
@@ -879,19 +993,41 @@ class KnowledgeAgent:
         else:
             res = self._handle_general_search(query, cur, pipeline_steps, facts, documents, entities, relationships, intent == "CROSS_DOCUMENT_ANALYSIS")
 
-        # Keep cross-document comparisons deterministic so both source passages remain authoritative.
-        if intent == "CROSS_DOCUMENT_ANALYSIS":
-            engine_name = "Cross-document evidence retrieval"
-        else:
-            llm_answer, engine_name = self.llm_gateway.synthesize(query, res["answer"], res["answer"])
+        # Pass retrieved evidence, structured results, and the deterministic baseline to
+        # one local-only answer composer so every workflow gets the same grounded behavior.
+        evidence_context = self._response_evidence_context(res)
+        llm_answer, engine_name = self.llm_gateway.synthesize_local(query, evidence_context, res["answer"])
+        if llm_answer.strip():
             res["answer"] = llm_answer
         res["engine"] = engine_name
+        pipeline_steps = res.setdefault("pipeline_steps", [])
+        pipeline_steps.append({"step": len(pipeline_steps) + 1, "name": "Check evidence coverage", "description": "Kept claims tied to retrieved records and preserved uncertainty where support was missing.", "detail": f"Prepared {len(res.get('evidence_citations', []))} source citation(s) and {len(res.get('table', []))} structured result(s)."})
+        pipeline_steps.append({"step": len(pipeline_steps) + 1, "name": "Compose the answer", "description": "Prepared a concise response from selected evidence and analysis results.", "detail": f"Response engine: {engine_name}. Exact source excerpts remain available below."})
 
         elapsed_sec = round(time.time() - start_time, 3)
         res["latency_seconds"] = f"{elapsed_sec}s"
         res["execution_time_ms"] = round(elapsed_sec * 1000, 1)
 
         return res
+
+    @staticmethod
+    def _response_evidence_context(result: dict) -> str:
+        """Serialize retrieved facts and tool output for grounded answer synthesis."""
+        parts = ["DETERMINISTIC FINDINGS:\n" + str(result.get("answer", ""))]
+        citations = result.get("evidence_citations", [])
+        if citations:
+            parts.append("SOURCE EXCERPTS:\n" + "\n".join(
+                f"- {item.get('source', 'Source')}: {item.get('quote', '')}"
+                for item in citations if item.get("quote")
+            ))
+        rows = result.get("table", [])
+        if rows:
+            parts.append("STRUCTURED RESULTS:\n" + "\n".join(
+                f"- {row.get('category', 'Result')} | {row.get('entity', '')} | "
+                f"{row.get('property', '')}: {row.get('value', '')} | source: {row.get('source', 'unknown')}"
+                for row in rows
+            ))
+        return "\n\n".join(parts)
 
     # -------------------------------------------------------------------------
     # WORKFLOW: PRODUCT BUYER SEARCH (Which customer ordered/purchased [Product]?)
@@ -1645,20 +1781,72 @@ class KnowledgeAgent:
         if not terms:
             terms = [t.lower() for t in re.findall(r"[a-zA-Z0-9-]{3,}", query)]
         search_term = terms[0] if terms else query[:12]
-        cur.execute("SELECT invoice_no, vendor, client, raw_total, date, filename FROM invoices WHERE vendor LIKE ? OR client LIKE ? OR raw_ocr LIKE ? OR invoice_no LIKE ? LIMIT 5", (f"%{search_term}%", f"%{search_term}%", f"%{search_term}%", f"%{search_term}%"))
-        invoice_rows = cur.fetchall()
-        cur.execute("SELECT invoice_no, client, vendor, description, raw_price FROM line_items WHERE description LIKE ? OR client LIKE ? OR vendor LIKE ? LIMIT 5", (f"%{search_term}%", f"%{search_term}%", f"%{search_term}%"))
-        item_rows = cur.fetchall()
+        if cross_document:
+            # The linked document corpus is authoritative for cross-source questions;
+            # broad SQL substring matches can otherwise add unrelated invoices.
+            invoice_rows, item_rows = [], []
+        else:
+            cur.execute("SELECT invoice_no, vendor, client, raw_total, date, filename FROM invoices WHERE vendor LIKE ? OR client LIKE ? OR raw_ocr LIKE ? OR invoice_no LIKE ? LIMIT 5", (f"%{search_term}%", f"%{search_term}%", f"%{search_term}%", f"%{search_term}%"))
+            invoice_rows = cur.fetchall()
+            cur.execute("SELECT invoice_no, client, vendor, description, raw_price FROM line_items WHERE description LIKE ? OR client LIKE ? OR vendor LIKE ? LIMIT 5", (f"%{search_term}%", f"%{search_term}%", f"%{search_term}%"))
+            item_rows = cur.fetchall()
 
         related_docs, doc_links = _retrieve_linked_documents(query, documents, terms)
         passage_candidates = []
+        summary_query = any(cue in query.casefold() for cue in SUMMARY_CUES)
+        summarized_doc_ids = set()
+        if summary_query:
+            for doc_index, doc in enumerate(related_docs):
+                if doc.get("document_type") == "email_thread" and doc.get("summary"):
+                    summary_quote = "THREAD SUMMARY: " + str(doc["summary"]).strip()
+                    passage_candidates.append((100, -doc_index, doc, summary_quote))
+                    summarized_doc_ids.add(str(doc.get("id") or doc.get("filename")))
+        if any(cue in query.casefold() for cue in SIMILAR_ORDER_CUES):
+            query_refs = _query_references(query)
+            anchor_refs = set().union(*(
+                _document_references(doc) for doc in related_docs
+                if query_refs.intersection(_document_references(doc))
+            )) if related_docs else set()
+            anchor_invoices = [
+                doc for doc in related_docs
+                if doc.get("document_type") == "invoice"
+                and anchor_refs.intersection(_document_references(doc))
+            ]
+            for doc in related_docs:
+                if doc.get("document_type") != "invoice" or doc in anchor_invoices:
+                    continue
+                doc_refs = set()
+                metadata = doc.get("graph_metadata") or {}
+                if metadata.get("supplier_key"):
+                    doc_refs.add("SUPPLIER:" + str(metadata["supplier_key"]))
+                doc_refs.update("ITEM:" + str(value) for value in metadata.get("item_keys", []) if value)
+                for anchor in anchor_invoices:
+                    anchor_refs = set()
+                    anchor_metadata = anchor.get("graph_metadata") or {}
+                    if anchor_metadata.get("supplier_key"):
+                        anchor_refs.add("SUPPLIER:" + str(anchor_metadata["supplier_key"]))
+                    anchor_refs.update("ITEM:" + str(value) for value in anchor_metadata.get("item_keys", []) if value)
+                    common = doc_refs.intersection(anchor_refs)
+                    if common:
+                        shared_items = [ref.removeprefix("ITEM:") for ref in common if ref.startswith("ITEM:")]
+                        relation = "line item(s): " + "; ".join(shared_items[:3]) if shared_items else "the same supplier"
+                        target_no = (doc.get("invoice_meta") or {}).get("invoice_no", "unknown")
+                        anchor_no = (anchor.get("invoice_meta") or {}).get("invoice_no", "unknown")
+                        quote = f"Similar-order candidate INV:{target_no} shares {relation} with linked order INV:{anchor_no}."
+                        passage_candidates.append((10 + len(common), 0, doc, quote))
+                        break
         for doc_index, doc in enumerate(related_docs):
+            doc_id = str(doc.get("id") or doc.get("filename"))
+            if summary_query and doc_id in summarized_doc_ids:
+                continue
             content = _document_text(doc)
             refs = _document_references(doc)
             sentences = [part.strip(" \t-•") for part in re.split(r"[\r\n]+|(?<=[.!?])\s+", content) if part.strip()]
             for sentence in sentences:
                 score = sum(1 for term in terms if term in sentence.lower())
-                ref_score = sum(3 for ref in _query_references(query) if ref in sentence.upper().replace(" ", ""))
+                # Exact references pick the documents; sentence ranking should favor
+                # the question's subject terms over boilerplate IDs repeated in every email.
+                ref_score = sum(1 for ref in _query_references(query) if ref in sentence.upper().replace(" ", ""))
                 if score or ref_score:
                     passage_candidates.append((score + ref_score, -doc_index, doc, sentence))
         passage_candidates.sort(key=lambda hit: (hit[0], hit[1]), reverse=True)
@@ -1671,7 +1859,8 @@ class KnowledgeAgent:
             per_doc_counts[doc_id] = per_doc_counts.get(doc_id, 0) + 1
             if len(passages) >= 12:
                 break
-        comparison = _compare_invoice_to_agreement(query, related_docs) if cross_document else None
+        comparison_requested = cross_document and any(cue in query.casefold() for cue in PRICE_COMPARISON_CUES)
+        comparison = _compare_invoice_to_agreement(query, related_docs) if comparison_requested else None
         if comparison:
             for source_doc in (comparison["invoice"], comparison["agreement"]):
                 if not any(str(doc.get("id") or doc.get("filename")) == str(source_doc.get("id") or source_doc.get("filename")) for doc, _ in passages):
@@ -1689,8 +1878,22 @@ class KnowledgeAgent:
         fact_hits = [fact for _, fact in fact_hits[:5]]
 
         pipeline_steps.append({"step": 2, "name": "Document and Fact Retrieval", "description": "Matched source passages and extracted facts against the question.", "detail": f"Matched {len(passages)} passages and {len(fact_hits)} facts using {', '.join(terms[:5]) or 'the full question'}."})
-        pipeline_steps.append({"step": 3, "name": "Cross-document Link Expansion", "description": "Followed shared case, agreement, PO, invoice, and credit-note identifiers between documents.", "detail": f"Retrieved {len(related_docs)} related documents and {len(doc_links)} explicit reference links."})
+        pipeline_steps.append({"step": 3, "name": "Cross-document Link Expansion", "description": "Followed explicit document IDs and shared supplier or line-item metadata.", "detail": f"Retrieved {len(related_docs)} related documents and {len(doc_links)} reference or similarity links."})
         pipeline_steps.append({"step": 4, "name": "Evidence Binding", "description": "Bound each finding to exact text from its source document.", "detail": "Quoted passages are returned with their source filenames and page numbers."})
+
+        # Generic lexical sufficiency check: a document ID match alone cannot answer
+        # a question about a particular fact or attribute. This applies to any topic.
+        reference_terms = {ref.casefold() for ref in _query_references(query)}
+        question_terms = [term for term in terms if term.casefold() not in reference_terms]
+        evidence_text = " ".join(
+            [quote for _, quote in passages]
+            + [str(fact.get("evidence_text", "")) for fact in fact_hits]
+            + [str(row.get("value", "")) for row in (comparison or {}).get("citations", [])]
+        ).casefold()
+        if question_terms and not any(term.casefold() in evidence_text for term in question_terms):
+            pipeline_steps.append({"step": 5, "name": "Evidence coverage check", "description": "Checked that the retrieved passages address the question beyond matching document identifiers.", "detail": "The linked records were found, but their retrieved text did not contain evidence about the requested topic."})
+            answer = "I found linked records, but their retrieved text does not provide evidence to answer that specific question."
+            return self._format_response(query, answer, 0.4, [], [], [], [], pipeline_steps)
 
         bullets, citations, rows, nodes = [], [], [], []
         if comparison:

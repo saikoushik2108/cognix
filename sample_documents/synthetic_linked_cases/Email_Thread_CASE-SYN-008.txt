@@ -1,0 +1,18 @@
+SYNTHETIC SAMPLE EMAIL THREAD — 13 FICTIONAL MESSAGES, GROUPED AS ONE DOCUMENT NODE.
+Thread: CASE CASE-SYN-008; agreement AGR-SYN-008; purchase order PO-SYN-008; invoice INV:13194726.
+Participants: Buyer contact (Sims PLC); Supplier contact (Hopkins and Sons).
+THREAD SUMMARY: The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 640.12. The linked agreement lists 5 invoice item price(s); the generated messages record the validation and delivery workflow.
+FULL THREAD MESSAGES:
+Message 01 — Buyer contact (Sims PLC) — purchase order confirmation: We confirm PO-SYN-008 is the order reference for invoice INV:13194726. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726.
+Message 02 — Supplier contact (Hopkins and Sons) — agreement terms: Please confirm agreement AGR-SYN-008 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726.
+Message 03 — Buyer contact (Sims PLC) — unit price review: We are checking the agreed unit prices for 5 listed invoice item(s) against INV:13194726. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726.
+Message 04 — Supplier contact (Hopkins and Sons) — invoice submission: Invoice INV:13194726 is attached to case CASE-SYN-008; please confirm receipt. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726.
+Message 05 — Buyer contact (Sims PLC) — invoice receipt: We received invoice INV:13194726 and linked it to PO-SYN-008 and AGR-SYN-008. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726.
+Message 06 — Supplier contact (Hopkins and Sons) — delivery schedule: Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726.
+Message 07 — Buyer contact (Sims PLC) — delivery update: The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726.
+Message 08 — Supplier contact (Hopkins and Sons) — shipment notice: The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726.
+Message 09 — Buyer contact (Sims PLC) — goods received: The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726.
+Message 10 — Supplier contact (Hopkins and Sons) — quantity check: The buyer is reconciling quantities against the 5 line items on INV:13194726. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726.
+Message 11 — Buyer contact (Sims PLC) — price check: The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726.
+Message 12 — Supplier contact (Hopkins and Sons) — tax clarification: The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726.
+Message 13 — Buyer contact (Sims PLC) — payment terms: The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726.

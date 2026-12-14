@@ -1,0 +1,14 @@
+SYNTHETIC SAMPLE CONTRACT — GENERATED FOR DEMONSTRATION; NOT A REAL AGREEMENT.
+Agreement: AGR-SYN-005; case: CASE-SYN-005; purchase order: PO-SYN-005.
+Parties: Shepard PLC (supplier) and Mays and Sons (buyer).
+This sample agreement is linked to invoice INV:30885203.
+Commercial terms: net 30 days from receipt of a valid invoice; delivery is accepted after buyer confirmation.
+The parties agree that the following invoiced items use the listed unit prices:
+CORK POPS Black WINE OPENER and Foil Remover at $ 8.00 per unit.
+Stemware Rack Display Kitchen Wine Glass Holder Bottle Carbon Steel Free Punch at $ 42.32 per unit.
+Bicycle Wine Bottle Holder/Excellent Condition at $ 4.99 per unit.
+Vintage Anjou Water Goblets/Wine Glass New Set by Leonard Silver MFG 4 Piece Set at $ 9.00 per unit.
+Wine Things Unlimited - Tipsy Wine Elf - Pewter Wine Bottle Stopper/Cork at $ 8.99 per unit.
+Invoice total recorded in the linked source: $ 355.07.
+Warranty: 12 months from acceptance. Disputes must be raised within 10 business days.
+All terms above are synthetic demo data; consult the actual source invoice for its extracted facts.

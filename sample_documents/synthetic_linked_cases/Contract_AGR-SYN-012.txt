@@ -1,0 +1,14 @@
+SYNTHETIC SAMPLE CONTRACT — GENERATED FOR DEMONSTRATION; NOT A REAL AGREEMENT.
+Agreement: AGR-SYN-012; case: CASE-SYN-012; purchase order: PO-SYN-012.
+Parties: Kaiser, Hays and Cook (supplier) and Holland PLC (buyer).
+This sample agreement is linked to invoice INV:27543706.
+Commercial terms: net 30 days from receipt of a valid invoice; delivery is accepted after buyer confirmation.
+The parties agree that the following invoiced items use the listed unit prices:
+Marble Beautiful White Coffee Table Top Malachite Inlay Art Home Decor H5372 at $ 271.01 per unit.
+15"x15" White Decorative Coffee Table Top Lapis Lazuli Marquetery Patio Décor at $ 645.77 per unit.
+16 Inches Marble Coffee Table Top Inlay with Multi Stone at Border Game Table at $ 280.50 per unit.
+18" Black Marble Coffee Table Top Mother of Pearl Inlay Furniture Decors H1883B at $ 377.65 per unit.
+7'x4' Pietra Dura Marble Dining Hallway Table Top Inlay Design Patio Decor E977A at $ 19,506.53 per unit.
+Invoice total recorded in the linked source: $ 48,801.10.
+Warranty: 12 months from acceptance. Disputes must be raised within 10 business days.
+All terms above are synthetic demo data; consult the actual source invoice for its extracted facts.

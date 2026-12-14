@@ -1,0 +1,25 @@
+SYNTHETIC SAMPLE EMAIL THREAD — 20 FICTIONAL MESSAGES, GROUPED AS ONE DOCUMENT NODE.
+Thread: CASE CASE-SYN-004; agreement AGR-SYN-004; purchase order PO-SYN-004; invoice INV:35593328.
+Participants: Buyer contact (Alexander-Arias); Supplier contact (Cruz-Carter).
+THREAD SUMMARY: The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 3.00. The linked agreement lists 4 invoice item price(s); the generated messages record the validation and delivery workflow.
+FULL THREAD MESSAGES:
+Message 01 — Buyer contact (Alexander-Arias) — purchase order confirmation: We confirm PO-SYN-004 is the order reference for invoice INV:35593328. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.
+Message 02 — Supplier contact (Cruz-Carter) — agreement terms: Please confirm agreement AGR-SYN-004 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.
+Message 03 — Buyer contact (Alexander-Arias) — unit price review: We are checking the agreed unit prices for 4 listed invoice item(s) against INV:35593328. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.
+Message 04 — Supplier contact (Cruz-Carter) — invoice submission: Invoice INV:35593328 is attached to case CASE-SYN-004; please confirm receipt. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.
+Message 05 — Buyer contact (Alexander-Arias) — invoice receipt: We received invoice INV:35593328 and linked it to PO-SYN-004 and AGR-SYN-004. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.
+Message 06 — Supplier contact (Cruz-Carter) — delivery schedule: Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.
+Message 07 — Buyer contact (Alexander-Arias) — delivery update: The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.
+Message 08 — Supplier contact (Cruz-Carter) — shipment notice: The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.
+Message 09 — Buyer contact (Alexander-Arias) — goods received: The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.
+Message 10 — Supplier contact (Cruz-Carter) — quantity check: The buyer is reconciling quantities against the 4 line items on INV:35593328. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.
+Message 11 — Buyer contact (Alexander-Arias) — price check: The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.
+Message 12 — Supplier contact (Cruz-Carter) — tax clarification: The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.
+Message 13 — Buyer contact (Alexander-Arias) — payment terms: The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.
+Message 14 — Supplier contact (Cruz-Carter) — acceptance: The buyer will confirm acceptance after completing inspection of the delivered goods. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.
+Message 15 — Buyer contact (Alexander-Arias) — inspection result: The buyer reports no exception in this synthetic sample inspection. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.
+Message 16 — Supplier contact (Cruz-Carter) — warranty: The supplier confirms the sample agreement provides a 12-month warranty from acceptance. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.
+Message 17 — Buyer contact (Alexander-Arias) — dispute window: The buyer may raise invoice disputes within 10 business days under this synthetic agreement. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.
+Message 18 — Supplier contact (Cruz-Carter) — accounting reference: Please keep CASE-SYN-004, PO-SYN-004, and INV:35593328 together in the audit record. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.
+Message 19 — Buyer contact (Alexander-Arias) — payment status: Payment should be scheduled after the valid invoice and acceptance checks are complete. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.
+Message 20 — Supplier contact (Cruz-Carter) — case close: The parties agree to close CASE-SYN-004 after the invoice is reconciled and payment is scheduled. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.

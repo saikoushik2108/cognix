@@ -1,0 +1,25 @@
+SYNTHETIC SAMPLE EMAIL THREAD — 20 FICTIONAL MESSAGES, GROUPED AS ONE DOCUMENT NODE.
+Thread: CASE CASE-SYN-009; agreement AGR-SYN-009; purchase order PO-SYN-009; invoice INV:62517865.
+Participants: Buyer contact (Lee and Sons); Supplier contact (Trujillo-Hunt).
+THREAD SUMMARY: The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 9.35. The linked agreement lists 1 invoice item price(s); the generated messages record the validation and delivery workflow.
+FULL THREAD MESSAGES:
+Message 01 — Buyer contact (Lee and Sons) — purchase order confirmation: We confirm PO-SYN-009 is the order reference for invoice INV:62517865. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.
+Message 02 — Supplier contact (Trujillo-Hunt) — agreement terms: Please confirm agreement AGR-SYN-009 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.
+Message 03 — Buyer contact (Lee and Sons) — unit price review: We are checking the agreed unit prices for 1 listed invoice item(s) against INV:62517865. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.
+Message 04 — Supplier contact (Trujillo-Hunt) — invoice submission: Invoice INV:62517865 is attached to case CASE-SYN-009; please confirm receipt. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.
+Message 05 — Buyer contact (Lee and Sons) — invoice receipt: We received invoice INV:62517865 and linked it to PO-SYN-009 and AGR-SYN-009. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.
+Message 06 — Supplier contact (Trujillo-Hunt) — delivery schedule: Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.
+Message 07 — Buyer contact (Lee and Sons) — delivery update: The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.
+Message 08 — Supplier contact (Trujillo-Hunt) — shipment notice: The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.
+Message 09 — Buyer contact (Lee and Sons) — goods received: The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.
+Message 10 — Supplier contact (Trujillo-Hunt) — quantity check: The buyer is reconciling quantities against the 1 line items on INV:62517865. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.
+Message 11 — Buyer contact (Lee and Sons) — price check: The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.
+Message 12 — Supplier contact (Trujillo-Hunt) — tax clarification: The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.
+Message 13 — Buyer contact (Lee and Sons) — payment terms: The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.
+Message 14 — Supplier contact (Trujillo-Hunt) — acceptance: The buyer will confirm acceptance after completing inspection of the delivered goods. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.
+Message 15 — Buyer contact (Lee and Sons) — inspection result: The buyer reports no exception in this synthetic sample inspection. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.
+Message 16 — Supplier contact (Trujillo-Hunt) — warranty: The supplier confirms the sample agreement provides a 12-month warranty from acceptance. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.
+Message 17 — Buyer contact (Lee and Sons) — dispute window: The buyer may raise invoice disputes within 10 business days under this synthetic agreement. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.
+Message 18 — Supplier contact (Trujillo-Hunt) — accounting reference: Please keep CASE-SYN-009, PO-SYN-009, and INV:62517865 together in the audit record. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.
+Message 19 — Buyer contact (Lee and Sons) — payment status: Payment should be scheduled after the valid invoice and acceptance checks are complete. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.
+Message 20 — Supplier contact (Trujillo-Hunt) — case close: The parties agree to close CASE-SYN-009 after the invoice is reconciled and payment is scheduled. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.

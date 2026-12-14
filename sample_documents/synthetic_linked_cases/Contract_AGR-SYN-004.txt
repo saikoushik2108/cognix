@@ -1,0 +1,13 @@
+SYNTHETIC SAMPLE CONTRACT — GENERATED FOR DEMONSTRATION; NOT A REAL AGREEMENT.
+Agreement: AGR-SYN-004; case: CASE-SYN-004; purchase order: PO-SYN-004.
+Parties: Cruz-Carter (supplier) and Alexander-Arias (buyer).
+This sample agreement is linked to invoice INV:35593328.
+Commercial terms: net 30 days from receipt of a valid invoice; delivery is accepted after buyer confirmation.
+The parties agree that the following invoiced items use the listed unit prices:
+hp all in one desktop computer touch screen at $ 205.00 per unit.
+W5 Pro Mini Pocket PC Windows 10 Computer Stick Intel Z8350 Quad Core at $ 119.00 per unit.
+Gaming PC Desktop Computer HDMI RGB Intel i7 RTX 2060, HDD+SSD, Windows 10, Wifi at $ 999.50 per unit.
+Lenovo C20-00...all in one desktop computer ...with Wireless Mouse..... at $ 277.64 per unit.
+Invoice total recorded in the linked source: $ 3.00.
+Warranty: 12 months from acceptance. Disputes must be raised within 10 business days.
+All terms above are synthetic demo data; consult the actual source invoice for its extracted facts.

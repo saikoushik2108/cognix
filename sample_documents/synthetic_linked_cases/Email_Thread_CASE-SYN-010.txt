@@ -1,0 +1,15 @@
+SYNTHETIC SAMPLE EMAIL THREAD — 10 FICTIONAL MESSAGES, GROUPED AS ONE DOCUMENT NODE.
+Thread: CASE CASE-SYN-010; agreement AGR-SYN-010; purchase order PO-SYN-010; invoice INV:56014042.
+Participants: Buyer contact (Mckay PLC); Supplier contact (Nichols-Barajas).
+THREAD SUMMARY: The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 65.45. The linked agreement lists 2 invoice item price(s); the generated messages record the validation and delivery workflow.
+FULL THREAD MESSAGES:
+Message 01 — Buyer contact (Mckay PLC) — purchase order confirmation: We confirm PO-SYN-010 is the order reference for invoice INV:56014042. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042.
+Message 02 — Supplier contact (Nichols-Barajas) — agreement terms: Please confirm agreement AGR-SYN-010 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042.
+Message 03 — Buyer contact (Mckay PLC) — unit price review: We are checking the agreed unit prices for 2 listed invoice item(s) against INV:56014042. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042.
+Message 04 — Supplier contact (Nichols-Barajas) — invoice submission: Invoice INV:56014042 is attached to case CASE-SYN-010; please confirm receipt. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042.
+Message 05 — Buyer contact (Mckay PLC) — invoice receipt: We received invoice INV:56014042 and linked it to PO-SYN-010 and AGR-SYN-010. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042.
+Message 06 — Supplier contact (Nichols-Barajas) — delivery schedule: Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042.
+Message 07 — Buyer contact (Mckay PLC) — delivery update: The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042.
+Message 08 — Supplier contact (Nichols-Barajas) — shipment notice: The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042.
+Message 09 — Buyer contact (Mckay PLC) — goods received: The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042.
+Message 10 — Supplier contact (Nichols-Barajas) — quantity check: The buyer is reconciling quantities against the 2 line items on INV:56014042. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042.

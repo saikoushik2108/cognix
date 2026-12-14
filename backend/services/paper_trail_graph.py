@@ -184,16 +184,177 @@ def get_document_graph(limit=None):
                 "data": {"match_type": "shared_invoice_content", "shared_item_or_party_count": shared_count},
             })
 
+        # Add one contract node and one summarized email-thread node per case.
+        # The 20 messages stay inside their thread node; they never become graph nodes.
+        synthetic_path = Path(__file__).resolve().parents[2] / "sample_documents" / "synthetic_linked_cases" / "cases.json"
+        linked_synthetic_cases = 0
+        linked_synthetic_message_count = 0
+        linked_synthetic_addenda = 0
+        if synthetic_path.exists():
+            try:
+                cases = json.loads(synthetic_path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                cases = []
+            invoice_node_ids = {
+                str(node["data"].get("invoice_meta", {}).get("invoice_no", "")): node["id"]
+                for node in nodes if node.get("type") == "Invoice"
+            }
+            invoice_nodes_by_id = {node["id"]: node for node in nodes if node.get("type") == "Invoice"}
+            for case in cases:
+                invoice_node_id = invoice_node_ids.get(str(case.get("invoice_number", "")))
+                if not invoice_node_id:
+                    continue
+                linked_synthetic_cases += 1
+                linked_synthetic_message_count += int(case.get("email_count", 0))
+                case_id = str(case["case_id"])
+                agreement_id = str(case["agreement_id"])
+                invoice_number = str(case["invoice_number"])
+                contract_id = f"synthetic-contract-{case_id}"
+                email_id = f"synthetic-email-thread-{case_id}"
+                contract_name = case.get("contract_filename", f"Contract_{agreement_id}.txt")
+                email_name = case.get("email_filename", f"Email_Thread_{case_id}.txt")
+                linked_invoice_meta = invoice_nodes_by_id[invoice_node_id]["data"].get("invoice_meta", {})
+                shared_identifiers = [f"CASE:{case_id}", f"AGR:{agreement_id}",
+                                      f"PO:{case['purchase_order']}", f"INV:{invoice_number}"]
+                nodes.extend([
+                    {"id": contract_id, "label": contract_name, "type": "Contract", "color": "#7c3aed",
+                     "data": {"id": contract_id, "label": contract_name, "type": "Contract", "source": contract_name,
+                              "summary": f"Synthetic agreement {agreement_id} for invoice {invoice_number}; net 30, 12-month warranty.",
+                              "document_type": "agreement", "ontology": {"class": "Agreement", "document_type": "agreement",
+                                  "description": "Synthetic demonstration agreement; not a real contract.", "identifiers": shared_identifiers},
+                              "chunks": [case.get("contract_text", "")], "source_text": case.get("contract_text", ""),
+                              "invoice_meta": linked_invoice_meta, "purchase_order": case["purchase_order"],
+                              "properties": {"identifiers": shared_identifiers}, "synthetic": True,
+                              "case_id": case_id, "agreement_id": agreement_id}},
+                    {"id": email_id, "label": email_name, "type": "EmailThread", "color": "#8b5cf6",
+                     "data": {"id": email_id, "label": email_name, "type": "EmailThread", "source": email_name,
+                              "summary": case.get("email_summary", ""), "document_type": "email_thread",
+                              "ontology": {"class": "EmailThread", "document_type": "email_thread",
+                                  "description": f"One synthetic email thread containing {case.get('email_count', 0)} messages.",
+                                  "identifiers": shared_identifiers},
+                              "chunks": [case.get("email_summary", "")], "source_text": case.get("email_text", ""),
+                              "invoice_meta": linked_invoice_meta, "purchase_order": case["purchase_order"],
+                              "email_count": case.get("email_count", 0), "messages": case.get("messages", []),
+                              "properties": {"identifiers": shared_identifiers}, "synthetic": True,
+                              "case_id": case_id, "agreement_id": agreement_id}}
+                ])
+                edges.extend([
+                    {"id": f"synthetic-invoice-contract-{case_id}", "source": invoice_node_id,
+                     "target": contract_id, "label": "GOVERNED BY AGREEMENT",
+                     "data": {"match_type": "explicit_synthetic_case_reference", "reference": agreement_id}},
+                    {"id": f"synthetic-invoice-email-{case_id}", "source": invoice_node_id,
+                     "target": email_id, "label": "DISCUSSED IN EMAIL THREAD",
+                     "data": {"match_type": "explicit_synthetic_case_reference", "reference": case_id}},
+                    {"id": f"synthetic-contract-email-{case_id}", "source": contract_id,
+                     "target": email_id, "label": "DISCUSSED IN EMAIL THREAD",
+                     "data": {"match_type": "explicit_synthetic_case_reference", "reference": agreement_id}},
+                ])
+
+            # Supplemental synthetic documents are ordinary document nodes in the
+            # evaluator graph, linked by the explicit business references in text.
+            for addendum_path in sorted(synthetic_path.parent.glob("Contract_Addendum_*.txt")):
+                try:
+                    addendum_text = addendum_path.read_text(encoding="utf-8")
+                except OSError:
+                    continue
+                agreement_match = re.search(r"\bAGR[-:#]\s*([A-Z0-9]+(?:-[A-Z0-9]+)*)\b", addendum_text, re.I)
+                case_match = re.search(r"\bCASE[-:#]\s*([A-Z0-9]+(?:-[A-Z0-9]+)*)\b", addendum_text, re.I)
+                invoice_match = re.search(r"\bINV[:#\s-]*([0-9]{6,10})\b", addendum_text, re.I)
+                if not (agreement_match and case_match and invoice_match):
+                    continue
+                agreement_id = "AGR-" + agreement_match.group(1).upper()
+                case_id = "CASE-" + case_match.group(1).upper()
+                invoice_number = invoice_match.group(1)
+                invoice_node_id = invoice_node_ids.get(invoice_number)
+                contract_node_id = f"synthetic-contract-{case_id}"
+                if not invoice_node_id or contract_node_id not in {node["id"] for node in nodes}:
+                    continue
+                addendum_id = "synthetic-addendum-" + addendum_path.stem
+                identifiers = [f"AGR:{agreement_id}", f"CASE:{case_id}", f"INV:{invoice_number}"]
+                nodes.append({
+                    "id": addendum_id, "label": addendum_path.name, "type": "Contract", "color": "#7c3aed",
+                    "data": {
+                        "id": addendum_id, "label": addendum_path.name, "type": "Contract",
+                        "source": addendum_path.name,
+                        "summary": f"Synthetic contract addendum {addendum_path.name} for {agreement_id} and invoice {invoice_number}.",
+                        "document_type": "agreement", "ontology": {
+                            "class": "Contract", "document_type": "agreement",
+                            "description": "Synthetic demonstration addendum; not a real contract.",
+                            "identifiers": identifiers,
+                        },
+                        "chunks": [addendum_text], "source_text": addendum_text,
+                        "invoice_meta": invoice_nodes_by_id[invoice_node_id]["data"].get("invoice_meta", {}),
+                        "properties": {"identifiers": identifiers}, "synthetic": True,
+                        "case_id": case_id, "agreement_id": agreement_id,
+                    },
+                })
+                edges.extend([
+                    {"id": f"synthetic-addendum-invoice-{case_id}", "source": invoice_node_id,
+                     "target": addendum_id, "label": "SUPPLEMENTS INVOICE AGREEMENT",
+                     "data": {"match_type": "explicit_synthetic_document_reference", "reference": invoice_number}},
+                    {"id": f"synthetic-addendum-contract-{case_id}", "source": contract_node_id,
+                     "target": addendum_id, "label": "AMENDS AGREEMENT",
+                     "data": {"match_type": "explicit_synthetic_document_reference", "reference": agreement_id}},
+                ])
+                linked_synthetic_addenda += 1
+
         return {
             "nodes": nodes,
             "edges": edges,
             "meta": {
                 "total_nodes": len(nodes),
                 "total_edges": len(edges),
-                "total_documents": len(document_nodes),
+                "total_documents": len(document_nodes) + 2 * (linked_synthetic_cases if synthetic_path.exists() else 0) + linked_synthetic_addenda,
+                "synthetic_contracts": linked_synthetic_cases if synthetic_path.exists() else 0,
+                "synthetic_email_threads": linked_synthetic_cases if synthetic_path.exists() else 0,
+                "synthetic_email_messages": linked_synthetic_message_count if synthetic_path.exists() else 0,
+                "synthetic_addenda": linked_synthetic_addenda,
                 "linked_documents": len({node for edge in edges for node in (edge["source"], edge["target"])}),
                 "source": "paper_trail_graph.sqlite3",
             },
         }
     finally:
         graph_db.close()
+
+
+def get_agent_documents():
+    """Return graph documents in the shape expected by the retrieval agent."""
+    graph = get_document_graph()
+    if not graph:
+        return []
+    documents = []
+    for node in graph["nodes"]:
+        data = node.get("data", {})
+        doc_type = data.get("document_type", "document")
+        meta = data.get("invoice_meta") or {}
+        source_text = data.get("source_text") or data.get("summary", "")
+        if doc_type == "invoice":
+            item_lines = [
+                f"{item.get('description', 'Item')} | quantity {item.get('quantity', 'N/A')} | unit price {item.get('unit_price', 'N/A')} | amount {item.get('gross_amount', item.get('amount', 'N/A'))}"
+                for item in meta.get("items", [])
+            ]
+            source_text = "\n".join([
+                f"Invoice INV:{meta.get('invoice_no', '')}", f"Vendor: {meta.get('seller', '')}",
+                f"Buyer: {meta.get('client', '')}", f"Date: {meta.get('date', '')}",
+                f"Total: {meta.get('total_amount', '')} {meta.get('currency', '')}", *item_lines,
+            ])
+        documents.append({
+            "id": str(node.get("id")), "filename": data.get("source") or node.get("label", "Document"),
+            "document_type": doc_type, "raw_text": source_text, "text_content": source_text,
+            "summary": data.get("summary", ""), "ontology": data.get("ontology", {}),
+            "invoice_meta": meta, "synthetic": data.get("synthetic", False),
+            "case_id": data.get("case_id"), "agreement_id": data.get("agreement_id"),
+            "purchase_order": data.get("purchase_order"),
+            "graph_metadata": {
+                "invoice_ref": f"INV:{meta.get('invoice_no')}" if meta.get("invoice_no") else None,
+                "purchase_order": data.get("purchase_order"),
+                "agreement_id": data.get("agreement_id"),
+                "case_id": data.get("case_id"),
+                "supplier_key": re.sub(r"[^a-z0-9]+", "", str(meta.get("seller") or "").casefold()),
+                "item_keys": sorted({
+                    re.sub(r"\s+", " ", str(item.get("description") or "")).strip().casefold()
+                    for item in meta.get("items", []) if item.get("description")
+                }),
+            },
+        })
+    return documents

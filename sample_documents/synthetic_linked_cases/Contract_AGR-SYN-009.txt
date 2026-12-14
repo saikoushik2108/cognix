@@ -1,0 +1,10 @@
+SYNTHETIC SAMPLE CONTRACT — GENERATED FOR DEMONSTRATION; NOT A REAL AGREEMENT.
+Agreement: AGR-SYN-009; case: CASE-SYN-009; purchase order: PO-SYN-009.
+Parties: Trujillo-Hunt (supplier) and Lee and Sons (buyer).
+This sample agreement is linked to invoice INV:62517865.
+Commercial terms: net 30 days from receipt of a valid invoice; delivery is accepted after buyer confirmation.
+The parties agree that the following invoiced items use the listed unit prices:
+Care & Repair of Furniture at $ 4.25 per unit.
+Invoice total recorded in the linked source: $ 9.35.
+Warranty: 12 months from acceptance. Disputes must be raised within 10 business days.
+All terms above are synthetic demo data; consult the actual source invoice for its extracted facts.

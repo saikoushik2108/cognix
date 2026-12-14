@@ -1,0 +1,16 @@
+SYNTHETIC SAMPLE EMAIL THREAD — 11 FICTIONAL MESSAGES, GROUPED AS ONE DOCUMENT NODE.
+Thread: CASE CASE-SYN-015; agreement AGR-SYN-015; purchase order PO-SYN-015; invoice INV:25698672.
+Participants: Buyer contact (Manning-Ho); Supplier contact (Gordon, Alvarado and Jones).
+THREAD SUMMARY: The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 127.00. The linked agreement lists 3 invoice item price(s); the generated messages record the validation and delivery workflow.
+FULL THREAD MESSAGES:
+Message 01 — Buyer contact (Manning-Ho) — purchase order confirmation: We confirm PO-SYN-015 is the order reference for invoice INV:25698672. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672.
+Message 02 — Supplier contact (Gordon, Alvarado and Jones) — agreement terms: Please confirm agreement AGR-SYN-015 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672.
+Message 03 — Buyer contact (Manning-Ho) — unit price review: We are checking the agreed unit prices for 3 listed invoice item(s) against INV:25698672. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672.
+Message 04 — Supplier contact (Gordon, Alvarado and Jones) — invoice submission: Invoice INV:25698672 is attached to case CASE-SYN-015; please confirm receipt. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672.
+Message 05 — Buyer contact (Manning-Ho) — invoice receipt: We received invoice INV:25698672 and linked it to PO-SYN-015 and AGR-SYN-015. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672.
+Message 06 — Supplier contact (Gordon, Alvarado and Jones) — delivery schedule: Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672.
+Message 07 — Buyer contact (Manning-Ho) — delivery update: The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672.
+Message 08 — Supplier contact (Gordon, Alvarado and Jones) — shipment notice: The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672.
+Message 09 — Buyer contact (Manning-Ho) — goods received: The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672.
+Message 10 — Supplier contact (Gordon, Alvarado and Jones) — quantity check: The buyer is reconciling quantities against the 3 line items on INV:25698672. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672.
+Message 11 — Buyer contact (Manning-Ho) — price check: The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672.

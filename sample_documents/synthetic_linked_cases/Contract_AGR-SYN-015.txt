@@ -1,0 +1,12 @@
+SYNTHETIC SAMPLE CONTRACT — GENERATED FOR DEMONSTRATION; NOT A REAL AGREEMENT.
+Agreement: AGR-SYN-015; case: CASE-SYN-015; purchase order: PO-SYN-015.
+Parties: Gordon, Alvarado and Jones (supplier) and Manning-Ho (buyer).
+This sample agreement is linked to invoice INV:25698672.
+Commercial terms: net 30 days from receipt of a valid invoice; delivery is accepted after buyer confirmation.
+The parties agree that the following invoiced items use the listed unit prices:
+CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences at $ 1.99 per unit.
+Tales from the Buffalo Bills at $ 5.50 per unit.
+A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook QQ000000 at $ 19.50 per unit.
+Invoice total recorded in the linked source: $ 127.00.
+Warranty: 12 months from acceptance. Disputes must be raised within 10 business days.
+All terms above are synthetic demo data; consult the actual source invoice for its extracted facts.

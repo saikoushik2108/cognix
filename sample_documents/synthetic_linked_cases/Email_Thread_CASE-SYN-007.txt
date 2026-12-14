@@ -1,0 +1,28 @@
+SYNTHETIC SAMPLE EMAIL THREAD — 23 FICTIONAL MESSAGES, GROUPED AS ONE DOCUMENT NODE.
+Thread: CASE CASE-SYN-007; agreement AGR-SYN-007; purchase order PO-SYN-007; invoice INV:97159829.
+Participants: Buyer contact (Castro PLC); Supplier contact (Bradley-Andrade).
+THREAD SUMMARY: The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 978.12. The linked agreement lists 1 invoice item price(s); the generated messages record the validation and delivery workflow.
+FULL THREAD MESSAGES:
+Message 01 — Buyer contact (Castro PLC) — purchase order confirmation: We confirm PO-SYN-007 is the order reference for invoice INV:97159829. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.
+Message 02 — Supplier contact (Bradley-Andrade) — agreement terms: Please confirm agreement AGR-SYN-007 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.
+Message 03 — Buyer contact (Castro PLC) — unit price review: We are checking the agreed unit prices for 1 listed invoice item(s) against INV:97159829. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.
+Message 04 — Supplier contact (Bradley-Andrade) — invoice submission: Invoice INV:97159829 is attached to case CASE-SYN-007; please confirm receipt. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.
+Message 05 — Buyer contact (Castro PLC) — invoice receipt: We received invoice INV:97159829 and linked it to PO-SYN-007 and AGR-SYN-007. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.
+Message 06 — Supplier contact (Bradley-Andrade) — delivery schedule: Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.
+Message 07 — Buyer contact (Castro PLC) — delivery update: The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.
+Message 08 — Supplier contact (Bradley-Andrade) — shipment notice: The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.
+Message 09 — Buyer contact (Castro PLC) — goods received: The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.
+Message 10 — Supplier contact (Bradley-Andrade) — quantity check: The buyer is reconciling quantities against the 1 line items on INV:97159829. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.
+Message 11 — Buyer contact (Castro PLC) — price check: The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.
+Message 12 — Supplier contact (Bradley-Andrade) — tax clarification: The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.
+Message 13 — Buyer contact (Castro PLC) — payment terms: The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.
+Message 14 — Supplier contact (Bradley-Andrade) — acceptance: The buyer will confirm acceptance after completing inspection of the delivered goods. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.
+Message 15 — Buyer contact (Castro PLC) — inspection result: The buyer reports no exception in this synthetic sample inspection. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.
+Message 16 — Supplier contact (Bradley-Andrade) — warranty: The supplier confirms the sample agreement provides a 12-month warranty from acceptance. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.
+Message 17 — Buyer contact (Castro PLC) — dispute window: The buyer may raise invoice disputes within 10 business days under this synthetic agreement. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.
+Message 18 — Supplier contact (Bradley-Andrade) — accounting reference: Please keep CASE-SYN-007, PO-SYN-007, and INV:97159829 together in the audit record. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.
+Message 19 — Buyer contact (Castro PLC) — payment status: Payment should be scheduled after the valid invoice and acceptance checks are complete. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.
+Message 20 — Supplier contact (Bradley-Andrade) — case close: The parties agree to close CASE-SYN-007 after the invoice is reconciled and payment is scheduled. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.
+Message 21 — Buyer contact (Castro PLC) — document retention: Both parties will retain the invoice and agreement references for case CASE-SYN-007. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.
+Message 22 — Supplier contact (Bradley-Andrade) — service follow-up: The supplier will respond to any service issue during the sample warranty period. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.
+Message 23 — Buyer contact (Castro PLC) — accounting confirmation: The buyer confirms invoice INV:97159829 is queued for review under PO-SYN-007. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.

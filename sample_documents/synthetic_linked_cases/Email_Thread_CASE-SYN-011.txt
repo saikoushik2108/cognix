@@ -1,0 +1,22 @@
+SYNTHETIC SAMPLE EMAIL THREAD — 17 FICTIONAL MESSAGES, GROUPED AS ONE DOCUMENT NODE.
+Thread: CASE CASE-SYN-011; agreement AGR-SYN-011; purchase order PO-SYN-011; invoice INV:16662010.
+Participants: Buyer contact (Snyder-Johnson); Supplier contact (Smith-Cook).
+THREAD SUMMARY: The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 2,259.10. The linked agreement lists 5 invoice item price(s); the generated messages record the validation and delivery workflow.
+FULL THREAD MESSAGES:
+Message 01 — Buyer contact (Snyder-Johnson) — purchase order confirmation: We confirm PO-SYN-011 is the order reference for invoice INV:16662010. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.
+Message 02 — Supplier contact (Smith-Cook) — agreement terms: Please confirm agreement AGR-SYN-011 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.
+Message 03 — Buyer contact (Snyder-Johnson) — unit price review: We are checking the agreed unit prices for 5 listed invoice item(s) against INV:16662010. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.
+Message 04 — Supplier contact (Smith-Cook) — invoice submission: Invoice INV:16662010 is attached to case CASE-SYN-011; please confirm receipt. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.
+Message 05 — Buyer contact (Snyder-Johnson) — invoice receipt: We received invoice INV:16662010 and linked it to PO-SYN-011 and AGR-SYN-011. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.
+Message 06 — Supplier contact (Smith-Cook) — delivery schedule: Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.
+Message 07 — Buyer contact (Snyder-Johnson) — delivery update: The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.
+Message 08 — Supplier contact (Smith-Cook) — shipment notice: The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.
+Message 09 — Buyer contact (Snyder-Johnson) — goods received: The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.
+Message 10 — Supplier contact (Smith-Cook) — quantity check: The buyer is reconciling quantities against the 5 line items on INV:16662010. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.
+Message 11 — Buyer contact (Snyder-Johnson) — price check: The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.
+Message 12 — Supplier contact (Smith-Cook) — tax clarification: The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.
+Message 13 — Buyer contact (Snyder-Johnson) — payment terms: The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.
+Message 14 — Supplier contact (Smith-Cook) — acceptance: The buyer will confirm acceptance after completing inspection of the delivered goods. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.
+Message 15 — Buyer contact (Snyder-Johnson) — inspection result: The buyer reports no exception in this synthetic sample inspection. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.
+Message 16 — Supplier contact (Smith-Cook) — warranty: The supplier confirms the sample agreement provides a 12-month warranty from acceptance. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.
+Message 17 — Buyer contact (Snyder-Johnson) — dispute window: The buyer may raise invoice disputes within 10 business days under this synthetic agreement. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.

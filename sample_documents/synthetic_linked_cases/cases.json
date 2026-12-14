@@ -1,0 +1,1901 @@
+[
+  {
+    "synthetic": true,
+    "case_id": "CASE-SYN-001",
+    "agreement_id": "AGR-SYN-001",
+    "purchase_order": "PO-SYN-001",
+    "invoice_id": "Document:6f56721a-409f-455b-9aa4-9514c5f30f2f",
+    "invoice_number": "65321852",
+    "contract_filename": "Contract_AGR-SYN-001.txt",
+    "email_filename": "Email_Thread_CASE-SYN-001.txt",
+    "contract_text": "SYNTHETIC SAMPLE CONTRACT — GENERATED FOR DEMONSTRATION; NOT A REAL AGREEMENT.\nAgreement: AGR-SYN-001; case: CASE-SYN-001; purchase order: PO-SYN-001.\nParties: Kaufman, Cooper and Young (supplier) and Wells-Carlson (buyer).\nThis sample agreement is linked to invoice INV:65321852.\nCommercial terms: net 30 days from receipt of a valid invoice; delivery is accepted after buyer confirmation.\nThe parties agree that the following invoiced items use the listed unit prices:\nNew KID CUDI \"WZRD\" Rap Hip Hop Soul Music Men's Black T-Shirt Size S to 3XL at $ 22.49 per unit.\nboys bogs waterproof boots youth size 3 at $ 9.80 per unit.\nJoma Boys Youth Gol-102 Soccer Cleats Shoes Size 3.5 White Red Futbol NEW at $ 39.98 per unit.\nNike Oncore High Jr 6.0 (Kids) Size 4Y Black, Red, White at $ 25.00 per unit.\nInvoice total recorded in the linked source: $ 214.24.\nWarranty: 12 months from acceptance. Disputes must be raised within 10 business days.\nAll terms above are synthetic demo data; consult the actual source invoice for its extracted facts.",
+    "email_summary": "The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 214.24. The linked agreement lists 4 invoice item price(s); the generated messages record the validation and delivery workflow.\n",
+    "email_text": "SYNTHETIC SAMPLE EMAIL THREAD — 20 FICTIONAL MESSAGES, GROUPED AS ONE DOCUMENT NODE.\nThread: CASE CASE-SYN-001; agreement AGR-SYN-001; purchase order PO-SYN-001; invoice INV:65321852.\nParticipants: Buyer contact (Wells-Carlson); Supplier contact (Kaufman, Cooper and Young).\nTHREAD SUMMARY: The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 214.24. The linked agreement lists 4 invoice item price(s); the generated messages record the validation and delivery workflow.\nFULL THREAD MESSAGES:\nMessage 01 — Buyer contact (Wells-Carlson) — purchase order confirmation: We confirm PO-SYN-001 is the order reference for invoice INV:65321852. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852.\nMessage 02 — Supplier contact (Kaufman, Cooper and Young) — agreement terms: Please confirm agreement AGR-SYN-001 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852.\nMessage 03 — Buyer contact (Wells-Carlson) — unit price review: We are checking the agreed unit prices for 4 listed invoice item(s) against INV:65321852. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852.\nMessage 04 — Supplier contact (Kaufman, Cooper and Young) — invoice submission: Invoice INV:65321852 is attached to case CASE-SYN-001; please confirm receipt. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852.\nMessage 05 — Buyer contact (Wells-Carlson) — invoice receipt: We received invoice INV:65321852 and linked it to PO-SYN-001 and AGR-SYN-001. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852.\nMessage 06 — Supplier contact (Kaufman, Cooper and Young) — delivery schedule: Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852.\nMessage 07 — Buyer contact (Wells-Carlson) — delivery update: The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852.\nMessage 08 — Supplier contact (Kaufman, Cooper and Young) — shipment notice: The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852.\nMessage 09 — Buyer contact (Wells-Carlson) — goods received: The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852.\nMessage 10 — Supplier contact (Kaufman, Cooper and Young) — quantity check: The buyer is reconciling quantities against the 4 line items on INV:65321852. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852.\nMessage 11 — Buyer contact (Wells-Carlson) — price check: The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852.\nMessage 12 — Supplier contact (Kaufman, Cooper and Young) — tax clarification: The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852.\nMessage 13 — Buyer contact (Wells-Carlson) — payment terms: The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852.\nMessage 14 — Supplier contact (Kaufman, Cooper and Young) — acceptance: The buyer will confirm acceptance after completing inspection of the delivered goods. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852.\nMessage 15 — Buyer contact (Wells-Carlson) — inspection result: The buyer reports no exception in this synthetic sample inspection. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852.\nMessage 16 — Supplier contact (Kaufman, Cooper and Young) — warranty: The supplier confirms the sample agreement provides a 12-month warranty from acceptance. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852.\nMessage 17 — Buyer contact (Wells-Carlson) — dispute window: The buyer may raise invoice disputes within 10 business days under this synthetic agreement. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852.\nMessage 18 — Supplier contact (Kaufman, Cooper and Young) — accounting reference: Please keep CASE-SYN-001, PO-SYN-001, and INV:65321852 together in the audit record. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852.\nMessage 19 — Buyer contact (Wells-Carlson) — payment status: Payment should be scheduled after the valid invoice and acceptance checks are complete. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852.\nMessage 20 — Supplier contact (Kaufman, Cooper and Young) — case close: The parties agree to close CASE-SYN-001 after the invoice is reconciled and payment is scheduled. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852.",
+    "email_count": 20,
+    "messages": [
+      {
+        "message_number": 1,
+        "from": "Buyer contact (Wells-Carlson)",
+        "topic": "purchase order confirmation",
+        "body": "We confirm PO-SYN-001 is the order reference for invoice INV:65321852. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852."
+      },
+      {
+        "message_number": 2,
+        "from": "Supplier contact (Kaufman, Cooper and Young)",
+        "topic": "agreement terms",
+        "body": "Please confirm agreement AGR-SYN-001 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852."
+      },
+      {
+        "message_number": 3,
+        "from": "Buyer contact (Wells-Carlson)",
+        "topic": "unit price review",
+        "body": "We are checking the agreed unit prices for 4 listed invoice item(s) against INV:65321852. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852."
+      },
+      {
+        "message_number": 4,
+        "from": "Supplier contact (Kaufman, Cooper and Young)",
+        "topic": "invoice submission",
+        "body": "Invoice INV:65321852 is attached to case CASE-SYN-001; please confirm receipt. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852."
+      },
+      {
+        "message_number": 5,
+        "from": "Buyer contact (Wells-Carlson)",
+        "topic": "invoice receipt",
+        "body": "We received invoice INV:65321852 and linked it to PO-SYN-001 and AGR-SYN-001. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852."
+      },
+      {
+        "message_number": 6,
+        "from": "Supplier contact (Kaufman, Cooper and Young)",
+        "topic": "delivery schedule",
+        "body": "Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852."
+      },
+      {
+        "message_number": 7,
+        "from": "Buyer contact (Wells-Carlson)",
+        "topic": "delivery update",
+        "body": "The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852."
+      },
+      {
+        "message_number": 8,
+        "from": "Supplier contact (Kaufman, Cooper and Young)",
+        "topic": "shipment notice",
+        "body": "The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852."
+      },
+      {
+        "message_number": 9,
+        "from": "Buyer contact (Wells-Carlson)",
+        "topic": "goods received",
+        "body": "The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852."
+      },
+      {
+        "message_number": 10,
+        "from": "Supplier contact (Kaufman, Cooper and Young)",
+        "topic": "quantity check",
+        "body": "The buyer is reconciling quantities against the 4 line items on INV:65321852. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852."
+      },
+      {
+        "message_number": 11,
+        "from": "Buyer contact (Wells-Carlson)",
+        "topic": "price check",
+        "body": "The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852."
+      },
+      {
+        "message_number": 12,
+        "from": "Supplier contact (Kaufman, Cooper and Young)",
+        "topic": "tax clarification",
+        "body": "The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852."
+      },
+      {
+        "message_number": 13,
+        "from": "Buyer contact (Wells-Carlson)",
+        "topic": "payment terms",
+        "body": "The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852."
+      },
+      {
+        "message_number": 14,
+        "from": "Supplier contact (Kaufman, Cooper and Young)",
+        "topic": "acceptance",
+        "body": "The buyer will confirm acceptance after completing inspection of the delivered goods. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852."
+      },
+      {
+        "message_number": 15,
+        "from": "Buyer contact (Wells-Carlson)",
+        "topic": "inspection result",
+        "body": "The buyer reports no exception in this synthetic sample inspection. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852."
+      },
+      {
+        "message_number": 16,
+        "from": "Supplier contact (Kaufman, Cooper and Young)",
+        "topic": "warranty",
+        "body": "The supplier confirms the sample agreement provides a 12-month warranty from acceptance. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852."
+      },
+      {
+        "message_number": 17,
+        "from": "Buyer contact (Wells-Carlson)",
+        "topic": "dispute window",
+        "body": "The buyer may raise invoice disputes within 10 business days under this synthetic agreement. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852."
+      },
+      {
+        "message_number": 18,
+        "from": "Supplier contact (Kaufman, Cooper and Young)",
+        "topic": "accounting reference",
+        "body": "Please keep CASE-SYN-001, PO-SYN-001, and INV:65321852 together in the audit record. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852."
+      },
+      {
+        "message_number": 19,
+        "from": "Buyer contact (Wells-Carlson)",
+        "topic": "payment status",
+        "body": "Payment should be scheduled after the valid invoice and acceptance checks are complete. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852."
+      },
+      {
+        "message_number": 20,
+        "from": "Supplier contact (Kaufman, Cooper and Young)",
+        "topic": "case close",
+        "body": "The parties agree to close CASE-SYN-001 after the invoice is reconciled and payment is scheduled. References: CASE CASE-SYN-001; AGR-SYN-001; PO-SYN-001; INV:65321852."
+      }
+    ],
+    "currency": "$",
+    "seller": "Kaufman, Cooper and Young",
+    "buyer": "Wells-Carlson"
+  },
+  {
+    "synthetic": true,
+    "case_id": "CASE-SYN-002",
+    "agreement_id": "AGR-SYN-002",
+    "purchase_order": "PO-SYN-002",
+    "invoice_id": "Document:dc0e3533-5365-47e7-a0ee-5b0cd488ebbb",
+    "invoice_number": "97675851",
+    "contract_filename": "Contract_AGR-SYN-002.txt",
+    "email_filename": "Email_Thread_CASE-SYN-002.txt",
+    "contract_text": "SYNTHETIC SAMPLE CONTRACT — GENERATED FOR DEMONSTRATION; NOT A REAL AGREEMENT.\nAgreement: AGR-SYN-002; case: CASE-SYN-002; purchase order: PO-SYN-002.\nParties: Baird PLC (supplier) and Smith, Reynolds and Dunn (buyer).\nThis sample agreement is linked to invoice INV:97675851.\nCommercial terms: net 30 days from receipt of a valid invoice; delivery is accepted after buyer confirmation.\nThe parties agree that the following invoiced items use the listed unit prices:\nLives of the Artists, Vol. 2 at $ 4.49 per unit.\nA Woman of Substance at $ 4.89 per unit.\nThe Heart of Rock & Soul by Dave Marsh at $ 4.49 per unit.\nThe Epic of Gilgamesh at $ 4.49 per unit.\nCCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences at $ 1.99 per unit.\nInvoice total recorded in the linked source: $ 154.74.\nWarranty: 12 months from acceptance. Disputes must be raised within 10 business days.\nAll terms above are synthetic demo data; consult the actual source invoice for its extracted facts.",
+    "email_summary": "The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 154.74. The linked agreement lists 5 invoice item price(s); the generated messages record the validation and delivery workflow.\n",
+    "email_text": "SYNTHETIC SAMPLE EMAIL THREAD — 20 FICTIONAL MESSAGES, GROUPED AS ONE DOCUMENT NODE.\nThread: CASE CASE-SYN-002; agreement AGR-SYN-002; purchase order PO-SYN-002; invoice INV:97675851.\nParticipants: Buyer contact (Smith, Reynolds and Dunn); Supplier contact (Baird PLC).\nTHREAD SUMMARY: The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 154.74. The linked agreement lists 5 invoice item price(s); the generated messages record the validation and delivery workflow.\nFULL THREAD MESSAGES:\nMessage 01 — Buyer contact (Smith, Reynolds and Dunn) — purchase order confirmation: We confirm PO-SYN-002 is the order reference for invoice INV:97675851. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851.\nMessage 02 — Supplier contact (Baird PLC) — agreement terms: Please confirm agreement AGR-SYN-002 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851.\nMessage 03 — Buyer contact (Smith, Reynolds and Dunn) — unit price review: We are checking the agreed unit prices for 5 listed invoice item(s) against INV:97675851. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851.\nMessage 04 — Supplier contact (Baird PLC) — invoice submission: Invoice INV:97675851 is attached to case CASE-SYN-002; please confirm receipt. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851.\nMessage 05 — Buyer contact (Smith, Reynolds and Dunn) — invoice receipt: We received invoice INV:97675851 and linked it to PO-SYN-002 and AGR-SYN-002. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851.\nMessage 06 — Supplier contact (Baird PLC) — delivery schedule: Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851.\nMessage 07 — Buyer contact (Smith, Reynolds and Dunn) — delivery update: The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851.\nMessage 08 — Supplier contact (Baird PLC) — shipment notice: The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851.\nMessage 09 — Buyer contact (Smith, Reynolds and Dunn) — goods received: The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851.\nMessage 10 — Supplier contact (Baird PLC) — quantity check: The buyer is reconciling quantities against the 5 line items on INV:97675851. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851.\nMessage 11 — Buyer contact (Smith, Reynolds and Dunn) — price check: The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851.\nMessage 12 — Supplier contact (Baird PLC) — tax clarification: The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851.\nMessage 13 — Buyer contact (Smith, Reynolds and Dunn) — payment terms: The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851.\nMessage 14 — Supplier contact (Baird PLC) — acceptance: The buyer will confirm acceptance after completing inspection of the delivered goods. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851.\nMessage 15 — Buyer contact (Smith, Reynolds and Dunn) — inspection result: The buyer reports no exception in this synthetic sample inspection. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851.\nMessage 16 — Supplier contact (Baird PLC) — warranty: The supplier confirms the sample agreement provides a 12-month warranty from acceptance. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851.\nMessage 17 — Buyer contact (Smith, Reynolds and Dunn) — dispute window: The buyer may raise invoice disputes within 10 business days under this synthetic agreement. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851.\nMessage 18 — Supplier contact (Baird PLC) — accounting reference: Please keep CASE-SYN-002, PO-SYN-002, and INV:97675851 together in the audit record. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851.\nMessage 19 — Buyer contact (Smith, Reynolds and Dunn) — payment status: Payment should be scheduled after the valid invoice and acceptance checks are complete. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851.\nMessage 20 — Supplier contact (Baird PLC) — case close: The parties agree to close CASE-SYN-002 after the invoice is reconciled and payment is scheduled. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851.",
+    "email_count": 20,
+    "messages": [
+      {
+        "message_number": 1,
+        "from": "Buyer contact (Smith, Reynolds and Dunn)",
+        "topic": "purchase order confirmation",
+        "body": "We confirm PO-SYN-002 is the order reference for invoice INV:97675851. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851."
+      },
+      {
+        "message_number": 2,
+        "from": "Supplier contact (Baird PLC)",
+        "topic": "agreement terms",
+        "body": "Please confirm agreement AGR-SYN-002 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851."
+      },
+      {
+        "message_number": 3,
+        "from": "Buyer contact (Smith, Reynolds and Dunn)",
+        "topic": "unit price review",
+        "body": "We are checking the agreed unit prices for 5 listed invoice item(s) against INV:97675851. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851."
+      },
+      {
+        "message_number": 4,
+        "from": "Supplier contact (Baird PLC)",
+        "topic": "invoice submission",
+        "body": "Invoice INV:97675851 is attached to case CASE-SYN-002; please confirm receipt. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851."
+      },
+      {
+        "message_number": 5,
+        "from": "Buyer contact (Smith, Reynolds and Dunn)",
+        "topic": "invoice receipt",
+        "body": "We received invoice INV:97675851 and linked it to PO-SYN-002 and AGR-SYN-002. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851."
+      },
+      {
+        "message_number": 6,
+        "from": "Supplier contact (Baird PLC)",
+        "topic": "delivery schedule",
+        "body": "Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851."
+      },
+      {
+        "message_number": 7,
+        "from": "Buyer contact (Smith, Reynolds and Dunn)",
+        "topic": "delivery update",
+        "body": "The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851."
+      },
+      {
+        "message_number": 8,
+        "from": "Supplier contact (Baird PLC)",
+        "topic": "shipment notice",
+        "body": "The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851."
+      },
+      {
+        "message_number": 9,
+        "from": "Buyer contact (Smith, Reynolds and Dunn)",
+        "topic": "goods received",
+        "body": "The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851."
+      },
+      {
+        "message_number": 10,
+        "from": "Supplier contact (Baird PLC)",
+        "topic": "quantity check",
+        "body": "The buyer is reconciling quantities against the 5 line items on INV:97675851. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851."
+      },
+      {
+        "message_number": 11,
+        "from": "Buyer contact (Smith, Reynolds and Dunn)",
+        "topic": "price check",
+        "body": "The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851."
+      },
+      {
+        "message_number": 12,
+        "from": "Supplier contact (Baird PLC)",
+        "topic": "tax clarification",
+        "body": "The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851."
+      },
+      {
+        "message_number": 13,
+        "from": "Buyer contact (Smith, Reynolds and Dunn)",
+        "topic": "payment terms",
+        "body": "The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851."
+      },
+      {
+        "message_number": 14,
+        "from": "Supplier contact (Baird PLC)",
+        "topic": "acceptance",
+        "body": "The buyer will confirm acceptance after completing inspection of the delivered goods. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851."
+      },
+      {
+        "message_number": 15,
+        "from": "Buyer contact (Smith, Reynolds and Dunn)",
+        "topic": "inspection result",
+        "body": "The buyer reports no exception in this synthetic sample inspection. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851."
+      },
+      {
+        "message_number": 16,
+        "from": "Supplier contact (Baird PLC)",
+        "topic": "warranty",
+        "body": "The supplier confirms the sample agreement provides a 12-month warranty from acceptance. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851."
+      },
+      {
+        "message_number": 17,
+        "from": "Buyer contact (Smith, Reynolds and Dunn)",
+        "topic": "dispute window",
+        "body": "The buyer may raise invoice disputes within 10 business days under this synthetic agreement. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851."
+      },
+      {
+        "message_number": 18,
+        "from": "Supplier contact (Baird PLC)",
+        "topic": "accounting reference",
+        "body": "Please keep CASE-SYN-002, PO-SYN-002, and INV:97675851 together in the audit record. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851."
+      },
+      {
+        "message_number": 19,
+        "from": "Buyer contact (Smith, Reynolds and Dunn)",
+        "topic": "payment status",
+        "body": "Payment should be scheduled after the valid invoice and acceptance checks are complete. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851."
+      },
+      {
+        "message_number": 20,
+        "from": "Supplier contact (Baird PLC)",
+        "topic": "case close",
+        "body": "The parties agree to close CASE-SYN-002 after the invoice is reconciled and payment is scheduled. References: CASE CASE-SYN-002; AGR-SYN-002; PO-SYN-002; INV:97675851."
+      }
+    ],
+    "currency": "$",
+    "seller": "Baird PLC",
+    "buyer": "Smith, Reynolds and Dunn"
+  },
+  {
+    "synthetic": true,
+    "case_id": "CASE-SYN-003",
+    "agreement_id": "AGR-SYN-003",
+    "purchase_order": "PO-SYN-003",
+    "invoice_id": "Document:f5d741fd-0201-46d6-83ed-87069941d998",
+    "invoice_number": "62788012",
+    "contract_filename": "Contract_AGR-SYN-003.txt",
+    "email_filename": "Email_Thread_CASE-SYN-003.txt",
+    "contract_text": "SYNTHETIC SAMPLE CONTRACT — GENERATED FOR DEMONSTRATION; NOT A REAL AGREEMENT.\nAgreement: AGR-SYN-003; case: CASE-SYN-003; purchase order: PO-SYN-003.\nParties: Barker-Fletcher (supplier) and Anderson, Webb and Perkins (buyer).\nThis sample agreement is linked to invoice INV:62788012.\nCommercial terms: net 30 days from receipt of a valid invoice; delivery is accepted after buyer confirmation.\nThe parties agree that the following invoiced items use the listed unit prices:\nVINTAGE ANTIQUE BRASS TABLE TOP WINE BOTTLE OPENER /WOOD HANDLE at $ 60.00 per unit.\nWall Mounted Upside Down Wine Bottle Rack Goblet Glass Holder Storage Organizer at $ 14.98 per unit.\nWine spoon at $ 5.00 per unit.\nInvoice total recorded in the linked source: $ 219.89.\nWarranty: 12 months from acceptance. Disputes must be raised within 10 business days.\nAll terms above are synthetic demo data; consult the actual source invoice for its extracted facts.",
+    "email_summary": "The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 219.89. The linked agreement lists 3 invoice item price(s); the generated messages record the validation and delivery workflow.\n",
+    "email_text": "SYNTHETIC SAMPLE EMAIL THREAD — 20 FICTIONAL MESSAGES, GROUPED AS ONE DOCUMENT NODE.\nThread: CASE CASE-SYN-003; agreement AGR-SYN-003; purchase order PO-SYN-003; invoice INV:62788012.\nParticipants: Buyer contact (Anderson, Webb and Perkins); Supplier contact (Barker-Fletcher).\nTHREAD SUMMARY: The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 219.89. The linked agreement lists 3 invoice item price(s); the generated messages record the validation and delivery workflow.\nFULL THREAD MESSAGES:\nMessage 01 — Buyer contact (Anderson, Webb and Perkins) — purchase order confirmation: We confirm PO-SYN-003 is the order reference for invoice INV:62788012. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012.\nMessage 02 — Supplier contact (Barker-Fletcher) — agreement terms: Please confirm agreement AGR-SYN-003 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012.\nMessage 03 — Buyer contact (Anderson, Webb and Perkins) — unit price review: We are checking the agreed unit prices for 3 listed invoice item(s) against INV:62788012. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012.\nMessage 04 — Supplier contact (Barker-Fletcher) — invoice submission: Invoice INV:62788012 is attached to case CASE-SYN-003; please confirm receipt. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012.\nMessage 05 — Buyer contact (Anderson, Webb and Perkins) — invoice receipt: We received invoice INV:62788012 and linked it to PO-SYN-003 and AGR-SYN-003. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012.\nMessage 06 — Supplier contact (Barker-Fletcher) — delivery schedule: Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012.\nMessage 07 — Buyer contact (Anderson, Webb and Perkins) — delivery update: The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012.\nMessage 08 — Supplier contact (Barker-Fletcher) — shipment notice: The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012.\nMessage 09 — Buyer contact (Anderson, Webb and Perkins) — goods received: The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012.\nMessage 10 — Supplier contact (Barker-Fletcher) — quantity check: The buyer is reconciling quantities against the 3 line items on INV:62788012. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012.\nMessage 11 — Buyer contact (Anderson, Webb and Perkins) — price check: The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012.\nMessage 12 — Supplier contact (Barker-Fletcher) — tax clarification: The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012.\nMessage 13 — Buyer contact (Anderson, Webb and Perkins) — payment terms: The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012.\nMessage 14 — Supplier contact (Barker-Fletcher) — acceptance: The buyer will confirm acceptance after completing inspection of the delivered goods. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012.\nMessage 15 — Buyer contact (Anderson, Webb and Perkins) — inspection result: The buyer reports no exception in this synthetic sample inspection. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012.\nMessage 16 — Supplier contact (Barker-Fletcher) — warranty: The supplier confirms the sample agreement provides a 12-month warranty from acceptance. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012.\nMessage 17 — Buyer contact (Anderson, Webb and Perkins) — dispute window: The buyer may raise invoice disputes within 10 business days under this synthetic agreement. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012.\nMessage 18 — Supplier contact (Barker-Fletcher) — accounting reference: Please keep CASE-SYN-003, PO-SYN-003, and INV:62788012 together in the audit record. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012.\nMessage 19 — Buyer contact (Anderson, Webb and Perkins) — payment status: Payment should be scheduled after the valid invoice and acceptance checks are complete. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012.\nMessage 20 — Supplier contact (Barker-Fletcher) — case close: The parties agree to close CASE-SYN-003 after the invoice is reconciled and payment is scheduled. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012.",
+    "email_count": 20,
+    "messages": [
+      {
+        "message_number": 1,
+        "from": "Buyer contact (Anderson, Webb and Perkins)",
+        "topic": "purchase order confirmation",
+        "body": "We confirm PO-SYN-003 is the order reference for invoice INV:62788012. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012."
+      },
+      {
+        "message_number": 2,
+        "from": "Supplier contact (Barker-Fletcher)",
+        "topic": "agreement terms",
+        "body": "Please confirm agreement AGR-SYN-003 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012."
+      },
+      {
+        "message_number": 3,
+        "from": "Buyer contact (Anderson, Webb and Perkins)",
+        "topic": "unit price review",
+        "body": "We are checking the agreed unit prices for 3 listed invoice item(s) against INV:62788012. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012."
+      },
+      {
+        "message_number": 4,
+        "from": "Supplier contact (Barker-Fletcher)",
+        "topic": "invoice submission",
+        "body": "Invoice INV:62788012 is attached to case CASE-SYN-003; please confirm receipt. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012."
+      },
+      {
+        "message_number": 5,
+        "from": "Buyer contact (Anderson, Webb and Perkins)",
+        "topic": "invoice receipt",
+        "body": "We received invoice INV:62788012 and linked it to PO-SYN-003 and AGR-SYN-003. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012."
+      },
+      {
+        "message_number": 6,
+        "from": "Supplier contact (Barker-Fletcher)",
+        "topic": "delivery schedule",
+        "body": "Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012."
+      },
+      {
+        "message_number": 7,
+        "from": "Buyer contact (Anderson, Webb and Perkins)",
+        "topic": "delivery update",
+        "body": "The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012."
+      },
+      {
+        "message_number": 8,
+        "from": "Supplier contact (Barker-Fletcher)",
+        "topic": "shipment notice",
+        "body": "The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012."
+      },
+      {
+        "message_number": 9,
+        "from": "Buyer contact (Anderson, Webb and Perkins)",
+        "topic": "goods received",
+        "body": "The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012."
+      },
+      {
+        "message_number": 10,
+        "from": "Supplier contact (Barker-Fletcher)",
+        "topic": "quantity check",
+        "body": "The buyer is reconciling quantities against the 3 line items on INV:62788012. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012."
+      },
+      {
+        "message_number": 11,
+        "from": "Buyer contact (Anderson, Webb and Perkins)",
+        "topic": "price check",
+        "body": "The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012."
+      },
+      {
+        "message_number": 12,
+        "from": "Supplier contact (Barker-Fletcher)",
+        "topic": "tax clarification",
+        "body": "The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012."
+      },
+      {
+        "message_number": 13,
+        "from": "Buyer contact (Anderson, Webb and Perkins)",
+        "topic": "payment terms",
+        "body": "The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012."
+      },
+      {
+        "message_number": 14,
+        "from": "Supplier contact (Barker-Fletcher)",
+        "topic": "acceptance",
+        "body": "The buyer will confirm acceptance after completing inspection of the delivered goods. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012."
+      },
+      {
+        "message_number": 15,
+        "from": "Buyer contact (Anderson, Webb and Perkins)",
+        "topic": "inspection result",
+        "body": "The buyer reports no exception in this synthetic sample inspection. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012."
+      },
+      {
+        "message_number": 16,
+        "from": "Supplier contact (Barker-Fletcher)",
+        "topic": "warranty",
+        "body": "The supplier confirms the sample agreement provides a 12-month warranty from acceptance. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012."
+      },
+      {
+        "message_number": 17,
+        "from": "Buyer contact (Anderson, Webb and Perkins)",
+        "topic": "dispute window",
+        "body": "The buyer may raise invoice disputes within 10 business days under this synthetic agreement. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012."
+      },
+      {
+        "message_number": 18,
+        "from": "Supplier contact (Barker-Fletcher)",
+        "topic": "accounting reference",
+        "body": "Please keep CASE-SYN-003, PO-SYN-003, and INV:62788012 together in the audit record. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012."
+      },
+      {
+        "message_number": 19,
+        "from": "Buyer contact (Anderson, Webb and Perkins)",
+        "topic": "payment status",
+        "body": "Payment should be scheduled after the valid invoice and acceptance checks are complete. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012."
+      },
+      {
+        "message_number": 20,
+        "from": "Supplier contact (Barker-Fletcher)",
+        "topic": "case close",
+        "body": "The parties agree to close CASE-SYN-003 after the invoice is reconciled and payment is scheduled. References: CASE CASE-SYN-003; AGR-SYN-003; PO-SYN-003; INV:62788012."
+      }
+    ],
+    "currency": "$",
+    "seller": "Barker-Fletcher",
+    "buyer": "Anderson, Webb and Perkins"
+  },
+  {
+    "synthetic": true,
+    "case_id": "CASE-SYN-004",
+    "agreement_id": "AGR-SYN-004",
+    "purchase_order": "PO-SYN-004",
+    "invoice_id": "Document:0656dddf-44d5-419c-90d9-e5ac934b7686",
+    "invoice_number": "35593328",
+    "contract_filename": "Contract_AGR-SYN-004.txt",
+    "email_filename": "Email_Thread_CASE-SYN-004.txt",
+    "contract_text": "SYNTHETIC SAMPLE CONTRACT — GENERATED FOR DEMONSTRATION; NOT A REAL AGREEMENT.\nAgreement: AGR-SYN-004; case: CASE-SYN-004; purchase order: PO-SYN-004.\nParties: Cruz-Carter (supplier) and Alexander-Arias (buyer).\nThis sample agreement is linked to invoice INV:35593328.\nCommercial terms: net 30 days from receipt of a valid invoice; delivery is accepted after buyer confirmation.\nThe parties agree that the following invoiced items use the listed unit prices:\nhp all in one desktop computer touch screen at $ 205.00 per unit.\nW5 Pro Mini Pocket PC Windows 10 Computer Stick Intel Z8350 Quad Core at $ 119.00 per unit.\nGaming PC Desktop Computer HDMI RGB Intel i7 RTX 2060, HDD+SSD, Windows 10, Wifi at $ 999.50 per unit.\nLenovo C20-00...all in one desktop computer ...with Wireless Mouse..... at $ 277.64 per unit.\nInvoice total recorded in the linked source: $ 3.00.\nWarranty: 12 months from acceptance. Disputes must be raised within 10 business days.\nAll terms above are synthetic demo data; consult the actual source invoice for its extracted facts.",
+    "email_summary": "The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 3.00. The linked agreement lists 4 invoice item price(s); the generated messages record the validation and delivery workflow.\n",
+    "email_text": "SYNTHETIC SAMPLE EMAIL THREAD — 20 FICTIONAL MESSAGES, GROUPED AS ONE DOCUMENT NODE.\nThread: CASE CASE-SYN-004; agreement AGR-SYN-004; purchase order PO-SYN-004; invoice INV:35593328.\nParticipants: Buyer contact (Alexander-Arias); Supplier contact (Cruz-Carter).\nTHREAD SUMMARY: The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 3.00. The linked agreement lists 4 invoice item price(s); the generated messages record the validation and delivery workflow.\nFULL THREAD MESSAGES:\nMessage 01 — Buyer contact (Alexander-Arias) — purchase order confirmation: We confirm PO-SYN-004 is the order reference for invoice INV:35593328. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.\nMessage 02 — Supplier contact (Cruz-Carter) — agreement terms: Please confirm agreement AGR-SYN-004 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.\nMessage 03 — Buyer contact (Alexander-Arias) — unit price review: We are checking the agreed unit prices for 4 listed invoice item(s) against INV:35593328. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.\nMessage 04 — Supplier contact (Cruz-Carter) — invoice submission: Invoice INV:35593328 is attached to case CASE-SYN-004; please confirm receipt. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.\nMessage 05 — Buyer contact (Alexander-Arias) — invoice receipt: We received invoice INV:35593328 and linked it to PO-SYN-004 and AGR-SYN-004. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.\nMessage 06 — Supplier contact (Cruz-Carter) — delivery schedule: Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.\nMessage 07 — Buyer contact (Alexander-Arias) — delivery update: The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.\nMessage 08 — Supplier contact (Cruz-Carter) — shipment notice: The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.\nMessage 09 — Buyer contact (Alexander-Arias) — goods received: The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.\nMessage 10 — Supplier contact (Cruz-Carter) — quantity check: The buyer is reconciling quantities against the 4 line items on INV:35593328. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.\nMessage 11 — Buyer contact (Alexander-Arias) — price check: The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.\nMessage 12 — Supplier contact (Cruz-Carter) — tax clarification: The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.\nMessage 13 — Buyer contact (Alexander-Arias) — payment terms: The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.\nMessage 14 — Supplier contact (Cruz-Carter) — acceptance: The buyer will confirm acceptance after completing inspection of the delivered goods. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.\nMessage 15 — Buyer contact (Alexander-Arias) — inspection result: The buyer reports no exception in this synthetic sample inspection. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.\nMessage 16 — Supplier contact (Cruz-Carter) — warranty: The supplier confirms the sample agreement provides a 12-month warranty from acceptance. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.\nMessage 17 — Buyer contact (Alexander-Arias) — dispute window: The buyer may raise invoice disputes within 10 business days under this synthetic agreement. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.\nMessage 18 — Supplier contact (Cruz-Carter) — accounting reference: Please keep CASE-SYN-004, PO-SYN-004, and INV:35593328 together in the audit record. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.\nMessage 19 — Buyer contact (Alexander-Arias) — payment status: Payment should be scheduled after the valid invoice and acceptance checks are complete. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.\nMessage 20 — Supplier contact (Cruz-Carter) — case close: The parties agree to close CASE-SYN-004 after the invoice is reconciled and payment is scheduled. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328.",
+    "email_count": 20,
+    "messages": [
+      {
+        "message_number": 1,
+        "from": "Buyer contact (Alexander-Arias)",
+        "topic": "purchase order confirmation",
+        "body": "We confirm PO-SYN-004 is the order reference for invoice INV:35593328. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328."
+      },
+      {
+        "message_number": 2,
+        "from": "Supplier contact (Cruz-Carter)",
+        "topic": "agreement terms",
+        "body": "Please confirm agreement AGR-SYN-004 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328."
+      },
+      {
+        "message_number": 3,
+        "from": "Buyer contact (Alexander-Arias)",
+        "topic": "unit price review",
+        "body": "We are checking the agreed unit prices for 4 listed invoice item(s) against INV:35593328. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328."
+      },
+      {
+        "message_number": 4,
+        "from": "Supplier contact (Cruz-Carter)",
+        "topic": "invoice submission",
+        "body": "Invoice INV:35593328 is attached to case CASE-SYN-004; please confirm receipt. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328."
+      },
+      {
+        "message_number": 5,
+        "from": "Buyer contact (Alexander-Arias)",
+        "topic": "invoice receipt",
+        "body": "We received invoice INV:35593328 and linked it to PO-SYN-004 and AGR-SYN-004. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328."
+      },
+      {
+        "message_number": 6,
+        "from": "Supplier contact (Cruz-Carter)",
+        "topic": "delivery schedule",
+        "body": "Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328."
+      },
+      {
+        "message_number": 7,
+        "from": "Buyer contact (Alexander-Arias)",
+        "topic": "delivery update",
+        "body": "The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328."
+      },
+      {
+        "message_number": 8,
+        "from": "Supplier contact (Cruz-Carter)",
+        "topic": "shipment notice",
+        "body": "The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328."
+      },
+      {
+        "message_number": 9,
+        "from": "Buyer contact (Alexander-Arias)",
+        "topic": "goods received",
+        "body": "The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328."
+      },
+      {
+        "message_number": 10,
+        "from": "Supplier contact (Cruz-Carter)",
+        "topic": "quantity check",
+        "body": "The buyer is reconciling quantities against the 4 line items on INV:35593328. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328."
+      },
+      {
+        "message_number": 11,
+        "from": "Buyer contact (Alexander-Arias)",
+        "topic": "price check",
+        "body": "The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328."
+      },
+      {
+        "message_number": 12,
+        "from": "Supplier contact (Cruz-Carter)",
+        "topic": "tax clarification",
+        "body": "The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328."
+      },
+      {
+        "message_number": 13,
+        "from": "Buyer contact (Alexander-Arias)",
+        "topic": "payment terms",
+        "body": "The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328."
+      },
+      {
+        "message_number": 14,
+        "from": "Supplier contact (Cruz-Carter)",
+        "topic": "acceptance",
+        "body": "The buyer will confirm acceptance after completing inspection of the delivered goods. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328."
+      },
+      {
+        "message_number": 15,
+        "from": "Buyer contact (Alexander-Arias)",
+        "topic": "inspection result",
+        "body": "The buyer reports no exception in this synthetic sample inspection. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328."
+      },
+      {
+        "message_number": 16,
+        "from": "Supplier contact (Cruz-Carter)",
+        "topic": "warranty",
+        "body": "The supplier confirms the sample agreement provides a 12-month warranty from acceptance. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328."
+      },
+      {
+        "message_number": 17,
+        "from": "Buyer contact (Alexander-Arias)",
+        "topic": "dispute window",
+        "body": "The buyer may raise invoice disputes within 10 business days under this synthetic agreement. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328."
+      },
+      {
+        "message_number": 18,
+        "from": "Supplier contact (Cruz-Carter)",
+        "topic": "accounting reference",
+        "body": "Please keep CASE-SYN-004, PO-SYN-004, and INV:35593328 together in the audit record. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328."
+      },
+      {
+        "message_number": 19,
+        "from": "Buyer contact (Alexander-Arias)",
+        "topic": "payment status",
+        "body": "Payment should be scheduled after the valid invoice and acceptance checks are complete. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328."
+      },
+      {
+        "message_number": 20,
+        "from": "Supplier contact (Cruz-Carter)",
+        "topic": "case close",
+        "body": "The parties agree to close CASE-SYN-004 after the invoice is reconciled and payment is scheduled. References: CASE CASE-SYN-004; AGR-SYN-004; PO-SYN-004; INV:35593328."
+      }
+    ],
+    "currency": "$",
+    "seller": "Cruz-Carter",
+    "buyer": "Alexander-Arias"
+  },
+  {
+    "synthetic": true,
+    "case_id": "CASE-SYN-005",
+    "agreement_id": "AGR-SYN-005",
+    "purchase_order": "PO-SYN-005",
+    "invoice_id": "Document:92c51753-4023-4401-ae24-1c5116576128",
+    "invoice_number": "30885203",
+    "contract_filename": "Contract_AGR-SYN-005.txt",
+    "email_filename": "Email_Thread_CASE-SYN-005.txt",
+    "contract_text": "SYNTHETIC SAMPLE CONTRACT — GENERATED FOR DEMONSTRATION; NOT A REAL AGREEMENT.\nAgreement: AGR-SYN-005; case: CASE-SYN-005; purchase order: PO-SYN-005.\nParties: Shepard PLC (supplier) and Mays and Sons (buyer).\nThis sample agreement is linked to invoice INV:30885203.\nCommercial terms: net 30 days from receipt of a valid invoice; delivery is accepted after buyer confirmation.\nThe parties agree that the following invoiced items use the listed unit prices:\nCORK POPS Black WINE OPENER and Foil Remover at $ 8.00 per unit.\nStemware Rack Display Kitchen Wine Glass Holder Bottle Carbon Steel Free Punch at $ 42.32 per unit.\nBicycle Wine Bottle Holder/Excellent Condition at $ 4.99 per unit.\nVintage Anjou Water Goblets/Wine Glass New Set by Leonard Silver MFG 4 Piece Set at $ 9.00 per unit.\nWine Things Unlimited - Tipsy Wine Elf - Pewter Wine Bottle Stopper/Cork at $ 8.99 per unit.\nInvoice total recorded in the linked source: $ 355.07.\nWarranty: 12 months from acceptance. Disputes must be raised within 10 business days.\nAll terms above are synthetic demo data; consult the actual source invoice for its extracted facts.",
+    "email_summary": "The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 355.07. The linked agreement lists 5 invoice item price(s); the generated messages record the validation and delivery workflow.\n",
+    "email_text": "SYNTHETIC SAMPLE EMAIL THREAD — 20 FICTIONAL MESSAGES, GROUPED AS ONE DOCUMENT NODE.\nThread: CASE CASE-SYN-005; agreement AGR-SYN-005; purchase order PO-SYN-005; invoice INV:30885203.\nParticipants: Buyer contact (Mays and Sons); Supplier contact (Shepard PLC).\nTHREAD SUMMARY: The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 355.07. The linked agreement lists 5 invoice item price(s); the generated messages record the validation and delivery workflow.\nFULL THREAD MESSAGES:\nMessage 01 — Buyer contact (Mays and Sons) — purchase order confirmation: We confirm PO-SYN-005 is the order reference for invoice INV:30885203. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203.\nMessage 02 — Supplier contact (Shepard PLC) — agreement terms: Please confirm agreement AGR-SYN-005 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203.\nMessage 03 — Buyer contact (Mays and Sons) — unit price review: We are checking the agreed unit prices for 5 listed invoice item(s) against INV:30885203. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203.\nMessage 04 — Supplier contact (Shepard PLC) — invoice submission: Invoice INV:30885203 is attached to case CASE-SYN-005; please confirm receipt. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203.\nMessage 05 — Buyer contact (Mays and Sons) — invoice receipt: We received invoice INV:30885203 and linked it to PO-SYN-005 and AGR-SYN-005. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203.\nMessage 06 — Supplier contact (Shepard PLC) — delivery schedule: Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203.\nMessage 07 — Buyer contact (Mays and Sons) — delivery update: The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203.\nMessage 08 — Supplier contact (Shepard PLC) — shipment notice: The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203.\nMessage 09 — Buyer contact (Mays and Sons) — goods received: The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203.\nMessage 10 — Supplier contact (Shepard PLC) — quantity check: The buyer is reconciling quantities against the 5 line items on INV:30885203. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203.\nMessage 11 — Buyer contact (Mays and Sons) — price check: The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203.\nMessage 12 — Supplier contact (Shepard PLC) — tax clarification: The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203.\nMessage 13 — Buyer contact (Mays and Sons) — payment terms: The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203.\nMessage 14 — Supplier contact (Shepard PLC) — acceptance: The buyer will confirm acceptance after completing inspection of the delivered goods. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203.\nMessage 15 — Buyer contact (Mays and Sons) — inspection result: The buyer reports no exception in this synthetic sample inspection. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203.\nMessage 16 — Supplier contact (Shepard PLC) — warranty: The supplier confirms the sample agreement provides a 12-month warranty from acceptance. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203.\nMessage 17 — Buyer contact (Mays and Sons) — dispute window: The buyer may raise invoice disputes within 10 business days under this synthetic agreement. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203.\nMessage 18 — Supplier contact (Shepard PLC) — accounting reference: Please keep CASE-SYN-005, PO-SYN-005, and INV:30885203 together in the audit record. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203.\nMessage 19 — Buyer contact (Mays and Sons) — payment status: Payment should be scheduled after the valid invoice and acceptance checks are complete. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203.\nMessage 20 — Supplier contact (Shepard PLC) — case close: The parties agree to close CASE-SYN-005 after the invoice is reconciled and payment is scheduled. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203.",
+    "email_count": 20,
+    "messages": [
+      {
+        "message_number": 1,
+        "from": "Buyer contact (Mays and Sons)",
+        "topic": "purchase order confirmation",
+        "body": "We confirm PO-SYN-005 is the order reference for invoice INV:30885203. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203."
+      },
+      {
+        "message_number": 2,
+        "from": "Supplier contact (Shepard PLC)",
+        "topic": "agreement terms",
+        "body": "Please confirm agreement AGR-SYN-005 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203."
+      },
+      {
+        "message_number": 3,
+        "from": "Buyer contact (Mays and Sons)",
+        "topic": "unit price review",
+        "body": "We are checking the agreed unit prices for 5 listed invoice item(s) against INV:30885203. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203."
+      },
+      {
+        "message_number": 4,
+        "from": "Supplier contact (Shepard PLC)",
+        "topic": "invoice submission",
+        "body": "Invoice INV:30885203 is attached to case CASE-SYN-005; please confirm receipt. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203."
+      },
+      {
+        "message_number": 5,
+        "from": "Buyer contact (Mays and Sons)",
+        "topic": "invoice receipt",
+        "body": "We received invoice INV:30885203 and linked it to PO-SYN-005 and AGR-SYN-005. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203."
+      },
+      {
+        "message_number": 6,
+        "from": "Supplier contact (Shepard PLC)",
+        "topic": "delivery schedule",
+        "body": "Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203."
+      },
+      {
+        "message_number": 7,
+        "from": "Buyer contact (Mays and Sons)",
+        "topic": "delivery update",
+        "body": "The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203."
+      },
+      {
+        "message_number": 8,
+        "from": "Supplier contact (Shepard PLC)",
+        "topic": "shipment notice",
+        "body": "The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203."
+      },
+      {
+        "message_number": 9,
+        "from": "Buyer contact (Mays and Sons)",
+        "topic": "goods received",
+        "body": "The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203."
+      },
+      {
+        "message_number": 10,
+        "from": "Supplier contact (Shepard PLC)",
+        "topic": "quantity check",
+        "body": "The buyer is reconciling quantities against the 5 line items on INV:30885203. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203."
+      },
+      {
+        "message_number": 11,
+        "from": "Buyer contact (Mays and Sons)",
+        "topic": "price check",
+        "body": "The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203."
+      },
+      {
+        "message_number": 12,
+        "from": "Supplier contact (Shepard PLC)",
+        "topic": "tax clarification",
+        "body": "The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203."
+      },
+      {
+        "message_number": 13,
+        "from": "Buyer contact (Mays and Sons)",
+        "topic": "payment terms",
+        "body": "The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203."
+      },
+      {
+        "message_number": 14,
+        "from": "Supplier contact (Shepard PLC)",
+        "topic": "acceptance",
+        "body": "The buyer will confirm acceptance after completing inspection of the delivered goods. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203."
+      },
+      {
+        "message_number": 15,
+        "from": "Buyer contact (Mays and Sons)",
+        "topic": "inspection result",
+        "body": "The buyer reports no exception in this synthetic sample inspection. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203."
+      },
+      {
+        "message_number": 16,
+        "from": "Supplier contact (Shepard PLC)",
+        "topic": "warranty",
+        "body": "The supplier confirms the sample agreement provides a 12-month warranty from acceptance. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203."
+      },
+      {
+        "message_number": 17,
+        "from": "Buyer contact (Mays and Sons)",
+        "topic": "dispute window",
+        "body": "The buyer may raise invoice disputes within 10 business days under this synthetic agreement. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203."
+      },
+      {
+        "message_number": 18,
+        "from": "Supplier contact (Shepard PLC)",
+        "topic": "accounting reference",
+        "body": "Please keep CASE-SYN-005, PO-SYN-005, and INV:30885203 together in the audit record. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203."
+      },
+      {
+        "message_number": 19,
+        "from": "Buyer contact (Mays and Sons)",
+        "topic": "payment status",
+        "body": "Payment should be scheduled after the valid invoice and acceptance checks are complete. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203."
+      },
+      {
+        "message_number": 20,
+        "from": "Supplier contact (Shepard PLC)",
+        "topic": "case close",
+        "body": "The parties agree to close CASE-SYN-005 after the invoice is reconciled and payment is scheduled. References: CASE CASE-SYN-005; AGR-SYN-005; PO-SYN-005; INV:30885203."
+      }
+    ],
+    "currency": "$",
+    "seller": "Shepard PLC",
+    "buyer": "Mays and Sons"
+  },
+  {
+    "synthetic": true,
+    "case_id": "CASE-SYN-006",
+    "agreement_id": "AGR-SYN-006",
+    "purchase_order": "PO-SYN-006",
+    "invoice_id": "Document:c27162b4-b187-4754-a7b2-65e1597615d7",
+    "invoice_number": "95537278",
+    "contract_filename": "Contract_AGR-SYN-006.txt",
+    "email_filename": "Email_Thread_CASE-SYN-006.txt",
+    "contract_text": "SYNTHETIC SAMPLE CONTRACT — GENERATED FOR DEMONSTRATION; NOT A REAL AGREEMENT.\nAgreement: AGR-SYN-006; case: CASE-SYN-006; purchase order: PO-SYN-006.\nParties: Hart, Riss and Williams 6637 Mack Junction Apt, 855 Ericport, AR 84395 (supplier) and Chavez-Wilcox 7844 Corlson Expressway South Edwinborough, PA 19234 (buyer).\nThis sample agreement is linked to invoice INV:95537278.\nCommercial terms: net 30 days from receipt of a valid invoice; delivery is accepted after buyer confirmation.\nThe parties agree that the following invoiced items use the listed unit prices:\nFlorida's List of Protected Plants Words and Pictures at USD 5.50 per unit.\nThe Art of Glen Loates at USD 6.08 per unit.\nInvoice total recorded in the linked source: USD 694.90.\nWarranty: 12 months from acceptance. Disputes must be raised within 10 business days.\nAll terms above are synthetic demo data; consult the actual source invoice for its extracted facts.",
+    "email_summary": "The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is USD 694.90. The linked agreement lists 2 invoice item price(s); the generated messages record the validation and delivery workflow.\n",
+    "email_text": "SYNTHETIC SAMPLE EMAIL THREAD — 16 FICTIONAL MESSAGES, GROUPED AS ONE DOCUMENT NODE.\nThread: CASE CASE-SYN-006; agreement AGR-SYN-006; purchase order PO-SYN-006; invoice INV:95537278.\nParticipants: Buyer contact (Chavez-Wilcox 7844 Corlson Expressway South Edwinborough, PA 19234); Supplier contact (Hart, Riss and Williams 6637 Mack Junction Apt, 855 Ericport, AR 84395).\nTHREAD SUMMARY: The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is USD 694.90. The linked agreement lists 2 invoice item price(s); the generated messages record the validation and delivery workflow.\nFULL THREAD MESSAGES:\nMessage 01 — Buyer contact (Chavez-Wilcox 7844 Corlson Expressway South Edwinborough, PA 19234) — purchase order confirmation: We confirm PO-SYN-006 is the order reference for invoice INV:95537278. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278.\nMessage 02 — Supplier contact (Hart, Riss and Williams 6637 Mack Junction Apt, 855 Ericport, AR 84395) — agreement terms: Please confirm agreement AGR-SYN-006 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278.\nMessage 03 — Buyer contact (Chavez-Wilcox 7844 Corlson Expressway South Edwinborough, PA 19234) — unit price review: We are checking the agreed unit prices for 2 listed invoice item(s) against INV:95537278. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278.\nMessage 04 — Supplier contact (Hart, Riss and Williams 6637 Mack Junction Apt, 855 Ericport, AR 84395) — invoice submission: Invoice INV:95537278 is attached to case CASE-SYN-006; please confirm receipt. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278.\nMessage 05 — Buyer contact (Chavez-Wilcox 7844 Corlson Expressway South Edwinborough, PA 19234) — invoice receipt: We received invoice INV:95537278 and linked it to PO-SYN-006 and AGR-SYN-006. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278.\nMessage 06 — Supplier contact (Hart, Riss and Williams 6637 Mack Junction Apt, 855 Ericport, AR 84395) — delivery schedule: Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278.\nMessage 07 — Buyer contact (Chavez-Wilcox 7844 Corlson Expressway South Edwinborough, PA 19234) — delivery update: The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278.\nMessage 08 — Supplier contact (Hart, Riss and Williams 6637 Mack Junction Apt, 855 Ericport, AR 84395) — shipment notice: The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278.\nMessage 09 — Buyer contact (Chavez-Wilcox 7844 Corlson Expressway South Edwinborough, PA 19234) — goods received: The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278.\nMessage 10 — Supplier contact (Hart, Riss and Williams 6637 Mack Junction Apt, 855 Ericport, AR 84395) — quantity check: The buyer is reconciling quantities against the 2 line items on INV:95537278. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278.\nMessage 11 — Buyer contact (Chavez-Wilcox 7844 Corlson Expressway South Edwinborough, PA 19234) — price check: The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278.\nMessage 12 — Supplier contact (Hart, Riss and Williams 6637 Mack Junction Apt, 855 Ericport, AR 84395) — tax clarification: The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278.\nMessage 13 — Buyer contact (Chavez-Wilcox 7844 Corlson Expressway South Edwinborough, PA 19234) — payment terms: The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278.\nMessage 14 — Supplier contact (Hart, Riss and Williams 6637 Mack Junction Apt, 855 Ericport, AR 84395) — acceptance: The buyer will confirm acceptance after completing inspection of the delivered goods. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278.\nMessage 15 — Buyer contact (Chavez-Wilcox 7844 Corlson Expressway South Edwinborough, PA 19234) — inspection result: The buyer reports no exception in this synthetic sample inspection. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278.\nMessage 16 — Supplier contact (Hart, Riss and Williams 6637 Mack Junction Apt, 855 Ericport, AR 84395) — warranty: The supplier confirms the sample agreement provides a 12-month warranty from acceptance. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278.",
+    "email_count": 16,
+    "messages": [
+      {
+        "message_number": 1,
+        "from": "Buyer contact (Chavez-Wilcox 7844 Corlson Expressway South Edwinborough, PA 19234)",
+        "topic": "purchase order confirmation",
+        "body": "We confirm PO-SYN-006 is the order reference for invoice INV:95537278. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278."
+      },
+      {
+        "message_number": 2,
+        "from": "Supplier contact (Hart, Riss and Williams 6637 Mack Junction Apt, 855 Ericport, AR 84395)",
+        "topic": "agreement terms",
+        "body": "Please confirm agreement AGR-SYN-006 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278."
+      },
+      {
+        "message_number": 3,
+        "from": "Buyer contact (Chavez-Wilcox 7844 Corlson Expressway South Edwinborough, PA 19234)",
+        "topic": "unit price review",
+        "body": "We are checking the agreed unit prices for 2 listed invoice item(s) against INV:95537278. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278."
+      },
+      {
+        "message_number": 4,
+        "from": "Supplier contact (Hart, Riss and Williams 6637 Mack Junction Apt, 855 Ericport, AR 84395)",
+        "topic": "invoice submission",
+        "body": "Invoice INV:95537278 is attached to case CASE-SYN-006; please confirm receipt. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278."
+      },
+      {
+        "message_number": 5,
+        "from": "Buyer contact (Chavez-Wilcox 7844 Corlson Expressway South Edwinborough, PA 19234)",
+        "topic": "invoice receipt",
+        "body": "We received invoice INV:95537278 and linked it to PO-SYN-006 and AGR-SYN-006. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278."
+      },
+      {
+        "message_number": 6,
+        "from": "Supplier contact (Hart, Riss and Williams 6637 Mack Junction Apt, 855 Ericport, AR 84395)",
+        "topic": "delivery schedule",
+        "body": "Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278."
+      },
+      {
+        "message_number": 7,
+        "from": "Buyer contact (Chavez-Wilcox 7844 Corlson Expressway South Edwinborough, PA 19234)",
+        "topic": "delivery update",
+        "body": "The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278."
+      },
+      {
+        "message_number": 8,
+        "from": "Supplier contact (Hart, Riss and Williams 6637 Mack Junction Apt, 855 Ericport, AR 84395)",
+        "topic": "shipment notice",
+        "body": "The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278."
+      },
+      {
+        "message_number": 9,
+        "from": "Buyer contact (Chavez-Wilcox 7844 Corlson Expressway South Edwinborough, PA 19234)",
+        "topic": "goods received",
+        "body": "The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278."
+      },
+      {
+        "message_number": 10,
+        "from": "Supplier contact (Hart, Riss and Williams 6637 Mack Junction Apt, 855 Ericport, AR 84395)",
+        "topic": "quantity check",
+        "body": "The buyer is reconciling quantities against the 2 line items on INV:95537278. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278."
+      },
+      {
+        "message_number": 11,
+        "from": "Buyer contact (Chavez-Wilcox 7844 Corlson Expressway South Edwinborough, PA 19234)",
+        "topic": "price check",
+        "body": "The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278."
+      },
+      {
+        "message_number": 12,
+        "from": "Supplier contact (Hart, Riss and Williams 6637 Mack Junction Apt, 855 Ericport, AR 84395)",
+        "topic": "tax clarification",
+        "body": "The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278."
+      },
+      {
+        "message_number": 13,
+        "from": "Buyer contact (Chavez-Wilcox 7844 Corlson Expressway South Edwinborough, PA 19234)",
+        "topic": "payment terms",
+        "body": "The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278."
+      },
+      {
+        "message_number": 14,
+        "from": "Supplier contact (Hart, Riss and Williams 6637 Mack Junction Apt, 855 Ericport, AR 84395)",
+        "topic": "acceptance",
+        "body": "The buyer will confirm acceptance after completing inspection of the delivered goods. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278."
+      },
+      {
+        "message_number": 15,
+        "from": "Buyer contact (Chavez-Wilcox 7844 Corlson Expressway South Edwinborough, PA 19234)",
+        "topic": "inspection result",
+        "body": "The buyer reports no exception in this synthetic sample inspection. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278."
+      },
+      {
+        "message_number": 16,
+        "from": "Supplier contact (Hart, Riss and Williams 6637 Mack Junction Apt, 855 Ericport, AR 84395)",
+        "topic": "warranty",
+        "body": "The supplier confirms the sample agreement provides a 12-month warranty from acceptance. References: CASE CASE-SYN-006; AGR-SYN-006; PO-SYN-006; INV:95537278."
+      }
+    ],
+    "currency": "USD",
+    "seller": "Hart, Riss and Williams 6637 Mack Junction Apt, 855 Ericport, AR 84395",
+    "buyer": "Chavez-Wilcox 7844 Corlson Expressway South Edwinborough, PA 19234"
+  },
+  {
+    "synthetic": true,
+    "case_id": "CASE-SYN-007",
+    "agreement_id": "AGR-SYN-007",
+    "purchase_order": "PO-SYN-007",
+    "invoice_id": "Document:92dc6431-9a83-4ad8-937a-8832c23b7a9f",
+    "invoice_number": "97159829",
+    "contract_filename": "Contract_AGR-SYN-007.txt",
+    "email_filename": "Email_Thread_CASE-SYN-007.txt",
+    "contract_text": "SYNTHETIC SAMPLE CONTRACT — GENERATED FOR DEMONSTRATION; NOT A REAL AGREEMENT.\nAgreement: AGR-SYN-007; case: CASE-SYN-007; purchase order: PO-SYN-007.\nParties: Bradley-Andrade (supplier) and Castro PLC (buyer).\nThis sample agreement is linked to invoice INV:97159829.\nCommercial terms: net 30 days from receipt of a valid invoice; delivery is accepted after buyer confirmation.\nThe parties agree that the following invoiced items use the listed unit prices:\n12\" Marble Lapis Inlay Chess Table Top With 2\" Pieces & 15\" Wooden Stand W537 at $ 444.60 per unit.\nInvoice total recorded in the linked source: $ 978.12.\nWarranty: 12 months from acceptance. Disputes must be raised within 10 business days.\nAll terms above are synthetic demo data; consult the actual source invoice for its extracted facts.",
+    "email_summary": "The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 978.12. The linked agreement lists 1 invoice item price(s); the generated messages record the validation and delivery workflow.\n",
+    "email_text": "SYNTHETIC SAMPLE EMAIL THREAD — 23 FICTIONAL MESSAGES, GROUPED AS ONE DOCUMENT NODE.\nThread: CASE CASE-SYN-007; agreement AGR-SYN-007; purchase order PO-SYN-007; invoice INV:97159829.\nParticipants: Buyer contact (Castro PLC); Supplier contact (Bradley-Andrade).\nTHREAD SUMMARY: The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 978.12. The linked agreement lists 1 invoice item price(s); the generated messages record the validation and delivery workflow.\nFULL THREAD MESSAGES:\nMessage 01 — Buyer contact (Castro PLC) — purchase order confirmation: We confirm PO-SYN-007 is the order reference for invoice INV:97159829. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.\nMessage 02 — Supplier contact (Bradley-Andrade) — agreement terms: Please confirm agreement AGR-SYN-007 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.\nMessage 03 — Buyer contact (Castro PLC) — unit price review: We are checking the agreed unit prices for 1 listed invoice item(s) against INV:97159829. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.\nMessage 04 — Supplier contact (Bradley-Andrade) — invoice submission: Invoice INV:97159829 is attached to case CASE-SYN-007; please confirm receipt. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.\nMessage 05 — Buyer contact (Castro PLC) — invoice receipt: We received invoice INV:97159829 and linked it to PO-SYN-007 and AGR-SYN-007. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.\nMessage 06 — Supplier contact (Bradley-Andrade) — delivery schedule: Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.\nMessage 07 — Buyer contact (Castro PLC) — delivery update: The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.\nMessage 08 — Supplier contact (Bradley-Andrade) — shipment notice: The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.\nMessage 09 — Buyer contact (Castro PLC) — goods received: The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.\nMessage 10 — Supplier contact (Bradley-Andrade) — quantity check: The buyer is reconciling quantities against the 1 line items on INV:97159829. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.\nMessage 11 — Buyer contact (Castro PLC) — price check: The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.\nMessage 12 — Supplier contact (Bradley-Andrade) — tax clarification: The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.\nMessage 13 — Buyer contact (Castro PLC) — payment terms: The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.\nMessage 14 — Supplier contact (Bradley-Andrade) — acceptance: The buyer will confirm acceptance after completing inspection of the delivered goods. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.\nMessage 15 — Buyer contact (Castro PLC) — inspection result: The buyer reports no exception in this synthetic sample inspection. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.\nMessage 16 — Supplier contact (Bradley-Andrade) — warranty: The supplier confirms the sample agreement provides a 12-month warranty from acceptance. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.\nMessage 17 — Buyer contact (Castro PLC) — dispute window: The buyer may raise invoice disputes within 10 business days under this synthetic agreement. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.\nMessage 18 — Supplier contact (Bradley-Andrade) — accounting reference: Please keep CASE-SYN-007, PO-SYN-007, and INV:97159829 together in the audit record. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.\nMessage 19 — Buyer contact (Castro PLC) — payment status: Payment should be scheduled after the valid invoice and acceptance checks are complete. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.\nMessage 20 — Supplier contact (Bradley-Andrade) — case close: The parties agree to close CASE-SYN-007 after the invoice is reconciled and payment is scheduled. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.\nMessage 21 — Buyer contact (Castro PLC) — document retention: Both parties will retain the invoice and agreement references for case CASE-SYN-007. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.\nMessage 22 — Supplier contact (Bradley-Andrade) — service follow-up: The supplier will respond to any service issue during the sample warranty period. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.\nMessage 23 — Buyer contact (Castro PLC) — accounting confirmation: The buyer confirms invoice INV:97159829 is queued for review under PO-SYN-007. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829.",
+    "email_count": 23,
+    "messages": [
+      {
+        "message_number": 1,
+        "from": "Buyer contact (Castro PLC)",
+        "topic": "purchase order confirmation",
+        "body": "We confirm PO-SYN-007 is the order reference for invoice INV:97159829. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829."
+      },
+      {
+        "message_number": 2,
+        "from": "Supplier contact (Bradley-Andrade)",
+        "topic": "agreement terms",
+        "body": "Please confirm agreement AGR-SYN-007 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829."
+      },
+      {
+        "message_number": 3,
+        "from": "Buyer contact (Castro PLC)",
+        "topic": "unit price review",
+        "body": "We are checking the agreed unit prices for 1 listed invoice item(s) against INV:97159829. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829."
+      },
+      {
+        "message_number": 4,
+        "from": "Supplier contact (Bradley-Andrade)",
+        "topic": "invoice submission",
+        "body": "Invoice INV:97159829 is attached to case CASE-SYN-007; please confirm receipt. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829."
+      },
+      {
+        "message_number": 5,
+        "from": "Buyer contact (Castro PLC)",
+        "topic": "invoice receipt",
+        "body": "We received invoice INV:97159829 and linked it to PO-SYN-007 and AGR-SYN-007. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829."
+      },
+      {
+        "message_number": 6,
+        "from": "Supplier contact (Bradley-Andrade)",
+        "topic": "delivery schedule",
+        "body": "Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829."
+      },
+      {
+        "message_number": 7,
+        "from": "Buyer contact (Castro PLC)",
+        "topic": "delivery update",
+        "body": "The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829."
+      },
+      {
+        "message_number": 8,
+        "from": "Supplier contact (Bradley-Andrade)",
+        "topic": "shipment notice",
+        "body": "The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829."
+      },
+      {
+        "message_number": 9,
+        "from": "Buyer contact (Castro PLC)",
+        "topic": "goods received",
+        "body": "The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829."
+      },
+      {
+        "message_number": 10,
+        "from": "Supplier contact (Bradley-Andrade)",
+        "topic": "quantity check",
+        "body": "The buyer is reconciling quantities against the 1 line items on INV:97159829. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829."
+      },
+      {
+        "message_number": 11,
+        "from": "Buyer contact (Castro PLC)",
+        "topic": "price check",
+        "body": "The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829."
+      },
+      {
+        "message_number": 12,
+        "from": "Supplier contact (Bradley-Andrade)",
+        "topic": "tax clarification",
+        "body": "The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829."
+      },
+      {
+        "message_number": 13,
+        "from": "Buyer contact (Castro PLC)",
+        "topic": "payment terms",
+        "body": "The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829."
+      },
+      {
+        "message_number": 14,
+        "from": "Supplier contact (Bradley-Andrade)",
+        "topic": "acceptance",
+        "body": "The buyer will confirm acceptance after completing inspection of the delivered goods. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829."
+      },
+      {
+        "message_number": 15,
+        "from": "Buyer contact (Castro PLC)",
+        "topic": "inspection result",
+        "body": "The buyer reports no exception in this synthetic sample inspection. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829."
+      },
+      {
+        "message_number": 16,
+        "from": "Supplier contact (Bradley-Andrade)",
+        "topic": "warranty",
+        "body": "The supplier confirms the sample agreement provides a 12-month warranty from acceptance. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829."
+      },
+      {
+        "message_number": 17,
+        "from": "Buyer contact (Castro PLC)",
+        "topic": "dispute window",
+        "body": "The buyer may raise invoice disputes within 10 business days under this synthetic agreement. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829."
+      },
+      {
+        "message_number": 18,
+        "from": "Supplier contact (Bradley-Andrade)",
+        "topic": "accounting reference",
+        "body": "Please keep CASE-SYN-007, PO-SYN-007, and INV:97159829 together in the audit record. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829."
+      },
+      {
+        "message_number": 19,
+        "from": "Buyer contact (Castro PLC)",
+        "topic": "payment status",
+        "body": "Payment should be scheduled after the valid invoice and acceptance checks are complete. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829."
+      },
+      {
+        "message_number": 20,
+        "from": "Supplier contact (Bradley-Andrade)",
+        "topic": "case close",
+        "body": "The parties agree to close CASE-SYN-007 after the invoice is reconciled and payment is scheduled. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829."
+      },
+      {
+        "message_number": 21,
+        "from": "Buyer contact (Castro PLC)",
+        "topic": "document retention",
+        "body": "Both parties will retain the invoice and agreement references for case CASE-SYN-007. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829."
+      },
+      {
+        "message_number": 22,
+        "from": "Supplier contact (Bradley-Andrade)",
+        "topic": "service follow-up",
+        "body": "The supplier will respond to any service issue during the sample warranty period. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829."
+      },
+      {
+        "message_number": 23,
+        "from": "Buyer contact (Castro PLC)",
+        "topic": "accounting confirmation",
+        "body": "The buyer confirms invoice INV:97159829 is queued for review under PO-SYN-007. References: CASE CASE-SYN-007; AGR-SYN-007; PO-SYN-007; INV:97159829."
+      }
+    ],
+    "currency": "$",
+    "seller": "Bradley-Andrade",
+    "buyer": "Castro PLC"
+  },
+  {
+    "synthetic": true,
+    "case_id": "CASE-SYN-008",
+    "agreement_id": "AGR-SYN-008",
+    "purchase_order": "PO-SYN-008",
+    "invoice_id": "Document:92a4d183-007a-48b3-8f95-73af8b136c4a",
+    "invoice_number": "13194726",
+    "contract_filename": "Contract_AGR-SYN-008.txt",
+    "email_filename": "Email_Thread_CASE-SYN-008.txt",
+    "contract_text": "SYNTHETIC SAMPLE CONTRACT — GENERATED FOR DEMONSTRATION; NOT A REAL AGREEMENT.\nAgreement: AGR-SYN-008; case: CASE-SYN-008; purchase order: PO-SYN-008.\nParties: Hopkins and Sons (supplier) and Sims PLC (buyer).\nThis sample agreement is linked to invoice INV:13194726.\nCommercial terms: net 30 days from receipt of a valid invoice; delivery is accepted after buyer confirmation.\nThe parties agree that the following invoiced items use the listed unit prices:\nBeach Lunch Lounge Striped Shirt Dress Large Navy Blue White Long Sleeve Causal at $ 16.99 per unit.\nJams World Hawaiian [] Dress Rayon sz.L at $ 65.00 per unit.\nLuLaRoe Nicole Dress Size Large 26 at $ 1.99 per unit.\nJohnny Was Medium Linen Wrap Dress Dessert Rose Embroiderd Bohemian at $ 89.99 per unit.\nEileen Fisher Women's Long Sleeve Fleece Lined Front Pockets Dress XS Gray at $ 15.99 per unit.\nInvoice total recorded in the linked source: $ 640.12.\nWarranty: 12 months from acceptance. Disputes must be raised within 10 business days.\nAll terms above are synthetic demo data; consult the actual source invoice for its extracted facts.",
+    "email_summary": "The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 640.12. The linked agreement lists 5 invoice item price(s); the generated messages record the validation and delivery workflow.\n",
+    "email_text": "SYNTHETIC SAMPLE EMAIL THREAD — 13 FICTIONAL MESSAGES, GROUPED AS ONE DOCUMENT NODE.\nThread: CASE CASE-SYN-008; agreement AGR-SYN-008; purchase order PO-SYN-008; invoice INV:13194726.\nParticipants: Buyer contact (Sims PLC); Supplier contact (Hopkins and Sons).\nTHREAD SUMMARY: The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 640.12. The linked agreement lists 5 invoice item price(s); the generated messages record the validation and delivery workflow.\nFULL THREAD MESSAGES:\nMessage 01 — Buyer contact (Sims PLC) — purchase order confirmation: We confirm PO-SYN-008 is the order reference for invoice INV:13194726. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726.\nMessage 02 — Supplier contact (Hopkins and Sons) — agreement terms: Please confirm agreement AGR-SYN-008 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726.\nMessage 03 — Buyer contact (Sims PLC) — unit price review: We are checking the agreed unit prices for 5 listed invoice item(s) against INV:13194726. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726.\nMessage 04 — Supplier contact (Hopkins and Sons) — invoice submission: Invoice INV:13194726 is attached to case CASE-SYN-008; please confirm receipt. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726.\nMessage 05 — Buyer contact (Sims PLC) — invoice receipt: We received invoice INV:13194726 and linked it to PO-SYN-008 and AGR-SYN-008. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726.\nMessage 06 — Supplier contact (Hopkins and Sons) — delivery schedule: Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726.\nMessage 07 — Buyer contact (Sims PLC) — delivery update: The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726.\nMessage 08 — Supplier contact (Hopkins and Sons) — shipment notice: The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726.\nMessage 09 — Buyer contact (Sims PLC) — goods received: The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726.\nMessage 10 — Supplier contact (Hopkins and Sons) — quantity check: The buyer is reconciling quantities against the 5 line items on INV:13194726. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726.\nMessage 11 — Buyer contact (Sims PLC) — price check: The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726.\nMessage 12 — Supplier contact (Hopkins and Sons) — tax clarification: The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726.\nMessage 13 — Buyer contact (Sims PLC) — payment terms: The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726.",
+    "email_count": 13,
+    "messages": [
+      {
+        "message_number": 1,
+        "from": "Buyer contact (Sims PLC)",
+        "topic": "purchase order confirmation",
+        "body": "We confirm PO-SYN-008 is the order reference for invoice INV:13194726. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726."
+      },
+      {
+        "message_number": 2,
+        "from": "Supplier contact (Hopkins and Sons)",
+        "topic": "agreement terms",
+        "body": "Please confirm agreement AGR-SYN-008 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726."
+      },
+      {
+        "message_number": 3,
+        "from": "Buyer contact (Sims PLC)",
+        "topic": "unit price review",
+        "body": "We are checking the agreed unit prices for 5 listed invoice item(s) against INV:13194726. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726."
+      },
+      {
+        "message_number": 4,
+        "from": "Supplier contact (Hopkins and Sons)",
+        "topic": "invoice submission",
+        "body": "Invoice INV:13194726 is attached to case CASE-SYN-008; please confirm receipt. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726."
+      },
+      {
+        "message_number": 5,
+        "from": "Buyer contact (Sims PLC)",
+        "topic": "invoice receipt",
+        "body": "We received invoice INV:13194726 and linked it to PO-SYN-008 and AGR-SYN-008. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726."
+      },
+      {
+        "message_number": 6,
+        "from": "Supplier contact (Hopkins and Sons)",
+        "topic": "delivery schedule",
+        "body": "Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726."
+      },
+      {
+        "message_number": 7,
+        "from": "Buyer contact (Sims PLC)",
+        "topic": "delivery update",
+        "body": "The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726."
+      },
+      {
+        "message_number": 8,
+        "from": "Supplier contact (Hopkins and Sons)",
+        "topic": "shipment notice",
+        "body": "The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726."
+      },
+      {
+        "message_number": 9,
+        "from": "Buyer contact (Sims PLC)",
+        "topic": "goods received",
+        "body": "The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726."
+      },
+      {
+        "message_number": 10,
+        "from": "Supplier contact (Hopkins and Sons)",
+        "topic": "quantity check",
+        "body": "The buyer is reconciling quantities against the 5 line items on INV:13194726. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726."
+      },
+      {
+        "message_number": 11,
+        "from": "Buyer contact (Sims PLC)",
+        "topic": "price check",
+        "body": "The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726."
+      },
+      {
+        "message_number": 12,
+        "from": "Supplier contact (Hopkins and Sons)",
+        "topic": "tax clarification",
+        "body": "The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726."
+      },
+      {
+        "message_number": 13,
+        "from": "Buyer contact (Sims PLC)",
+        "topic": "payment terms",
+        "body": "The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-008; AGR-SYN-008; PO-SYN-008; INV:13194726."
+      }
+    ],
+    "currency": "$",
+    "seller": "Hopkins and Sons",
+    "buyer": "Sims PLC"
+  },
+  {
+    "synthetic": true,
+    "case_id": "CASE-SYN-009",
+    "agreement_id": "AGR-SYN-009",
+    "purchase_order": "PO-SYN-009",
+    "invoice_id": "Document:0068cc74-7549-4a01-a989-fc74bc0cd14b",
+    "invoice_number": "62517865",
+    "contract_filename": "Contract_AGR-SYN-009.txt",
+    "email_filename": "Email_Thread_CASE-SYN-009.txt",
+    "contract_text": "SYNTHETIC SAMPLE CONTRACT — GENERATED FOR DEMONSTRATION; NOT A REAL AGREEMENT.\nAgreement: AGR-SYN-009; case: CASE-SYN-009; purchase order: PO-SYN-009.\nParties: Trujillo-Hunt (supplier) and Lee and Sons (buyer).\nThis sample agreement is linked to invoice INV:62517865.\nCommercial terms: net 30 days from receipt of a valid invoice; delivery is accepted after buyer confirmation.\nThe parties agree that the following invoiced items use the listed unit prices:\nCare & Repair of Furniture at $ 4.25 per unit.\nInvoice total recorded in the linked source: $ 9.35.\nWarranty: 12 months from acceptance. Disputes must be raised within 10 business days.\nAll terms above are synthetic demo data; consult the actual source invoice for its extracted facts.",
+    "email_summary": "The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 9.35. The linked agreement lists 1 invoice item price(s); the generated messages record the validation and delivery workflow.\n",
+    "email_text": "SYNTHETIC SAMPLE EMAIL THREAD — 20 FICTIONAL MESSAGES, GROUPED AS ONE DOCUMENT NODE.\nThread: CASE CASE-SYN-009; agreement AGR-SYN-009; purchase order PO-SYN-009; invoice INV:62517865.\nParticipants: Buyer contact (Lee and Sons); Supplier contact (Trujillo-Hunt).\nTHREAD SUMMARY: The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 9.35. The linked agreement lists 1 invoice item price(s); the generated messages record the validation and delivery workflow.\nFULL THREAD MESSAGES:\nMessage 01 — Buyer contact (Lee and Sons) — purchase order confirmation: We confirm PO-SYN-009 is the order reference for invoice INV:62517865. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.\nMessage 02 — Supplier contact (Trujillo-Hunt) — agreement terms: Please confirm agreement AGR-SYN-009 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.\nMessage 03 — Buyer contact (Lee and Sons) — unit price review: We are checking the agreed unit prices for 1 listed invoice item(s) against INV:62517865. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.\nMessage 04 — Supplier contact (Trujillo-Hunt) — invoice submission: Invoice INV:62517865 is attached to case CASE-SYN-009; please confirm receipt. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.\nMessage 05 — Buyer contact (Lee and Sons) — invoice receipt: We received invoice INV:62517865 and linked it to PO-SYN-009 and AGR-SYN-009. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.\nMessage 06 — Supplier contact (Trujillo-Hunt) — delivery schedule: Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.\nMessage 07 — Buyer contact (Lee and Sons) — delivery update: The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.\nMessage 08 — Supplier contact (Trujillo-Hunt) — shipment notice: The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.\nMessage 09 — Buyer contact (Lee and Sons) — goods received: The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.\nMessage 10 — Supplier contact (Trujillo-Hunt) — quantity check: The buyer is reconciling quantities against the 1 line items on INV:62517865. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.\nMessage 11 — Buyer contact (Lee and Sons) — price check: The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.\nMessage 12 — Supplier contact (Trujillo-Hunt) — tax clarification: The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.\nMessage 13 — Buyer contact (Lee and Sons) — payment terms: The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.\nMessage 14 — Supplier contact (Trujillo-Hunt) — acceptance: The buyer will confirm acceptance after completing inspection of the delivered goods. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.\nMessage 15 — Buyer contact (Lee and Sons) — inspection result: The buyer reports no exception in this synthetic sample inspection. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.\nMessage 16 — Supplier contact (Trujillo-Hunt) — warranty: The supplier confirms the sample agreement provides a 12-month warranty from acceptance. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.\nMessage 17 — Buyer contact (Lee and Sons) — dispute window: The buyer may raise invoice disputes within 10 business days under this synthetic agreement. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.\nMessage 18 — Supplier contact (Trujillo-Hunt) — accounting reference: Please keep CASE-SYN-009, PO-SYN-009, and INV:62517865 together in the audit record. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.\nMessage 19 — Buyer contact (Lee and Sons) — payment status: Payment should be scheduled after the valid invoice and acceptance checks are complete. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.\nMessage 20 — Supplier contact (Trujillo-Hunt) — case close: The parties agree to close CASE-SYN-009 after the invoice is reconciled and payment is scheduled. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865.",
+    "email_count": 20,
+    "messages": [
+      {
+        "message_number": 1,
+        "from": "Buyer contact (Lee and Sons)",
+        "topic": "purchase order confirmation",
+        "body": "We confirm PO-SYN-009 is the order reference for invoice INV:62517865. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865."
+      },
+      {
+        "message_number": 2,
+        "from": "Supplier contact (Trujillo-Hunt)",
+        "topic": "agreement terms",
+        "body": "Please confirm agreement AGR-SYN-009 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865."
+      },
+      {
+        "message_number": 3,
+        "from": "Buyer contact (Lee and Sons)",
+        "topic": "unit price review",
+        "body": "We are checking the agreed unit prices for 1 listed invoice item(s) against INV:62517865. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865."
+      },
+      {
+        "message_number": 4,
+        "from": "Supplier contact (Trujillo-Hunt)",
+        "topic": "invoice submission",
+        "body": "Invoice INV:62517865 is attached to case CASE-SYN-009; please confirm receipt. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865."
+      },
+      {
+        "message_number": 5,
+        "from": "Buyer contact (Lee and Sons)",
+        "topic": "invoice receipt",
+        "body": "We received invoice INV:62517865 and linked it to PO-SYN-009 and AGR-SYN-009. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865."
+      },
+      {
+        "message_number": 6,
+        "from": "Supplier contact (Trujillo-Hunt)",
+        "topic": "delivery schedule",
+        "body": "Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865."
+      },
+      {
+        "message_number": 7,
+        "from": "Buyer contact (Lee and Sons)",
+        "topic": "delivery update",
+        "body": "The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865."
+      },
+      {
+        "message_number": 8,
+        "from": "Supplier contact (Trujillo-Hunt)",
+        "topic": "shipment notice",
+        "body": "The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865."
+      },
+      {
+        "message_number": 9,
+        "from": "Buyer contact (Lee and Sons)",
+        "topic": "goods received",
+        "body": "The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865."
+      },
+      {
+        "message_number": 10,
+        "from": "Supplier contact (Trujillo-Hunt)",
+        "topic": "quantity check",
+        "body": "The buyer is reconciling quantities against the 1 line items on INV:62517865. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865."
+      },
+      {
+        "message_number": 11,
+        "from": "Buyer contact (Lee and Sons)",
+        "topic": "price check",
+        "body": "The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865."
+      },
+      {
+        "message_number": 12,
+        "from": "Supplier contact (Trujillo-Hunt)",
+        "topic": "tax clarification",
+        "body": "The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865."
+      },
+      {
+        "message_number": 13,
+        "from": "Buyer contact (Lee and Sons)",
+        "topic": "payment terms",
+        "body": "The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865."
+      },
+      {
+        "message_number": 14,
+        "from": "Supplier contact (Trujillo-Hunt)",
+        "topic": "acceptance",
+        "body": "The buyer will confirm acceptance after completing inspection of the delivered goods. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865."
+      },
+      {
+        "message_number": 15,
+        "from": "Buyer contact (Lee and Sons)",
+        "topic": "inspection result",
+        "body": "The buyer reports no exception in this synthetic sample inspection. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865."
+      },
+      {
+        "message_number": 16,
+        "from": "Supplier contact (Trujillo-Hunt)",
+        "topic": "warranty",
+        "body": "The supplier confirms the sample agreement provides a 12-month warranty from acceptance. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865."
+      },
+      {
+        "message_number": 17,
+        "from": "Buyer contact (Lee and Sons)",
+        "topic": "dispute window",
+        "body": "The buyer may raise invoice disputes within 10 business days under this synthetic agreement. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865."
+      },
+      {
+        "message_number": 18,
+        "from": "Supplier contact (Trujillo-Hunt)",
+        "topic": "accounting reference",
+        "body": "Please keep CASE-SYN-009, PO-SYN-009, and INV:62517865 together in the audit record. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865."
+      },
+      {
+        "message_number": 19,
+        "from": "Buyer contact (Lee and Sons)",
+        "topic": "payment status",
+        "body": "Payment should be scheduled after the valid invoice and acceptance checks are complete. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865."
+      },
+      {
+        "message_number": 20,
+        "from": "Supplier contact (Trujillo-Hunt)",
+        "topic": "case close",
+        "body": "The parties agree to close CASE-SYN-009 after the invoice is reconciled and payment is scheduled. References: CASE CASE-SYN-009; AGR-SYN-009; PO-SYN-009; INV:62517865."
+      }
+    ],
+    "currency": "$",
+    "seller": "Trujillo-Hunt",
+    "buyer": "Lee and Sons"
+  },
+  {
+    "synthetic": true,
+    "case_id": "CASE-SYN-010",
+    "agreement_id": "AGR-SYN-010",
+    "purchase_order": "PO-SYN-010",
+    "invoice_id": "Document:9e42a84c-0b08-4b2f-b4eb-7a83415434e1",
+    "invoice_number": "56014042",
+    "contract_filename": "Contract_AGR-SYN-010.txt",
+    "email_filename": "Email_Thread_CASE-SYN-010.txt",
+    "contract_text": "SYNTHETIC SAMPLE CONTRACT — GENERATED FOR DEMONSTRATION; NOT A REAL AGREEMENT.\nAgreement: AGR-SYN-010; case: CASE-SYN-010; purchase order: PO-SYN-010.\nParties: Nichols-Barajas (supplier) and Mckay PLC (buyer).\nThis sample agreement is linked to invoice INV:56014042.\nCommercial terms: net 30 days from receipt of a valid invoice; delivery is accepted after buyer confirmation.\nThe parties agree that the following invoiced items use the listed unit prices:\nJordan Hydro 2 (TD)-Child Size 10c at $ 5.75 per unit.\nSketchers Energy Lights Boys Black Canvas Size 4 With Charging Cable at $ 12.00 per unit.\nInvoice total recorded in the linked source: $ 65.45.\nWarranty: 12 months from acceptance. Disputes must be raised within 10 business days.\nAll terms above are synthetic demo data; consult the actual source invoice for its extracted facts.",
+    "email_summary": "The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 65.45. The linked agreement lists 2 invoice item price(s); the generated messages record the validation and delivery workflow.\n",
+    "email_text": "SYNTHETIC SAMPLE EMAIL THREAD — 10 FICTIONAL MESSAGES, GROUPED AS ONE DOCUMENT NODE.\nThread: CASE CASE-SYN-010; agreement AGR-SYN-010; purchase order PO-SYN-010; invoice INV:56014042.\nParticipants: Buyer contact (Mckay PLC); Supplier contact (Nichols-Barajas).\nTHREAD SUMMARY: The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 65.45. The linked agreement lists 2 invoice item price(s); the generated messages record the validation and delivery workflow.\nFULL THREAD MESSAGES:\nMessage 01 — Buyer contact (Mckay PLC) — purchase order confirmation: We confirm PO-SYN-010 is the order reference for invoice INV:56014042. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042.\nMessage 02 — Supplier contact (Nichols-Barajas) — agreement terms: Please confirm agreement AGR-SYN-010 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042.\nMessage 03 — Buyer contact (Mckay PLC) — unit price review: We are checking the agreed unit prices for 2 listed invoice item(s) against INV:56014042. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042.\nMessage 04 — Supplier contact (Nichols-Barajas) — invoice submission: Invoice INV:56014042 is attached to case CASE-SYN-010; please confirm receipt. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042.\nMessage 05 — Buyer contact (Mckay PLC) — invoice receipt: We received invoice INV:56014042 and linked it to PO-SYN-010 and AGR-SYN-010. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042.\nMessage 06 — Supplier contact (Nichols-Barajas) — delivery schedule: Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042.\nMessage 07 — Buyer contact (Mckay PLC) — delivery update: The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042.\nMessage 08 — Supplier contact (Nichols-Barajas) — shipment notice: The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042.\nMessage 09 — Buyer contact (Mckay PLC) — goods received: The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042.\nMessage 10 — Supplier contact (Nichols-Barajas) — quantity check: The buyer is reconciling quantities against the 2 line items on INV:56014042. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042.",
+    "email_count": 10,
+    "messages": [
+      {
+        "message_number": 1,
+        "from": "Buyer contact (Mckay PLC)",
+        "topic": "purchase order confirmation",
+        "body": "We confirm PO-SYN-010 is the order reference for invoice INV:56014042. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042."
+      },
+      {
+        "message_number": 2,
+        "from": "Supplier contact (Nichols-Barajas)",
+        "topic": "agreement terms",
+        "body": "Please confirm agreement AGR-SYN-010 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042."
+      },
+      {
+        "message_number": 3,
+        "from": "Buyer contact (Mckay PLC)",
+        "topic": "unit price review",
+        "body": "We are checking the agreed unit prices for 2 listed invoice item(s) against INV:56014042. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042."
+      },
+      {
+        "message_number": 4,
+        "from": "Supplier contact (Nichols-Barajas)",
+        "topic": "invoice submission",
+        "body": "Invoice INV:56014042 is attached to case CASE-SYN-010; please confirm receipt. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042."
+      },
+      {
+        "message_number": 5,
+        "from": "Buyer contact (Mckay PLC)",
+        "topic": "invoice receipt",
+        "body": "We received invoice INV:56014042 and linked it to PO-SYN-010 and AGR-SYN-010. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042."
+      },
+      {
+        "message_number": 6,
+        "from": "Supplier contact (Nichols-Barajas)",
+        "topic": "delivery schedule",
+        "body": "Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042."
+      },
+      {
+        "message_number": 7,
+        "from": "Buyer contact (Mckay PLC)",
+        "topic": "delivery update",
+        "body": "The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042."
+      },
+      {
+        "message_number": 8,
+        "from": "Supplier contact (Nichols-Barajas)",
+        "topic": "shipment notice",
+        "body": "The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042."
+      },
+      {
+        "message_number": 9,
+        "from": "Buyer contact (Mckay PLC)",
+        "topic": "goods received",
+        "body": "The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042."
+      },
+      {
+        "message_number": 10,
+        "from": "Supplier contact (Nichols-Barajas)",
+        "topic": "quantity check",
+        "body": "The buyer is reconciling quantities against the 2 line items on INV:56014042. References: CASE CASE-SYN-010; AGR-SYN-010; PO-SYN-010; INV:56014042."
+      }
+    ],
+    "currency": "$",
+    "seller": "Nichols-Barajas",
+    "buyer": "Mckay PLC"
+  },
+  {
+    "synthetic": true,
+    "case_id": "CASE-SYN-011",
+    "agreement_id": "AGR-SYN-011",
+    "purchase_order": "PO-SYN-011",
+    "invoice_id": "Document:d28528d7-02d0-432f-af24-c22d2a29c8a8",
+    "invoice_number": "16662010",
+    "contract_filename": "Contract_AGR-SYN-011.txt",
+    "email_filename": "Email_Thread_CASE-SYN-011.txt",
+    "contract_text": "SYNTHETIC SAMPLE CONTRACT — GENERATED FOR DEMONSTRATION; NOT A REAL AGREEMENT.\nAgreement: AGR-SYN-011; case: CASE-SYN-011; purchase order: PO-SYN-011.\nParties: Smith-Cook (supplier) and Snyder-Johnson (buyer).\nThis sample agreement is linked to invoice INV:16662010.\nCommercial terms: net 30 days from receipt of a valid invoice; delivery is accepted after buyer confirmation.\nThe parties agree that the following invoiced items use the listed unit prices:\nNintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59 at $ 65.00 per unit.\nNew Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!! at $ 399.99 per unit.\nAtari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid at $ 8.50 per unit.\nSony PlayStation 1 PS1 Console model scph-7501 at $ 14.99 per unit.\nSy, Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle at $ 85.00 per unit.\nInvoice total recorded in the linked source: $ 2,259.10.\nWarranty: 12 months from acceptance. Disputes must be raised within 10 business days.\nAll terms above are synthetic demo data; consult the actual source invoice for its extracted facts.",
+    "email_summary": "The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 2,259.10. The linked agreement lists 5 invoice item price(s); the generated messages record the validation and delivery workflow.\n",
+    "email_text": "SYNTHETIC SAMPLE EMAIL THREAD — 17 FICTIONAL MESSAGES, GROUPED AS ONE DOCUMENT NODE.\nThread: CASE CASE-SYN-011; agreement AGR-SYN-011; purchase order PO-SYN-011; invoice INV:16662010.\nParticipants: Buyer contact (Snyder-Johnson); Supplier contact (Smith-Cook).\nTHREAD SUMMARY: The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 2,259.10. The linked agreement lists 5 invoice item price(s); the generated messages record the validation and delivery workflow.\nFULL THREAD MESSAGES:\nMessage 01 — Buyer contact (Snyder-Johnson) — purchase order confirmation: We confirm PO-SYN-011 is the order reference for invoice INV:16662010. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.\nMessage 02 — Supplier contact (Smith-Cook) — agreement terms: Please confirm agreement AGR-SYN-011 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.\nMessage 03 — Buyer contact (Snyder-Johnson) — unit price review: We are checking the agreed unit prices for 5 listed invoice item(s) against INV:16662010. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.\nMessage 04 — Supplier contact (Smith-Cook) — invoice submission: Invoice INV:16662010 is attached to case CASE-SYN-011; please confirm receipt. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.\nMessage 05 — Buyer contact (Snyder-Johnson) — invoice receipt: We received invoice INV:16662010 and linked it to PO-SYN-011 and AGR-SYN-011. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.\nMessage 06 — Supplier contact (Smith-Cook) — delivery schedule: Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.\nMessage 07 — Buyer contact (Snyder-Johnson) — delivery update: The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.\nMessage 08 — Supplier contact (Smith-Cook) — shipment notice: The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.\nMessage 09 — Buyer contact (Snyder-Johnson) — goods received: The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.\nMessage 10 — Supplier contact (Smith-Cook) — quantity check: The buyer is reconciling quantities against the 5 line items on INV:16662010. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.\nMessage 11 — Buyer contact (Snyder-Johnson) — price check: The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.\nMessage 12 — Supplier contact (Smith-Cook) — tax clarification: The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.\nMessage 13 — Buyer contact (Snyder-Johnson) — payment terms: The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.\nMessage 14 — Supplier contact (Smith-Cook) — acceptance: The buyer will confirm acceptance after completing inspection of the delivered goods. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.\nMessage 15 — Buyer contact (Snyder-Johnson) — inspection result: The buyer reports no exception in this synthetic sample inspection. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.\nMessage 16 — Supplier contact (Smith-Cook) — warranty: The supplier confirms the sample agreement provides a 12-month warranty from acceptance. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.\nMessage 17 — Buyer contact (Snyder-Johnson) — dispute window: The buyer may raise invoice disputes within 10 business days under this synthetic agreement. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010.",
+    "email_count": 17,
+    "messages": [
+      {
+        "message_number": 1,
+        "from": "Buyer contact (Snyder-Johnson)",
+        "topic": "purchase order confirmation",
+        "body": "We confirm PO-SYN-011 is the order reference for invoice INV:16662010. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010."
+      },
+      {
+        "message_number": 2,
+        "from": "Supplier contact (Smith-Cook)",
+        "topic": "agreement terms",
+        "body": "Please confirm agreement AGR-SYN-011 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010."
+      },
+      {
+        "message_number": 3,
+        "from": "Buyer contact (Snyder-Johnson)",
+        "topic": "unit price review",
+        "body": "We are checking the agreed unit prices for 5 listed invoice item(s) against INV:16662010. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010."
+      },
+      {
+        "message_number": 4,
+        "from": "Supplier contact (Smith-Cook)",
+        "topic": "invoice submission",
+        "body": "Invoice INV:16662010 is attached to case CASE-SYN-011; please confirm receipt. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010."
+      },
+      {
+        "message_number": 5,
+        "from": "Buyer contact (Snyder-Johnson)",
+        "topic": "invoice receipt",
+        "body": "We received invoice INV:16662010 and linked it to PO-SYN-011 and AGR-SYN-011. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010."
+      },
+      {
+        "message_number": 6,
+        "from": "Supplier contact (Smith-Cook)",
+        "topic": "delivery schedule",
+        "body": "Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010."
+      },
+      {
+        "message_number": 7,
+        "from": "Buyer contact (Snyder-Johnson)",
+        "topic": "delivery update",
+        "body": "The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010."
+      },
+      {
+        "message_number": 8,
+        "from": "Supplier contact (Smith-Cook)",
+        "topic": "shipment notice",
+        "body": "The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010."
+      },
+      {
+        "message_number": 9,
+        "from": "Buyer contact (Snyder-Johnson)",
+        "topic": "goods received",
+        "body": "The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010."
+      },
+      {
+        "message_number": 10,
+        "from": "Supplier contact (Smith-Cook)",
+        "topic": "quantity check",
+        "body": "The buyer is reconciling quantities against the 5 line items on INV:16662010. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010."
+      },
+      {
+        "message_number": 11,
+        "from": "Buyer contact (Snyder-Johnson)",
+        "topic": "price check",
+        "body": "The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010."
+      },
+      {
+        "message_number": 12,
+        "from": "Supplier contact (Smith-Cook)",
+        "topic": "tax clarification",
+        "body": "The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010."
+      },
+      {
+        "message_number": 13,
+        "from": "Buyer contact (Snyder-Johnson)",
+        "topic": "payment terms",
+        "body": "The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010."
+      },
+      {
+        "message_number": 14,
+        "from": "Supplier contact (Smith-Cook)",
+        "topic": "acceptance",
+        "body": "The buyer will confirm acceptance after completing inspection of the delivered goods. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010."
+      },
+      {
+        "message_number": 15,
+        "from": "Buyer contact (Snyder-Johnson)",
+        "topic": "inspection result",
+        "body": "The buyer reports no exception in this synthetic sample inspection. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010."
+      },
+      {
+        "message_number": 16,
+        "from": "Supplier contact (Smith-Cook)",
+        "topic": "warranty",
+        "body": "The supplier confirms the sample agreement provides a 12-month warranty from acceptance. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010."
+      },
+      {
+        "message_number": 17,
+        "from": "Buyer contact (Snyder-Johnson)",
+        "topic": "dispute window",
+        "body": "The buyer may raise invoice disputes within 10 business days under this synthetic agreement. References: CASE CASE-SYN-011; AGR-SYN-011; PO-SYN-011; INV:16662010."
+      }
+    ],
+    "currency": "$",
+    "seller": "Smith-Cook",
+    "buyer": "Snyder-Johnson"
+  },
+  {
+    "synthetic": true,
+    "case_id": "CASE-SYN-012",
+    "agreement_id": "AGR-SYN-012",
+    "purchase_order": "PO-SYN-012",
+    "invoice_id": "Document:2f9f421a-7e45-4093-8e93-b94f9daff80b",
+    "invoice_number": "27543706",
+    "contract_filename": "Contract_AGR-SYN-012.txt",
+    "email_filename": "Email_Thread_CASE-SYN-012.txt",
+    "contract_text": "SYNTHETIC SAMPLE CONTRACT — GENERATED FOR DEMONSTRATION; NOT A REAL AGREEMENT.\nAgreement: AGR-SYN-012; case: CASE-SYN-012; purchase order: PO-SYN-012.\nParties: Kaiser, Hays and Cook (supplier) and Holland PLC (buyer).\nThis sample agreement is linked to invoice INV:27543706.\nCommercial terms: net 30 days from receipt of a valid invoice; delivery is accepted after buyer confirmation.\nThe parties agree that the following invoiced items use the listed unit prices:\nMarble Beautiful White Coffee Table Top Malachite Inlay Art Home Decor H5372 at $ 271.01 per unit.\n15\"x15\" White Decorative Coffee Table Top Lapis Lazuli Marquetery Patio Décor at $ 645.77 per unit.\n16 Inches Marble Coffee Table Top Inlay with Multi Stone at Border Game Table at $ 280.50 per unit.\n18\" Black Marble Coffee Table Top Mother of Pearl Inlay Furniture Decors H1883B at $ 377.65 per unit.\n7'x4' Pietra Dura Marble Dining Hallway Table Top Inlay Design Patio Decor E977A at $ 19,506.53 per unit.\nInvoice total recorded in the linked source: $ 48,801.10.\nWarranty: 12 months from acceptance. Disputes must be raised within 10 business days.\nAll terms above are synthetic demo data; consult the actual source invoice for its extracted facts.",
+    "email_summary": "The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 48,801.10. The linked agreement lists 5 invoice item price(s); the generated messages record the validation and delivery workflow.\n",
+    "email_text": "SYNTHETIC SAMPLE EMAIL THREAD — 24 FICTIONAL MESSAGES, GROUPED AS ONE DOCUMENT NODE.\nThread: CASE CASE-SYN-012; agreement AGR-SYN-012; purchase order PO-SYN-012; invoice INV:27543706.\nParticipants: Buyer contact (Holland PLC); Supplier contact (Kaiser, Hays and Cook).\nTHREAD SUMMARY: The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 48,801.10. The linked agreement lists 5 invoice item price(s); the generated messages record the validation and delivery workflow.\nFULL THREAD MESSAGES:\nMessage 01 — Buyer contact (Holland PLC) — purchase order confirmation: We confirm PO-SYN-012 is the order reference for invoice INV:27543706. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706.\nMessage 02 — Supplier contact (Kaiser, Hays and Cook) — agreement terms: Please confirm agreement AGR-SYN-012 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706.\nMessage 03 — Buyer contact (Holland PLC) — unit price review: We are checking the agreed unit prices for 5 listed invoice item(s) against INV:27543706. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706.\nMessage 04 — Supplier contact (Kaiser, Hays and Cook) — invoice submission: Invoice INV:27543706 is attached to case CASE-SYN-012; please confirm receipt. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706.\nMessage 05 — Buyer contact (Holland PLC) — invoice receipt: We received invoice INV:27543706 and linked it to PO-SYN-012 and AGR-SYN-012. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706.\nMessage 06 — Supplier contact (Kaiser, Hays and Cook) — delivery schedule: Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706.\nMessage 07 — Buyer contact (Holland PLC) — delivery update: The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706.\nMessage 08 — Supplier contact (Kaiser, Hays and Cook) — shipment notice: The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706.\nMessage 09 — Buyer contact (Holland PLC) — goods received: The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706.\nMessage 10 — Supplier contact (Kaiser, Hays and Cook) — quantity check: The buyer is reconciling quantities against the 5 line items on INV:27543706. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706.\nMessage 11 — Buyer contact (Holland PLC) — price check: The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706.\nMessage 12 — Supplier contact (Kaiser, Hays and Cook) — tax clarification: The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706.\nMessage 13 — Buyer contact (Holland PLC) — payment terms: The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706.\nMessage 14 — Supplier contact (Kaiser, Hays and Cook) — acceptance: The buyer will confirm acceptance after completing inspection of the delivered goods. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706.\nMessage 15 — Buyer contact (Holland PLC) — inspection result: The buyer reports no exception in this synthetic sample inspection. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706.\nMessage 16 — Supplier contact (Kaiser, Hays and Cook) — warranty: The supplier confirms the sample agreement provides a 12-month warranty from acceptance. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706.\nMessage 17 — Buyer contact (Holland PLC) — dispute window: The buyer may raise invoice disputes within 10 business days under this synthetic agreement. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706.\nMessage 18 — Supplier contact (Kaiser, Hays and Cook) — accounting reference: Please keep CASE-SYN-012, PO-SYN-012, and INV:27543706 together in the audit record. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706.\nMessage 19 — Buyer contact (Holland PLC) — payment status: Payment should be scheduled after the valid invoice and acceptance checks are complete. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706.\nMessage 20 — Supplier contact (Kaiser, Hays and Cook) — case close: The parties agree to close CASE-SYN-012 after the invoice is reconciled and payment is scheduled. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706.\nMessage 21 — Buyer contact (Holland PLC) — document retention: Both parties will retain the invoice and agreement references for case CASE-SYN-012. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706.\nMessage 22 — Supplier contact (Kaiser, Hays and Cook) — service follow-up: The supplier will respond to any service issue during the sample warranty period. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706.\nMessage 23 — Buyer contact (Holland PLC) — accounting confirmation: The buyer confirms invoice INV:27543706 is queued for review under PO-SYN-012. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706.\nMessage 24 — Supplier contact (Kaiser, Hays and Cook) — final closeout: The supplier confirms the case can be closed after the buyer records acceptance for CASE-SYN-012. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706.",
+    "email_count": 24,
+    "messages": [
+      {
+        "message_number": 1,
+        "from": "Buyer contact (Holland PLC)",
+        "topic": "purchase order confirmation",
+        "body": "We confirm PO-SYN-012 is the order reference for invoice INV:27543706. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706."
+      },
+      {
+        "message_number": 2,
+        "from": "Supplier contact (Kaiser, Hays and Cook)",
+        "topic": "agreement terms",
+        "body": "Please confirm agreement AGR-SYN-012 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706."
+      },
+      {
+        "message_number": 3,
+        "from": "Buyer contact (Holland PLC)",
+        "topic": "unit price review",
+        "body": "We are checking the agreed unit prices for 5 listed invoice item(s) against INV:27543706. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706."
+      },
+      {
+        "message_number": 4,
+        "from": "Supplier contact (Kaiser, Hays and Cook)",
+        "topic": "invoice submission",
+        "body": "Invoice INV:27543706 is attached to case CASE-SYN-012; please confirm receipt. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706."
+      },
+      {
+        "message_number": 5,
+        "from": "Buyer contact (Holland PLC)",
+        "topic": "invoice receipt",
+        "body": "We received invoice INV:27543706 and linked it to PO-SYN-012 and AGR-SYN-012. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706."
+      },
+      {
+        "message_number": 6,
+        "from": "Supplier contact (Kaiser, Hays and Cook)",
+        "topic": "delivery schedule",
+        "body": "Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706."
+      },
+      {
+        "message_number": 7,
+        "from": "Buyer contact (Holland PLC)",
+        "topic": "delivery update",
+        "body": "The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706."
+      },
+      {
+        "message_number": 8,
+        "from": "Supplier contact (Kaiser, Hays and Cook)",
+        "topic": "shipment notice",
+        "body": "The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706."
+      },
+      {
+        "message_number": 9,
+        "from": "Buyer contact (Holland PLC)",
+        "topic": "goods received",
+        "body": "The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706."
+      },
+      {
+        "message_number": 10,
+        "from": "Supplier contact (Kaiser, Hays and Cook)",
+        "topic": "quantity check",
+        "body": "The buyer is reconciling quantities against the 5 line items on INV:27543706. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706."
+      },
+      {
+        "message_number": 11,
+        "from": "Buyer contact (Holland PLC)",
+        "topic": "price check",
+        "body": "The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706."
+      },
+      {
+        "message_number": 12,
+        "from": "Supplier contact (Kaiser, Hays and Cook)",
+        "topic": "tax clarification",
+        "body": "The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706."
+      },
+      {
+        "message_number": 13,
+        "from": "Buyer contact (Holland PLC)",
+        "topic": "payment terms",
+        "body": "The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706."
+      },
+      {
+        "message_number": 14,
+        "from": "Supplier contact (Kaiser, Hays and Cook)",
+        "topic": "acceptance",
+        "body": "The buyer will confirm acceptance after completing inspection of the delivered goods. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706."
+      },
+      {
+        "message_number": 15,
+        "from": "Buyer contact (Holland PLC)",
+        "topic": "inspection result",
+        "body": "The buyer reports no exception in this synthetic sample inspection. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706."
+      },
+      {
+        "message_number": 16,
+        "from": "Supplier contact (Kaiser, Hays and Cook)",
+        "topic": "warranty",
+        "body": "The supplier confirms the sample agreement provides a 12-month warranty from acceptance. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706."
+      },
+      {
+        "message_number": 17,
+        "from": "Buyer contact (Holland PLC)",
+        "topic": "dispute window",
+        "body": "The buyer may raise invoice disputes within 10 business days under this synthetic agreement. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706."
+      },
+      {
+        "message_number": 18,
+        "from": "Supplier contact (Kaiser, Hays and Cook)",
+        "topic": "accounting reference",
+        "body": "Please keep CASE-SYN-012, PO-SYN-012, and INV:27543706 together in the audit record. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706."
+      },
+      {
+        "message_number": 19,
+        "from": "Buyer contact (Holland PLC)",
+        "topic": "payment status",
+        "body": "Payment should be scheduled after the valid invoice and acceptance checks are complete. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706."
+      },
+      {
+        "message_number": 20,
+        "from": "Supplier contact (Kaiser, Hays and Cook)",
+        "topic": "case close",
+        "body": "The parties agree to close CASE-SYN-012 after the invoice is reconciled and payment is scheduled. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706."
+      },
+      {
+        "message_number": 21,
+        "from": "Buyer contact (Holland PLC)",
+        "topic": "document retention",
+        "body": "Both parties will retain the invoice and agreement references for case CASE-SYN-012. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706."
+      },
+      {
+        "message_number": 22,
+        "from": "Supplier contact (Kaiser, Hays and Cook)",
+        "topic": "service follow-up",
+        "body": "The supplier will respond to any service issue during the sample warranty period. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706."
+      },
+      {
+        "message_number": 23,
+        "from": "Buyer contact (Holland PLC)",
+        "topic": "accounting confirmation",
+        "body": "The buyer confirms invoice INV:27543706 is queued for review under PO-SYN-012. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706."
+      },
+      {
+        "message_number": 24,
+        "from": "Supplier contact (Kaiser, Hays and Cook)",
+        "topic": "final closeout",
+        "body": "The supplier confirms the case can be closed after the buyer records acceptance for CASE-SYN-012. References: CASE CASE-SYN-012; AGR-SYN-012; PO-SYN-012; INV:27543706."
+      }
+    ],
+    "currency": "$",
+    "seller": "Kaiser, Hays and Cook",
+    "buyer": "Holland PLC"
+  },
+  {
+    "synthetic": true,
+    "case_id": "CASE-SYN-013",
+    "agreement_id": "AGR-SYN-013",
+    "purchase_order": "PO-SYN-013",
+    "invoice_id": "Document:17675468-8609-4dee-9162-83f0bb3941ef",
+    "invoice_number": "26343874",
+    "contract_filename": "Contract_AGR-SYN-013.txt",
+    "email_filename": "Email_Thread_CASE-SYN-013.txt",
+    "contract_text": "SYNTHETIC SAMPLE CONTRACT — GENERATED FOR DEMONSTRATION; NOT A REAL AGREEMENT.\nAgreement: AGR-SYN-013; case: CASE-SYN-013; purchase order: PO-SYN-013.\nParties: Smith Ltd (supplier) and Herring-Floyd (buyer).\nThis sample agreement is linked to invoice INV:26343874.\nCommercial terms: net 30 days from receipt of a valid invoice; delivery is accepted after buyer confirmation.\nThe parties agree that the following invoiced items use the listed unit prices:\nMicrosoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787 at $ 249.00 per unit.\nCables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller at $ 100.00 per unit.\nPS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested at $ 252.00 per unit.\nNintendo Game Boy Micro Console - Black (OXYSFBB) at $ 130.00 per unit.\nNintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT at $ 159.99 per unit.\nInvoice total recorded in the linked source: $ 3,490.29.\nWarranty: 12 months from acceptance. Disputes must be raised within 10 business days.\nAll terms above are synthetic demo data; consult the actual source invoice for its extracted facts.",
+    "email_summary": "The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 3,490.29. The linked agreement lists 5 invoice item price(s); the generated messages record the validation and delivery workflow.\n",
+    "email_text": "SYNTHETIC SAMPLE EMAIL THREAD — 14 FICTIONAL MESSAGES, GROUPED AS ONE DOCUMENT NODE.\nThread: CASE CASE-SYN-013; agreement AGR-SYN-013; purchase order PO-SYN-013; invoice INV:26343874.\nParticipants: Buyer contact (Herring-Floyd); Supplier contact (Smith Ltd).\nTHREAD SUMMARY: The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 3,490.29. The linked agreement lists 5 invoice item price(s); the generated messages record the validation and delivery workflow.\nFULL THREAD MESSAGES:\nMessage 01 — Buyer contact (Herring-Floyd) — purchase order confirmation: We confirm PO-SYN-013 is the order reference for invoice INV:26343874. References: CASE CASE-SYN-013; AGR-SYN-013; PO-SYN-013; INV:26343874.\nMessage 02 — Supplier contact (Smith Ltd) — agreement terms: Please confirm agreement AGR-SYN-013 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-013; AGR-SYN-013; PO-SYN-013; INV:26343874.\nMessage 03 — Buyer contact (Herring-Floyd) — unit price review: We are checking the agreed unit prices for 5 listed invoice item(s) against INV:26343874. References: CASE CASE-SYN-013; AGR-SYN-013; PO-SYN-013; INV:26343874.\nMessage 04 — Supplier contact (Smith Ltd) — invoice submission: Invoice INV:26343874 is attached to case CASE-SYN-013; please confirm receipt. References: CASE CASE-SYN-013; AGR-SYN-013; PO-SYN-013; INV:26343874.\nMessage 05 — Buyer contact (Herring-Floyd) — invoice receipt: We received invoice INV:26343874 and linked it to PO-SYN-013 and AGR-SYN-013. References: CASE CASE-SYN-013; AGR-SYN-013; PO-SYN-013; INV:26343874.\nMessage 06 — Supplier contact (Smith Ltd) — delivery schedule: Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-013; AGR-SYN-013; PO-SYN-013; INV:26343874.\nMessage 07 — Buyer contact (Herring-Floyd) — delivery update: The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-013; AGR-SYN-013; PO-SYN-013; INV:26343874.\nMessage 08 — Supplier contact (Smith Ltd) — shipment notice: The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-013; AGR-SYN-013; PO-SYN-013; INV:26343874.\nMessage 09 — Buyer contact (Herring-Floyd) — goods received: The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-013; AGR-SYN-013; PO-SYN-013; INV:26343874.\nMessage 10 — Supplier contact (Smith Ltd) — quantity check: The buyer is reconciling quantities against the 5 line items on INV:26343874. References: CASE CASE-SYN-013; AGR-SYN-013; PO-SYN-013; INV:26343874.\nMessage 11 — Buyer contact (Herring-Floyd) — price check: The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-013; AGR-SYN-013; PO-SYN-013; INV:26343874.\nMessage 12 — Supplier contact (Smith Ltd) — tax clarification: The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-013; AGR-SYN-013; PO-SYN-013; INV:26343874.\nMessage 13 — Buyer contact (Herring-Floyd) — payment terms: The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-013; AGR-SYN-013; PO-SYN-013; INV:26343874.\nMessage 14 — Supplier contact (Smith Ltd) — acceptance: The buyer will confirm acceptance after completing inspection of the delivered goods. References: CASE CASE-SYN-013; AGR-SYN-013; PO-SYN-013; INV:26343874.",
+    "email_count": 14,
+    "messages": [
+      {
+        "message_number": 1,
+        "from": "Buyer contact (Herring-Floyd)",
+        "topic": "purchase order confirmation",
+        "body": "We confirm PO-SYN-013 is the order reference for invoice INV:26343874. References: CASE CASE-SYN-013; AGR-SYN-013; PO-SYN-013; INV:26343874."
+      },
+      {
+        "message_number": 2,
+        "from": "Supplier contact (Smith Ltd)",
+        "topic": "agreement terms",
+        "body": "Please confirm agreement AGR-SYN-013 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-013; AGR-SYN-013; PO-SYN-013; INV:26343874."
+      },
+      {
+        "message_number": 3,
+        "from": "Buyer contact (Herring-Floyd)",
+        "topic": "unit price review",
+        "body": "We are checking the agreed unit prices for 5 listed invoice item(s) against INV:26343874. References: CASE CASE-SYN-013; AGR-SYN-013; PO-SYN-013; INV:26343874."
+      },
+      {
+        "message_number": 4,
+        "from": "Supplier contact (Smith Ltd)",
+        "topic": "invoice submission",
+        "body": "Invoice INV:26343874 is attached to case CASE-SYN-013; please confirm receipt. References: CASE CASE-SYN-013; AGR-SYN-013; PO-SYN-013; INV:26343874."
+      },
+      {
+        "message_number": 5,
+        "from": "Buyer contact (Herring-Floyd)",
+        "topic": "invoice receipt",
+        "body": "We received invoice INV:26343874 and linked it to PO-SYN-013 and AGR-SYN-013. References: CASE CASE-SYN-013; AGR-SYN-013; PO-SYN-013; INV:26343874."
+      },
+      {
+        "message_number": 6,
+        "from": "Supplier contact (Smith Ltd)",
+        "topic": "delivery schedule",
+        "body": "Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-013; AGR-SYN-013; PO-SYN-013; INV:26343874."
+      },
+      {
+        "message_number": 7,
+        "from": "Buyer contact (Herring-Floyd)",
+        "topic": "delivery update",
+        "body": "The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-013; AGR-SYN-013; PO-SYN-013; INV:26343874."
+      },
+      {
+        "message_number": 8,
+        "from": "Supplier contact (Smith Ltd)",
+        "topic": "shipment notice",
+        "body": "The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-013; AGR-SYN-013; PO-SYN-013; INV:26343874."
+      },
+      {
+        "message_number": 9,
+        "from": "Buyer contact (Herring-Floyd)",
+        "topic": "goods received",
+        "body": "The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-013; AGR-SYN-013; PO-SYN-013; INV:26343874."
+      },
+      {
+        "message_number": 10,
+        "from": "Supplier contact (Smith Ltd)",
+        "topic": "quantity check",
+        "body": "The buyer is reconciling quantities against the 5 line items on INV:26343874. References: CASE CASE-SYN-013; AGR-SYN-013; PO-SYN-013; INV:26343874."
+      },
+      {
+        "message_number": 11,
+        "from": "Buyer contact (Herring-Floyd)",
+        "topic": "price check",
+        "body": "The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-013; AGR-SYN-013; PO-SYN-013; INV:26343874."
+      },
+      {
+        "message_number": 12,
+        "from": "Supplier contact (Smith Ltd)",
+        "topic": "tax clarification",
+        "body": "The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-013; AGR-SYN-013; PO-SYN-013; INV:26343874."
+      },
+      {
+        "message_number": 13,
+        "from": "Buyer contact (Herring-Floyd)",
+        "topic": "payment terms",
+        "body": "The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-013; AGR-SYN-013; PO-SYN-013; INV:26343874."
+      },
+      {
+        "message_number": 14,
+        "from": "Supplier contact (Smith Ltd)",
+        "topic": "acceptance",
+        "body": "The buyer will confirm acceptance after completing inspection of the delivered goods. References: CASE CASE-SYN-013; AGR-SYN-013; PO-SYN-013; INV:26343874."
+      }
+    ],
+    "currency": "$",
+    "seller": "Smith Ltd",
+    "buyer": "Herring-Floyd"
+  },
+  {
+    "synthetic": true,
+    "case_id": "CASE-SYN-014",
+    "agreement_id": "AGR-SYN-014",
+    "purchase_order": "PO-SYN-014",
+    "invoice_id": "Document:82359b81-20ff-4f1f-8503-f899a35ff645",
+    "invoice_number": "12222347",
+    "contract_filename": "Contract_AGR-SYN-014.txt",
+    "email_filename": "Email_Thread_CASE-SYN-014.txt",
+    "contract_text": "SYNTHETIC SAMPLE CONTRACT — GENERATED FOR DEMONSTRATION; NOT A REAL AGREEMENT.\nAgreement: AGR-SYN-014; case: CASE-SYN-014; purchase order: PO-SYN-014.\nParties: Gregory, Patterson and Fischer (supplier) and Wilson PLC (buyer).\nThis sample agreement is linked to invoice INV:12222347.\nCommercial terms: net 30 days from receipt of a valid invoice; delivery is accepted after buyer confirmation.\nThe parties agree that the following invoiced items use the listed unit prices:\nZara Yellow Shift Dress XS at $ 24.75 per unit.\nInvoice total recorded in the linked source: $ 136.13.\nWarranty: 12 months from acceptance. Disputes must be raised within 10 business days.\nAll terms above are synthetic demo data; consult the actual source invoice for its extracted facts.",
+    "email_summary": "The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 136.13. The linked agreement lists 1 invoice item price(s); the generated messages record the validation and delivery workflow.\n",
+    "email_text": "SYNTHETIC SAMPLE EMAIL THREAD — 21 FICTIONAL MESSAGES, GROUPED AS ONE DOCUMENT NODE.\nThread: CASE CASE-SYN-014; agreement AGR-SYN-014; purchase order PO-SYN-014; invoice INV:12222347.\nParticipants: Buyer contact (Wilson PLC); Supplier contact (Gregory, Patterson and Fischer).\nTHREAD SUMMARY: The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 136.13. The linked agreement lists 1 invoice item price(s); the generated messages record the validation and delivery workflow.\nFULL THREAD MESSAGES:\nMessage 01 — Buyer contact (Wilson PLC) — purchase order confirmation: We confirm PO-SYN-014 is the order reference for invoice INV:12222347. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347.\nMessage 02 — Supplier contact (Gregory, Patterson and Fischer) — agreement terms: Please confirm agreement AGR-SYN-014 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347.\nMessage 03 — Buyer contact (Wilson PLC) — unit price review: We are checking the agreed unit prices for 1 listed invoice item(s) against INV:12222347. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347.\nMessage 04 — Supplier contact (Gregory, Patterson and Fischer) — invoice submission: Invoice INV:12222347 is attached to case CASE-SYN-014; please confirm receipt. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347.\nMessage 05 — Buyer contact (Wilson PLC) — invoice receipt: We received invoice INV:12222347 and linked it to PO-SYN-014 and AGR-SYN-014. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347.\nMessage 06 — Supplier contact (Gregory, Patterson and Fischer) — delivery schedule: Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347.\nMessage 07 — Buyer contact (Wilson PLC) — delivery update: The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347.\nMessage 08 — Supplier contact (Gregory, Patterson and Fischer) — shipment notice: The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347.\nMessage 09 — Buyer contact (Wilson PLC) — goods received: The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347.\nMessage 10 — Supplier contact (Gregory, Patterson and Fischer) — quantity check: The buyer is reconciling quantities against the 1 line items on INV:12222347. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347.\nMessage 11 — Buyer contact (Wilson PLC) — price check: The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347.\nMessage 12 — Supplier contact (Gregory, Patterson and Fischer) — tax clarification: The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347.\nMessage 13 — Buyer contact (Wilson PLC) — payment terms: The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347.\nMessage 14 — Supplier contact (Gregory, Patterson and Fischer) — acceptance: The buyer will confirm acceptance after completing inspection of the delivered goods. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347.\nMessage 15 — Buyer contact (Wilson PLC) — inspection result: The buyer reports no exception in this synthetic sample inspection. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347.\nMessage 16 — Supplier contact (Gregory, Patterson and Fischer) — warranty: The supplier confirms the sample agreement provides a 12-month warranty from acceptance. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347.\nMessage 17 — Buyer contact (Wilson PLC) — dispute window: The buyer may raise invoice disputes within 10 business days under this synthetic agreement. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347.\nMessage 18 — Supplier contact (Gregory, Patterson and Fischer) — accounting reference: Please keep CASE-SYN-014, PO-SYN-014, and INV:12222347 together in the audit record. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347.\nMessage 19 — Buyer contact (Wilson PLC) — payment status: Payment should be scheduled after the valid invoice and acceptance checks are complete. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347.\nMessage 20 — Supplier contact (Gregory, Patterson and Fischer) — case close: The parties agree to close CASE-SYN-014 after the invoice is reconciled and payment is scheduled. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347.\nMessage 21 — Buyer contact (Wilson PLC) — document retention: Both parties will retain the invoice and agreement references for case CASE-SYN-014. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347.",
+    "email_count": 21,
+    "messages": [
+      {
+        "message_number": 1,
+        "from": "Buyer contact (Wilson PLC)",
+        "topic": "purchase order confirmation",
+        "body": "We confirm PO-SYN-014 is the order reference for invoice INV:12222347. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347."
+      },
+      {
+        "message_number": 2,
+        "from": "Supplier contact (Gregory, Patterson and Fischer)",
+        "topic": "agreement terms",
+        "body": "Please confirm agreement AGR-SYN-014 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347."
+      },
+      {
+        "message_number": 3,
+        "from": "Buyer contact (Wilson PLC)",
+        "topic": "unit price review",
+        "body": "We are checking the agreed unit prices for 1 listed invoice item(s) against INV:12222347. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347."
+      },
+      {
+        "message_number": 4,
+        "from": "Supplier contact (Gregory, Patterson and Fischer)",
+        "topic": "invoice submission",
+        "body": "Invoice INV:12222347 is attached to case CASE-SYN-014; please confirm receipt. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347."
+      },
+      {
+        "message_number": 5,
+        "from": "Buyer contact (Wilson PLC)",
+        "topic": "invoice receipt",
+        "body": "We received invoice INV:12222347 and linked it to PO-SYN-014 and AGR-SYN-014. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347."
+      },
+      {
+        "message_number": 6,
+        "from": "Supplier contact (Gregory, Patterson and Fischer)",
+        "topic": "delivery schedule",
+        "body": "Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347."
+      },
+      {
+        "message_number": 7,
+        "from": "Buyer contact (Wilson PLC)",
+        "topic": "delivery update",
+        "body": "The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347."
+      },
+      {
+        "message_number": 8,
+        "from": "Supplier contact (Gregory, Patterson and Fischer)",
+        "topic": "shipment notice",
+        "body": "The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347."
+      },
+      {
+        "message_number": 9,
+        "from": "Buyer contact (Wilson PLC)",
+        "topic": "goods received",
+        "body": "The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347."
+      },
+      {
+        "message_number": 10,
+        "from": "Supplier contact (Gregory, Patterson and Fischer)",
+        "topic": "quantity check",
+        "body": "The buyer is reconciling quantities against the 1 line items on INV:12222347. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347."
+      },
+      {
+        "message_number": 11,
+        "from": "Buyer contact (Wilson PLC)",
+        "topic": "price check",
+        "body": "The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347."
+      },
+      {
+        "message_number": 12,
+        "from": "Supplier contact (Gregory, Patterson and Fischer)",
+        "topic": "tax clarification",
+        "body": "The invoice total includes the tax shown in the source invoice; the contract does not replace tax rules. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347."
+      },
+      {
+        "message_number": 13,
+        "from": "Buyer contact (Wilson PLC)",
+        "topic": "payment terms",
+        "body": "The supplier confirms payment is due net 30 days after receipt of a valid invoice. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347."
+      },
+      {
+        "message_number": 14,
+        "from": "Supplier contact (Gregory, Patterson and Fischer)",
+        "topic": "acceptance",
+        "body": "The buyer will confirm acceptance after completing inspection of the delivered goods. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347."
+      },
+      {
+        "message_number": 15,
+        "from": "Buyer contact (Wilson PLC)",
+        "topic": "inspection result",
+        "body": "The buyer reports no exception in this synthetic sample inspection. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347."
+      },
+      {
+        "message_number": 16,
+        "from": "Supplier contact (Gregory, Patterson and Fischer)",
+        "topic": "warranty",
+        "body": "The supplier confirms the sample agreement provides a 12-month warranty from acceptance. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347."
+      },
+      {
+        "message_number": 17,
+        "from": "Buyer contact (Wilson PLC)",
+        "topic": "dispute window",
+        "body": "The buyer may raise invoice disputes within 10 business days under this synthetic agreement. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347."
+      },
+      {
+        "message_number": 18,
+        "from": "Supplier contact (Gregory, Patterson and Fischer)",
+        "topic": "accounting reference",
+        "body": "Please keep CASE-SYN-014, PO-SYN-014, and INV:12222347 together in the audit record. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347."
+      },
+      {
+        "message_number": 19,
+        "from": "Buyer contact (Wilson PLC)",
+        "topic": "payment status",
+        "body": "Payment should be scheduled after the valid invoice and acceptance checks are complete. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347."
+      },
+      {
+        "message_number": 20,
+        "from": "Supplier contact (Gregory, Patterson and Fischer)",
+        "topic": "case close",
+        "body": "The parties agree to close CASE-SYN-014 after the invoice is reconciled and payment is scheduled. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347."
+      },
+      {
+        "message_number": 21,
+        "from": "Buyer contact (Wilson PLC)",
+        "topic": "document retention",
+        "body": "Both parties will retain the invoice and agreement references for case CASE-SYN-014. References: CASE CASE-SYN-014; AGR-SYN-014; PO-SYN-014; INV:12222347."
+      }
+    ],
+    "currency": "$",
+    "seller": "Gregory, Patterson and Fischer",
+    "buyer": "Wilson PLC"
+  },
+  {
+    "synthetic": true,
+    "case_id": "CASE-SYN-015",
+    "agreement_id": "AGR-SYN-015",
+    "purchase_order": "PO-SYN-015",
+    "invoice_id": "Document:0ad255c1-a149-4498-9e8c-9958ab84a488",
+    "invoice_number": "25698672",
+    "contract_filename": "Contract_AGR-SYN-015.txt",
+    "email_filename": "Email_Thread_CASE-SYN-015.txt",
+    "contract_text": "SYNTHETIC SAMPLE CONTRACT — GENERATED FOR DEMONSTRATION; NOT A REAL AGREEMENT.\nAgreement: AGR-SYN-015; case: CASE-SYN-015; purchase order: PO-SYN-015.\nParties: Gordon, Alvarado and Jones (supplier) and Manning-Ho (buyer).\nThis sample agreement is linked to invoice INV:25698672.\nCommercial terms: net 30 days from receipt of a valid invoice; delivery is accepted after buyer confirmation.\nThe parties agree that the following invoiced items use the listed unit prices:\nCCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences at $ 1.99 per unit.\nTales from the Buffalo Bills at $ 5.50 per unit.\nA boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook QQ000000 at $ 19.50 per unit.\nInvoice total recorded in the linked source: $ 127.00.\nWarranty: 12 months from acceptance. Disputes must be raised within 10 business days.\nAll terms above are synthetic demo data; consult the actual source invoice for its extracted facts.",
+    "email_summary": "The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 127.00. The linked agreement lists 3 invoice item price(s); the generated messages record the validation and delivery workflow.\n",
+    "email_text": "SYNTHETIC SAMPLE EMAIL THREAD — 11 FICTIONAL MESSAGES, GROUPED AS ONE DOCUMENT NODE.\nThread: CASE CASE-SYN-015; agreement AGR-SYN-015; purchase order PO-SYN-015; invoice INV:25698672.\nParticipants: Buyer contact (Manning-Ho); Supplier contact (Gordon, Alvarado and Jones).\nTHREAD SUMMARY: The buyer and supplier coordinate PO confirmation, invoice receipt, delivery, quantities, unit pricing, net 30 payment, acceptance, warranty, and case closure. The source invoice total is $ 127.00. The linked agreement lists 3 invoice item price(s); the generated messages record the validation and delivery workflow.\nFULL THREAD MESSAGES:\nMessage 01 — Buyer contact (Manning-Ho) — purchase order confirmation: We confirm PO-SYN-015 is the order reference for invoice INV:25698672. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672.\nMessage 02 — Supplier contact (Gordon, Alvarado and Jones) — agreement terms: Please confirm agreement AGR-SYN-015 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672.\nMessage 03 — Buyer contact (Manning-Ho) — unit price review: We are checking the agreed unit prices for 3 listed invoice item(s) against INV:25698672. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672.\nMessage 04 — Supplier contact (Gordon, Alvarado and Jones) — invoice submission: Invoice INV:25698672 is attached to case CASE-SYN-015; please confirm receipt. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672.\nMessage 05 — Buyer contact (Manning-Ho) — invoice receipt: We received invoice INV:25698672 and linked it to PO-SYN-015 and AGR-SYN-015. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672.\nMessage 06 — Supplier contact (Gordon, Alvarado and Jones) — delivery schedule: Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672.\nMessage 07 — Buyer contact (Manning-Ho) — delivery update: The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672.\nMessage 08 — Supplier contact (Gordon, Alvarado and Jones) — shipment notice: The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672.\nMessage 09 — Buyer contact (Manning-Ho) — goods received: The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672.\nMessage 10 — Supplier contact (Gordon, Alvarado and Jones) — quantity check: The buyer is reconciling quantities against the 3 line items on INV:25698672. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672.\nMessage 11 — Buyer contact (Manning-Ho) — price check: The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672.",
+    "email_count": 11,
+    "messages": [
+      {
+        "message_number": 1,
+        "from": "Buyer contact (Manning-Ho)",
+        "topic": "purchase order confirmation",
+        "body": "We confirm PO-SYN-015 is the order reference for invoice INV:25698672. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672."
+      },
+      {
+        "message_number": 2,
+        "from": "Supplier contact (Gordon, Alvarado and Jones)",
+        "topic": "agreement terms",
+        "body": "Please confirm agreement AGR-SYN-015 uses net 30 payment terms and a 12-month warranty. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672."
+      },
+      {
+        "message_number": 3,
+        "from": "Buyer contact (Manning-Ho)",
+        "topic": "unit price review",
+        "body": "We are checking the agreed unit prices for 3 listed invoice item(s) against INV:25698672. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672."
+      },
+      {
+        "message_number": 4,
+        "from": "Supplier contact (Gordon, Alvarado and Jones)",
+        "topic": "invoice submission",
+        "body": "Invoice INV:25698672 is attached to case CASE-SYN-015; please confirm receipt. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672."
+      },
+      {
+        "message_number": 5,
+        "from": "Buyer contact (Manning-Ho)",
+        "topic": "invoice receipt",
+        "body": "We received invoice INV:25698672 and linked it to PO-SYN-015 and AGR-SYN-015. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672."
+      },
+      {
+        "message_number": 6,
+        "from": "Supplier contact (Gordon, Alvarado and Jones)",
+        "topic": "delivery schedule",
+        "body": "Please share the expected delivery date for the items on this order. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672."
+      },
+      {
+        "message_number": 7,
+        "from": "Buyer contact (Manning-Ho)",
+        "topic": "delivery update",
+        "body": "The supplier confirms delivery is planned within five business days of order confirmation. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672."
+      },
+      {
+        "message_number": 8,
+        "from": "Supplier contact (Gordon, Alvarado and Jones)",
+        "topic": "shipment notice",
+        "body": "The shipment has left the supplier; the buyer should inspect the listed items on arrival. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672."
+      },
+      {
+        "message_number": 9,
+        "from": "Buyer contact (Manning-Ho)",
+        "topic": "goods received",
+        "body": "The buyer confirms the shipment was received, subject to the standard inspection window. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672."
+      },
+      {
+        "message_number": 10,
+        "from": "Supplier contact (Gordon, Alvarado and Jones)",
+        "topic": "quantity check",
+        "body": "The buyer is reconciling quantities against the 3 line items on INV:25698672. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672."
+      },
+      {
+        "message_number": 11,
+        "from": "Buyer contact (Manning-Ho)",
+        "topic": "price check",
+        "body": "The supplier confirms the unit prices should follow the synthetic agreement schedule. References: CASE CASE-SYN-015; AGR-SYN-015; PO-SYN-015; INV:25698672."
+      }
+    ],
+    "currency": "$",
+    "seller": "Gordon, Alvarado and Jones",
+    "buyer": "Manning-Ho"
+  }
+]

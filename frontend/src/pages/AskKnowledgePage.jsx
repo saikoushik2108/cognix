@@ -929,7 +929,7 @@ export default function AskKnowledgePage() {
 
           </div>
 
-          {/* Transparent Simulation: "How did we get this answer?" */}
+          {/* Explain the retrieval and answer stages for this response. */}
           <div className="card" style={{ padding: '20px', backgroundColor: '#f8fafc' }}>
             <div
               onClick={() => setShowPipeline(!showPipeline)}
@@ -938,7 +938,7 @@ export default function AskKnowledgePage() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <ShieldCheck size={18} color="#2563eb" />
                 <h3 style={{ fontSize: '0.95rem', fontWeight: 700 }}>
-                  How did we get this answer? (Transparent Traceability Pipeline)
+                  How the agent reached this answer
                 </h3>
               </div>
               <button className="btn btn-outline btn-sm" style={{ padding: '4px 8px' }}>

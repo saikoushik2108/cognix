@@ -1,0 +1,14 @@
+SYNTHETIC SAMPLE CONTRACT — GENERATED FOR DEMONSTRATION; NOT A REAL AGREEMENT.
+Agreement: AGR-SYN-008; case: CASE-SYN-008; purchase order: PO-SYN-008.
+Parties: Hopkins and Sons (supplier) and Sims PLC (buyer).
+This sample agreement is linked to invoice INV:13194726.
+Commercial terms: net 30 days from receipt of a valid invoice; delivery is accepted after buyer confirmation.
+The parties agree that the following invoiced items use the listed unit prices:
+Beach Lunch Lounge Striped Shirt Dress Large Navy Blue White Long Sleeve Causal at $ 16.99 per unit.
+Jams World Hawaiian [] Dress Rayon sz.L at $ 65.00 per unit.
+LuLaRoe Nicole Dress Size Large 26 at $ 1.99 per unit.
+Johnny Was Medium Linen Wrap Dress Dessert Rose Embroiderd Bohemian at $ 89.99 per unit.
+Eileen Fisher Women's Long Sleeve Fleece Lined Front Pockets Dress XS Gray at $ 15.99 per unit.
+Invoice total recorded in the linked source: $ 640.12.
+Warranty: 12 months from acceptance. Disputes must be raised within 10 business days.
+All terms above are synthetic demo data; consult the actual source invoice for its extracted facts.

@@ -20,7 +20,10 @@ from services.ai_service import ai_service
 from services.knowledge_agent import knowledge_agent
 from services.neo4j_service import neo4j_service
 from services.invoice_dataset_loader import invoice_dataset_loader
-from services.paper_trail_graph import get_document_graph as get_paper_trail_document_graph
+from services.paper_trail_graph import (
+    get_agent_documents as get_paper_trail_agent_documents,
+    get_document_graph as get_paper_trail_document_graph,
+)
 from services.document_parser import (
     extract_text_from_pdf, extract_text_from_docx, extract_text_from_txt,
     extract_invoice_metadata_from_text, infer_document_type
@@ -138,7 +141,27 @@ def health_check():
 
 @app.get("/documents")
 def get_documents():
-    return db_documents
+    documents = list(db_documents)
+    known_names = {str(doc.get("filename", "")).casefold() for doc in documents}
+    graph = get_paper_trail_document_graph()
+    if graph:
+        for node in graph.get("nodes", []):
+            data = node.get("data", {})
+            filename = str(data.get("source") or node.get("label") or "")
+            if not data.get("synthetic") or not filename or filename.casefold() in known_names:
+                continue
+            text = str(data.get("source_text") or data.get("summary") or "")
+            documents.append({
+                "id": str(node.get("id")), "filename": filename,
+                "file_type": filename.rsplit(".", 1)[-1].upper() if "." in filename else "TXT",
+                "document_type": data.get("document_type", "document"),
+                "invoice_meta": data.get("invoice_meta"), "ontology": data.get("ontology", {}),
+                "raw_text": text, "text_content": text, "summary": data.get("summary", ""),
+                "status": "Completed", "synthetic": True,
+                "case_id": data.get("case_id"), "agreement_id": data.get("agreement_id"),
+            })
+            known_names.add(filename.casefold())
+    return documents
 
 @app.get("/documents/{document_id}")
 def get_document(document_id: str):
@@ -504,12 +527,31 @@ def query_knowledge(req: QueryRequest):
             except Exception as e:
                 print(f"Error loading graph in query: {e}")
 
+    graph_documents = get_paper_trail_agent_documents()
+    graph_ids = {doc["id"] for doc in graph_documents}
+    graph_names = {doc.get("filename", "").casefold() for doc in graph_documents}
+    graph_invoice_numbers = {
+        str((doc.get("invoice_meta") or {}).get("invoice_no", "")).casefold()
+        for doc in graph_documents if doc.get("document_type") == "invoice"
+    }
+    documents = []
+    for doc in db_documents:
+        invoice_number = str((doc.get("invoice_meta") or {}).get("invoice_no", "")).casefold()
+        same_graph_document = (
+            str(doc.get("id")) in graph_ids
+            or doc.get("filename", "").casefold() in graph_names
+            or (invoice_number and invoice_number in graph_invoice_numbers)
+        )
+        if not same_graph_document:
+            documents.append(doc)
+    documents.extend(graph_documents)
+
     knowledge_base = {
         "entities": db_entities,
         "facts": db_facts,
         "relationships": db_relationships,
         "evidence": db_evidence,
-        "documents": db_documents
+        "documents": documents
     }
     result = knowledge_agent.process_query(req.query, knowledge_base)
     return QueryResponse(**result)

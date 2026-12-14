@@ -193,6 +193,8 @@ export default function KnowledgeGraphPage() {
           ontology: n.data?.ontology || {},
           chunks: n.data?.chunks || [],
           invoiceMeta: n.data?.invoice_meta || null,
+          emailCount: n.data?.email_count || 0,
+          synthetic: n.data?.synthetic || false,
           ingestionStatus: n.data?.ingestion_status || '',
           reviewStatus: n.data?.review_status || '',
           duplicateCount: n.data?.duplicate_count || 1,
@@ -867,6 +869,16 @@ LIMIT 300;`;
                     References: {selectedNode.ontology.identifiers.join(', ')}
                   </div>
                 )}
+                {selectedNode.emailCount > 0 && (
+                  <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
+                    One email-thread node · {selectedNode.emailCount} messages · complete thread available to agent retrieval
+                  </div>
+                )}
+                {selectedNode.synthetic && (
+                  <div style={{ fontSize: '0.7rem', color: 'var(--warning-700, #a16207)', fontWeight: 700 }}>
+                    SYNTHETIC DEMO DATA
+                  </div>
+                )}
                 {selectedNode.duplicateCount > 1 && (
                   <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
                     Grouped {selectedNode.duplicateCount} records for this document
@@ -958,7 +970,7 @@ LIMIT 300;`;
                 {(graphData.nodes || []).map((n, idx) => (
                   <tr 
                     key={n.id} 
-                    onClick={() => { setSelectedNode({ id: n.id, label: n.label, type: n.type, sourceDoc: n.data?.source, summary: n.data?.summary, ontology: n.data?.ontology, invoiceMeta: n.data?.invoice_meta || null, ingestionStatus: n.data?.ingestion_status || '', reviewStatus: n.data?.review_status || '', duplicateCount: n.data?.duplicate_count || 1, duplicateSourceFiles: n.data?.duplicate_source_files || [] }); setActiveTab('graph'); }}
+                    onClick={() => { setSelectedNode({ id: n.id, label: n.label, type: n.type, sourceDoc: n.data?.source, summary: n.data?.summary, ontology: n.data?.ontology, invoiceMeta: n.data?.invoice_meta || null, emailCount: n.data?.email_count || 0, synthetic: n.data?.synthetic || false, ingestionStatus: n.data?.ingestion_status || '', reviewStatus: n.data?.review_status || '', duplicateCount: n.data?.duplicate_count || 1, duplicateSourceFiles: n.data?.duplicate_source_files || [] }); setActiveTab('graph'); }}
                     style={{ 
                       borderBottom: '1px solid var(--border-light)', 
                       backgroundColor: idx % 2 === 0 ? '#ffffff' : '#fafafa',

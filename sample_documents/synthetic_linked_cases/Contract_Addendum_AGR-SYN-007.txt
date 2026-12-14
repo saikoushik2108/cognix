@@ -1,0 +1,22 @@
+SYNTHETIC SAMPLE CONTRACT ADDENDUM — FICTIONAL DEMONSTRATION DATA; NOT A REAL AGREEMENT.
+
+Document type: Contract addendum
+Addendum reference: ADD-SYN-007-A
+Amends agreement: AGR-SYN-007
+Case reference: CASE-SYN-007
+Purchase order: PO-SYN-007
+Related invoice: INV:97159829
+
+Parties: Bradley-Andrade (supplier) and Castro PLC (buyer).
+Effective date: 2026-12-01 (synthetic sample date).
+
+1. Delivery update
+For the order associated with PO-SYN-007, the supplier will provide a revised delivery date by email if the original delivery estimate changes. The buyer will confirm receipt after inspection.
+
+2. Invoice review
+Invoice INV:97159829 remains subject to the payment and warranty terms stated in agreement AGR-SYN-007. This addendum does not change the invoice amount or the unit price recorded in that agreement.
+
+3. Document relationship
+This addendum supplements AGR-SYN-007 for the transaction identified by CASE-SYN-007, PO-SYN-007, and INV:97159829. If any detail in this fictional sample conflicts with an uploaded source invoice, treat the source invoice as the record of invoice facts.
+
+All names, references, dates, and terms in this file are synthetic demonstration content. Do not treat them as a real contract or legal advice.

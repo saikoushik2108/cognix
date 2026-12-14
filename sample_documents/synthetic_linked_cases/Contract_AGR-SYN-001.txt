@@ -1,0 +1,13 @@
+SYNTHETIC SAMPLE CONTRACT — GENERATED FOR DEMONSTRATION; NOT A REAL AGREEMENT.
+Agreement: AGR-SYN-001; case: CASE-SYN-001; purchase order: PO-SYN-001.
+Parties: Kaufman, Cooper and Young (supplier) and Wells-Carlson (buyer).
+This sample agreement is linked to invoice INV:65321852.
+Commercial terms: net 30 days from receipt of a valid invoice; delivery is accepted after buyer confirmation.
+The parties agree that the following invoiced items use the listed unit prices:
+New KID CUDI "WZRD" Rap Hip Hop Soul Music Men's Black T-Shirt Size S to 3XL at $ 22.49 per unit.
+boys bogs waterproof boots youth size 3 at $ 9.80 per unit.
+Joma Boys Youth Gol-102 Soccer Cleats Shoes Size 3.5 White Red Futbol NEW at $ 39.98 per unit.
+Nike Oncore High Jr 6.0 (Kids) Size 4Y Black, Red, White at $ 25.00 per unit.
+Invoice total recorded in the linked source: $ 214.24.
+Warranty: 12 months from acceptance. Disputes must be raised within 10 business days.
+All terms above are synthetic demo data; consult the actual source invoice for its extracted facts.

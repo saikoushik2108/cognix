@@ -191,6 +191,10 @@ The repository contains real sample files in `sample_documents/`:
 
 `backend/data/paper_trail_graph.sqlite3` supplies the compact invoice graph, and `backend/data/paper_trail.sqlite3` supplies ingestion status. The graph presents one node per source document, embeds its invoice, vendor, customer, and line-item details on that node, and links documents only when they share a party or line item. The source graph contains 501 invoice documents; extracted claims are marked for review in the supplied data.
 
+`sample_documents/synthetic_linked_cases/` adds 15 clearly labeled synthetic agreements and 15 email-thread documents linked to 15 invoices. Each thread is one graph node with a concise summary and a variable message count (269 messages total). The structured dataset is stored in `cases.json`, with one text file per contract and thread. Run `python backend/scripts/generate_synthetic_linked_cases.py` to regenerate the bundle from the local Paper Trail graph database. Cross-document queries use local Ollama synthesis when available; otherwise the agent returns its evidence-grounded retrieval answer.
+
+Similar-order queries use LangChain's `GraphRetriever` over a lazy in-memory vector store and metadata edges for invoice, PO, agreement, supplier, and shared line-item keys. The local feature-hash embeddings require no API key or model download. If the optional retriever package is unavailable in a development environment, the agent falls back to deterministic shared-metadata traversal.
+
 ## Run with Docker
 
 Install and start Docker Desktop, then run this one command from the repository root:

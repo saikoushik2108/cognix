@@ -5,6 +5,7 @@ import uuid
 import time
 import sqlite3
 import requests
+import math
 from urllib.parse import urlparse
 from typing import Dict, Any, List, Optional, Tuple
 
@@ -260,6 +261,45 @@ def _query_terms(query: str) -> list:
             if term.lower() not in CROSS_DOCUMENT_STOP_WORDS]
 
 
+def _retrieval_tokens(text: str) -> list:
+    return re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)*", str(text or "").casefold())
+
+
+def _bm25_scores(query_terms: list, texts: list, k1: float = 1.5, b: float = 0.75) -> list:
+    """Return lightweight BM25 relevance scores without a remote index or model."""
+    tokenized = [_retrieval_tokens(text) for text in texts]
+    if not tokenized:
+        return []
+    query = list(dict.fromkeys(token for term in query_terms for token in _retrieval_tokens(term)))
+    if not query:
+        return [0.0] * len(tokenized)
+    frequencies = []
+    document_frequency = {term: 0 for term in query}
+    for tokens in tokenized:
+        counts = {}
+        for token in tokens:
+            counts[token] = counts.get(token, 0) + 1
+        frequencies.append(counts)
+        for term in query:
+            if counts.get(term, 0):
+                document_frequency[term] += 1
+    average_length = sum(map(len, tokenized)) / len(tokenized) or 1.0
+    count = len(tokenized)
+    scores = []
+    for tokens, term_counts in zip(tokenized, frequencies):
+        score = 0.0
+        for term in query:
+            tf = term_counts.get(term, 0)
+            if not tf:
+                continue
+            df = document_frequency[term]
+            inverse_frequency = max(0.0, math.log(1 + (count - df + 0.5) / (df + 0.5)))
+            denominator = tf + k1 * (1 - b + b * len(tokens) / average_length)
+            score += inverse_frequency * tf * (k1 + 1) / denominator
+        scores.append(score)
+    return scores
+
+
 def _document_text(document: dict) -> str:
     return str(document.get("raw_text") or document.get("text_content") or "")
 
@@ -306,10 +346,17 @@ def _retrieve_linked_documents(query: str, documents: list, terms: list, max_doc
         for ref in refs:
             refs_to_docs.setdefault(ref, set()).add(index)
     query_refs = _query_references(query)
+    searchable_docs = []
+    for doc in documents:
+        metadata = doc.get("graph_metadata") or {}
+        searchable_docs.append(" ".join([
+            str(doc.get("filename", "")), str(doc.get("summary", "")), _document_text(doc),
+            " ".join(str(value) for value in metadata.values()),
+        ]))
+    lexical_scores = _bm25_scores(terms, searchable_docs)
     scores = {}
     for index, doc in enumerate(documents):
-        content = (_document_text(doc) + " " + str(doc.get("filename", ""))).lower()
-        lexical = sum(1 for term in terms if term in content)
+        lexical = lexical_scores[index]
         reference_hits = len(query_refs.intersection(refs_by_index[index]))
         if lexical or reference_hits:
             scores[index] = reference_hits * 12 + lexical
@@ -1780,19 +1827,33 @@ class KnowledgeAgent:
         terms = _query_terms(query)
         if not terms:
             terms = [t.lower() for t in re.findall(r"[a-zA-Z0-9-]{3,}", query)]
-        search_term = terms[0] if terms else query[:12]
         if cross_document:
             # The linked document corpus is authoritative for cross-source questions;
             # broad SQL substring matches can otherwise add unrelated invoices.
             invoice_rows, item_rows = [], []
-        else:
-            cur.execute("SELECT invoice_no, vendor, client, raw_total, date, filename FROM invoices WHERE vendor LIKE ? OR client LIKE ? OR raw_ocr LIKE ? OR invoice_no LIKE ? LIMIT 5", (f"%{search_term}%", f"%{search_term}%", f"%{search_term}%", f"%{search_term}%"))
+        elif terms:
+            sql_terms = terms[:8]
+            invoice_match = " OR ".join("(vendor LIKE ? OR client LIKE ? OR raw_ocr LIKE ? OR invoice_no LIKE ?)" for _ in sql_terms)
+            invoice_params = tuple(value for term in sql_terms for value in (f"%{term}%",) * 4)
+            invoice_rank = " + ".join("(vendor LIKE ?)+(client LIKE ?)+(raw_ocr LIKE ?)+(invoice_no LIKE ?)" for _ in sql_terms)
+            cur.execute(f"SELECT invoice_no, vendor, client, raw_total, date, filename FROM invoices WHERE {invoice_match} ORDER BY {invoice_rank} DESC LIMIT 100", invoice_params + invoice_params)
             invoice_rows = cur.fetchall()
-            cur.execute("SELECT invoice_no, client, vendor, description, raw_price FROM line_items WHERE description LIKE ? OR client LIKE ? OR vendor LIKE ? LIMIT 5", (f"%{search_term}%", f"%{search_term}%", f"%{search_term}%"))
+            invoice_scores = _bm25_scores(terms, [" ".join(str(value or "") for value in row) for row in invoice_rows])
+            invoice_rows = [row for _, row in sorted(zip(invoice_scores, invoice_rows), key=lambda item: item[0], reverse=True)[:5]]
+
+            item_match = " OR ".join("(description LIKE ? OR client LIKE ? OR vendor LIKE ?)" for _ in sql_terms)
+            item_params = tuple(value for term in sql_terms for value in (f"%{term}%",) * 3)
+            item_rank = " + ".join("(description LIKE ?)+(client LIKE ?)+(vendor LIKE ?)" for _ in sql_terms)
+            cur.execute(f"SELECT invoice_no, client, vendor, description, raw_price FROM line_items WHERE {item_match} ORDER BY {item_rank} DESC LIMIT 200", item_params + item_params)
             item_rows = cur.fetchall()
+            item_scores = _bm25_scores(terms, [" ".join(str(value or "") for value in row) for row in item_rows])
+            item_rows = [row for _, row in sorted(zip(item_scores, item_rows), key=lambda item: item[0], reverse=True)[:5]]
+        else:
+            invoice_rows, item_rows = [], []
 
         related_docs, doc_links = _retrieve_linked_documents(query, documents, terms)
         passage_candidates = []
+        sentence_candidates = []
         summary_query = any(cue in query.casefold() for cue in SUMMARY_CUES)
         summarized_doc_ids = set()
         if summary_query:
@@ -1843,12 +1904,14 @@ class KnowledgeAgent:
             refs = _document_references(doc)
             sentences = [part.strip(" \t-•") for part in re.split(r"[\r\n]+|(?<=[.!?])\s+", content) if part.strip()]
             for sentence in sentences:
-                score = sum(1 for term in terms if term in sentence.lower())
-                # Exact references pick the documents; sentence ranking should favor
-                # the question's subject terms over boilerplate IDs repeated in every email.
                 ref_score = sum(1 for ref in _query_references(query) if ref in sentence.upper().replace(" ", ""))
-                if score or ref_score:
-                    passage_candidates.append((score + ref_score, -doc_index, doc, sentence))
+                sentence_candidates.append((doc_index, doc, sentence, ref_score))
+        sentence_scores = _bm25_scores(terms, [sentence for _, _, sentence, _ in sentence_candidates])
+        for (doc_index, doc, sentence, ref_score), relevance in zip(sentence_candidates, sentence_scores):
+            if relevance or ref_score:
+                # Term rarity helps distinguish the requested topic from repeated IDs
+                # and boilerplate in long email threads.
+                passage_candidates.append((relevance + ref_score * 2.0, -doc_index, doc, sentence))
         passage_candidates.sort(key=lambda hit: (hit[0], hit[1]), reverse=True)
         passages, per_doc_counts = [], {}
         for _, _, doc, quote in passage_candidates:
@@ -1877,8 +1940,8 @@ class KnowledgeAgent:
         fact_hits.sort(key=lambda hit: hit[0], reverse=True)
         fact_hits = [fact for _, fact in fact_hits[:5]]
 
-        pipeline_steps.append({"step": 2, "name": "Document and Fact Retrieval", "description": "Matched source passages and extracted facts against the question.", "detail": f"Matched {len(passages)} passages and {len(fact_hits)} facts using {', '.join(terms[:5]) or 'the full question'}."})
-        pipeline_steps.append({"step": 3, "name": "Cross-document Link Expansion", "description": "Followed explicit document IDs and shared supplier or line-item metadata.", "detail": f"Retrieved {len(related_docs)} related documents and {len(doc_links)} reference or similarity links."})
+        pipeline_steps.append({"step": 2, "name": "Document and Fact Retrieval", "description": "Ranked candidate documents and passages with BM25 term relevance and exact-reference matches.", "detail": f"Selected {len(passages)} passages and {len(fact_hits)} facts using question terms: {', '.join(terms[:5]) or 'the full question'}."})
+        pipeline_steps.append({"step": 3, "name": "Cross-document Link Expansion", "description": "Followed explicit invoice, PO, agreement, and case references, then relevant supplier or item links.", "detail": f"Retrieved {len(related_docs)} related documents and {len(doc_links)} reference or similarity links."})
         pipeline_steps.append({"step": 4, "name": "Evidence Binding", "description": "Bound each finding to exact text from its source document.", "detail": "Quoted passages are returned with their source filenames and page numbers."})
 
         # Generic lexical sufficiency check: a document ID match alone cannot answer
@@ -1889,8 +1952,13 @@ class KnowledgeAgent:
             [quote for _, quote in passages]
             + [str(fact.get("evidence_text", "")) for fact in fact_hits]
             + [str(row.get("value", "")) for row in (comparison or {}).get("citations", [])]
-        ).casefold()
-        if question_terms and not any(term.casefold() in evidence_text for term in question_terms):
+        )
+        evidence_tokens = set(_retrieval_tokens(evidence_text))
+        requested_tokens = {
+            token for term in question_terms for token in _retrieval_tokens(term)
+            if token not in reference_terms
+        }
+        if requested_tokens and not requested_tokens.intersection(evidence_tokens):
             pipeline_steps.append({"step": 5, "name": "Evidence coverage check", "description": "Checked that the retrieved passages address the question beyond matching document identifiers.", "detail": "The linked records were found, but their retrieved text did not contain evidence about the requested topic."})
             answer = "I found linked records, but their retrieved text does not provide evidence to answer that specific question."
             return self._format_response(query, answer, 0.4, [], [], [], [], pipeline_steps)

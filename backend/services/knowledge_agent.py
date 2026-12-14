@@ -242,6 +242,11 @@ PRICE_COMPARISON_CUES = (
     "price variance", "price difference", "amount difference", "pricing discrepancy",
 )
 SUMMARY_CUES = ("summarize", "summarise", "summary", "overview", "recap")
+TERMS_CLAUSE_CUES = (
+    "payment", "net ", "delivery", "acceptance", "price", "pricing", "unit cost", "warranty",
+    "dispute", "termination", "effective", "liability", "confidentiality", "obligation",
+    "governing law", "jurisdiction", "tax", "invoice terms", "commercial terms",
+)
 CROSS_DOCUMENT_STOP_WORDS = {
     "what", "where", "which", "when", "show", "tell", "about", "with", "have", "from", "that",
     "this", "does", "did", "was", "were", "the", "who", "how", "are", "and", "for", "into",
@@ -257,8 +262,52 @@ REFERENCE_PATTERN = re.compile(
 
 
 def _query_terms(query: str) -> list:
-    return [term.lower() for term in re.findall(r"[a-zA-Z0-9-]{3,}", query)
+    normalized = re.sub(r"\bt\s*(?:&|and)\s*c\b", "terms and conditions", query, flags=re.IGNORECASE)
+    normalized = re.sub(r"\bterms\s*(?:&|and)\s*conditions\b", "terms and conditions", normalized, flags=re.IGNORECASE)
+    return [term.lower() for term in re.findall(r"[a-zA-Z0-9-]{3,}", normalized)
             if term.lower() not in CROSS_DOCUMENT_STOP_WORDS]
+
+
+def _is_terms_question(query: str) -> bool:
+    return bool(re.search(r"\bt\s*(?:&|and)\s*c\b|\bterms\s*(?:&|and)\s*conditions\b", query, re.I))
+
+
+def _extract_agreement_terms(document: dict) -> list:
+    """Keep source-backed commercial clauses for concise agreement-term answers."""
+    text = _document_text(document)
+    parts = [part.strip(" \t-•") for part in re.split(r"[\r\n]+|(?<=[.!?])\s+", text) if part.strip()]
+    clauses, seen = [], set()
+    for part in parts:
+        lower = part.casefold()
+        if any(skip in lower for skip in (
+            "synthetic sample contract", "not a real agreement", "all terms above", "invoice total recorded",
+            "agreement:", "case:", "purchase order:", "parties:", "linked to invoice",
+        )):
+            continue
+        is_price_line = bool(re.search(r"\$\s*[0-9]", part))
+        if not is_price_line and not any(cue in lower for cue in TERMS_CLAUSE_CUES):
+            continue
+        if "the parties agree that the following" in lower:
+            continue
+        if is_price_line:
+            category = "Price schedule"
+        elif any(word in lower for word in ("payment", "net ")) and any(word in lower for word in ("delivery", "acceptance")):
+            category = "Payment and delivery"
+        elif any(word in lower for word in ("payment", "net ")):
+            category = "Payment"
+        elif any(word in lower for word in ("delivery", "acceptance", "inspection")):
+            category = "Delivery and acceptance"
+        elif "warranty" in lower:
+            category = "Warranty"
+        elif "dispute" in lower:
+            category = "Disputes"
+        else:
+            category = "Commercial terms"
+        key = part.casefold()
+        if key not in seen:
+            clauses.append((category, part))
+            seen.add(key)
+    return clauses[:12]
 
 
 def _retrieval_tokens(text: str) -> list:
@@ -1855,6 +1904,8 @@ class KnowledgeAgent:
         passage_candidates = []
         sentence_candidates = []
         summary_query = any(cue in query.casefold() for cue in SUMMARY_CUES)
+        terms_query = _is_terms_question(query)
+        agreement_term_rows = []
         summarized_doc_ids = set()
         if summary_query:
             for doc_index, doc in enumerate(related_docs):
@@ -1862,6 +1913,18 @@ class KnowledgeAgent:
                     summary_quote = "THREAD SUMMARY: " + str(doc["summary"]).strip()
                     passage_candidates.append((100, -doc_index, doc, summary_quote))
                     summarized_doc_ids.add(str(doc.get("id") or doc.get("filename")))
+        if terms_query:
+            query_refs = _query_references(query)
+            for doc_index, doc in enumerate(related_docs):
+                if doc.get("document_type") not in ("agreement", "purchase_order"):
+                    continue
+                if query_refs and not query_refs.intersection(_document_references(doc)):
+                    continue
+                clauses = _extract_agreement_terms(doc)
+                if clauses:
+                    agreement_term_rows.extend((doc, category, clause) for category, clause in clauses)
+                    term_quote = "AGREEMENT TERMS: " + " ".join(clause for _, clause in clauses)
+                    passage_candidates.append((125, -doc_index, doc, term_quote))
         if any(cue in query.casefold() for cue in SIMILAR_ORDER_CUES):
             query_refs = _query_references(query)
             anchor_refs = set().union(*(
@@ -1937,10 +2000,12 @@ class KnowledgeAgent:
             score = sum(1 for term in terms if term in searchable)
             if score:
                 fact_hits.append((score, fact))
+        if terms_query and agreement_term_rows:
+            fact_hits = []
         fact_hits.sort(key=lambda hit: hit[0], reverse=True)
         fact_hits = [fact for _, fact in fact_hits[:5]]
 
-        pipeline_steps.append({"step": 2, "name": "Document and Fact Retrieval", "description": "Ranked candidate documents and passages with BM25 term relevance and exact-reference matches.", "detail": f"Selected {len(passages)} passages and {len(fact_hits)} facts using question terms: {', '.join(terms[:5]) or 'the full question'}."})
+        pipeline_steps.append({"step": 2, "name": "Document and Fact Retrieval", "description": "Ranked candidate documents and passages with BM25 term relevance and exact-reference matches.", "detail": f"Selected {len(passages)} passages, {len(fact_hits)} facts, and {len(agreement_term_rows)} agreement clauses using question terms: {', '.join(terms[:5]) or 'the full question'}."})
         pipeline_steps.append({"step": 3, "name": "Cross-document Link Expansion", "description": "Followed explicit invoice, PO, agreement, and case references, then relevant supplier or item links.", "detail": f"Retrieved {len(related_docs)} related documents and {len(doc_links)} reference or similarity links."})
         pipeline_steps.append({"step": 4, "name": "Evidence Binding", "description": "Bound each finding to exact text from its source document.", "detail": "Quoted passages are returned with their source filenames and page numbers."})
 
@@ -1964,6 +2029,12 @@ class KnowledgeAgent:
             return self._format_response(query, answer, 0.4, [], [], [], [], pipeline_steps)
 
         bullets, citations, rows, nodes = [], [], [], []
+        if terms_query and agreement_term_rows:
+            for doc, category, clause in agreement_term_rows:
+                source = doc.get("filename", "Agreement")
+                bullets.append(f"**{category}:** {clause}")
+                citations.append({"source": source, "quote": clause, "confidence": 0.97, "source_doc_id": doc.get("id"), "source_page": 1})
+                rows.append({"category": category, "entity": source, "property": "Agreement term", "value": clause, "confidence": 0.97, "source": source})
         if comparison:
             bullets.append(comparison["answer"])
             citations.extend(comparison["citations"])
@@ -1974,7 +2045,7 @@ class KnowledgeAgent:
             rows.append({"category": "Invoice Match", "entity": match[1], "property": f"Invoice #{match[0]}", "value": match[3], "confidence": 0.98, "source": match[5]})
         for item in item_rows:
             bullets.append(f"**{item[3]}** — client **{item[1]}**, vendor **{item[2]}**, invoice #{item[0]}.")
-        for doc, quote in passages:
+        for doc, quote in ([] if terms_query and agreement_term_rows else passages):
             source = doc.get("filename", "Uploaded document")
             if not any(c.get("source") == source and c.get("quote") == quote for c in citations):
                 bullets.append(f"**{source}:** “{quote}”")
@@ -1987,11 +2058,15 @@ class KnowledgeAgent:
                 citations.append({"source": source, "quote": quote, "confidence": fact.get("confidence", 0.9), "source_doc_id": fact.get("source_doc_id"), "source_page": fact.get("source_page", 1)})
                 rows.append({"category": "Extracted Fact", "entity": fact.get("subject_name", ""), "property": fact.get("predicate", "Fact"), "value": fact.get("value", ""), "confidence": fact.get("confidence", 0.9), "source": source})
 
-        if doc_links:
+        if doc_links and not (terms_query and agreement_term_rows):
             filenames = {str(doc.get("id") or doc.get("filename")): doc.get("filename", "Document") for doc in related_docs}
             link_notes = [f"{filenames.get(link['source'], 'Document')} ↔ {filenames.get(link['target'], 'Document')} ({link['label']})" for link in doc_links[:6]]
             bullets.append("**Connected sources:** " + "; ".join(link_notes) + ".")
-        if bullets:
+        if terms_query and agreement_term_rows:
+            source = agreement_term_rows[0][0].get("filename", "the agreement")
+            answer = f"**Key terms and conditions in {source}:**\n\n" + "\n".join(f"- {bullet}" for bullet in bullets)
+            confidence = 0.94
+        elif bullets:
             heading = "Cross-document findings" if cross_document else "Evidence found"
             answer = f"**{heading} for “{query}”:**\n\n" + "\n".join(bullets[:10])
             confidence = 0.95 if comparison else 0.88
